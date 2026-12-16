@@ -3,13 +3,16 @@
     <input-label :label="label" :hasDescription="hasDescription"></input-label>
 
     <div class="form-item__value">
-      <select :id="field" v-model="selectedElement" class="form-item__input" :disabled="!availableEnumValues.length" @change="addElement($event.target.value)">
+      <select :id="field" v-model="selectedElement" class="form-item__input" @change="addElement($event.target.value)">
         <option :value="null" disabled selected hidden>{{ $t('input-select-enum-value') }}</option>
+        <option v-if="value.length" value="__NONE__">
+          {{ $t('none') }}
+        </option>
         <option v-for="(enumValue, name) in enumValues" v-show="!value.includes(enumValue)" :key="name" :value="enumValue">
           {{ name }}
         </option>
-        <option v-if="!availableEnumValues.length" :value="undefined" disabled>
-          {{ $t('input-all-selected') }}
+        <option v-if="availableEnumValues.length" value="__ALL__">
+          {{ $t('all') }}
         </option>
       </select>
 
@@ -55,6 +58,18 @@
     },
     methods: {
       addElement(input) {
+        if (input === '__NONE__') {
+          this.value = [];
+          this.selectedElement = null;
+          return;
+        }
+
+        if (input === '__ALL__') {
+          this.value = Object.values(this.enumValues).slice().sort();
+          this.selectedElement = null;
+          return;
+        }
+
         const parsedInput = (typeof (input) !== (typeof (0))) ? parseInt(input, 10) : input;
 
         if (this.value.includes(parsedInput)) return;
