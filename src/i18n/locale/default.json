@@ -48,6 +48,7 @@
   "bot-delete-warning": "This action <strong>cannot</strong> be undone. The bot <strong>{name}</strong> will permanently be deleted together with all it's files.",
   "bot-fav-buttons": "Quick action button",
   "bot-fav-buttons-2fa": "2FA",
+  "bot-fav-buttons-2faok": "Accept all confirmations",
   "bot-fav-buttons-bgr": "BGR",
   "bot-fav-buttons-config": "Config",
   "bot-fav-buttons-description": "Choose a button you want to be displayed on bot card for easy and quick action.",
