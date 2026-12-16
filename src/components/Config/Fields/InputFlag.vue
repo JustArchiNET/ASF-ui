@@ -5,8 +5,14 @@
     <div class="form-item__value">
       <select :id="field" v-model="selectedElement" class="form-item__input" @change="addFlag($event.target.value)">
         <option :value="null" disabled selected hidden>{{ $t('input-select-enum-value') }}</option>
+        <option v-if="!hasNoneOption && value !== 0" :value="0">
+          {{ $t('none') }}
+        </option>
         <option v-for="(enumValue, name) in flags" v-show="enumValue === 0 || !((value & enumValue) === enumValue)" :key="name" :value="enumValue">
           {{ name }}
+        </option>
+        <option v-if="!hasAllOption && allFlagsValue !== 0 && !((value & allFlagsValue) === allFlagsValue)" :value="allFlagsValue">
+          {{ $t('all') }}
         </option>
       </select>
 
@@ -35,6 +41,16 @@
     computed: {
       flags() {
         return this.schema.values;
+      },
+      allFlagsValue() {
+        // eslint-disable-next-line no-bitwise
+        return Object.values(this.flags).reduce((acc, val) => acc | val, 0);
+      },
+      hasNoneOption() {
+        return Object.values(this.flags).includes(0);
+      },
+      hasAllOption() {
+        return Object.values(this.flags).includes(this.allFlagsValue);
       },
     },
     methods: {
