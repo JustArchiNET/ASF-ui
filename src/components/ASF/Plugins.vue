@@ -16,6 +16,15 @@
         <a v-if="webInterfaceUrl(plugin)" class="plugin__link" :href="webInterfaceUrl(plugin)">{{ $t('plugin-web-interface') }}</a>
       </div>
     </div>
+
+    <div v-if="!loading && plugins.length" class="form-item">
+      <div class="form-item__buttons">
+        <button class="button button--confirm" :disabled="updating" @click="updatePlugins">
+          <FontAwesomeIcon v-if="updating" icon="spinner" spin></FontAwesomeIcon>
+          <span v-else>{{ $t('update-plugins') }}</span>
+        </button>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -25,6 +34,7 @@
     data() {
       return {
         loading: true,
+        updating: false,
         error: null,
         plugins: [],
       };
@@ -66,6 +76,22 @@
       }
     },
     methods: {
+      async updatePlugins() {
+        if (this.updating) return;
+        this.updating = true;
+
+        const notification = this.$snotify.info(this.$t('update-plugins-trying'), this.$t('info'));
+        notification.on('click', () => this.$router.push({ name: 'log' }));
+
+        try {
+          const response = await this.$http.post('plugins/update', {});
+          this.$success(response || this.$t('update-complete'));
+        } catch (err) {
+          this.$error(err.message);
+        } finally {
+          this.updating = false;
+        }
+      },
       webInterfaceUrl(plugin) {
         // Plugins implementing IWebInterface report the WebPath their files are served under, e.g. "/MyPlugin"
         // A WebPath of "/" replaces ASF-ui itself, so there is nothing to link to
