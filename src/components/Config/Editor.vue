@@ -120,7 +120,7 @@
         const fieldSchema = this.fields.find(fieldSchema => fieldSchema.paramName === field);
         const defaultCheck = this.deleteDefaultValues && fieldSchema && typeof fieldSchema.defaultValue !== 'undefined' && this.isDefault(value, fieldSchema);
 
-        if (defaultCheck) {
+        if (defaultCheck || typeof value === 'undefined') {
           // eslint-disable-next-line vue/no-mutating-props
           delete this.model[field];
         } else if (this.model[field] && this.model[field].constructor === Array && !['dictionary', 'list'].includes(fieldSchema.type)) {
