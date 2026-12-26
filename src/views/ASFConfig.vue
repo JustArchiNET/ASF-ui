@@ -110,8 +110,9 @@
           }
 
           const extendedFields = {
-            IPCPassword: { placeholder: this.$t('keep-unchanged') },
-            LicenseID: { placeholder: this.$t('keep-unchanged') },
+            IPCPassword: { placeholder: this.$t('keep-unchanged'), clearable: true },
+            LicenseID: { placeholder: this.$t('keep-unchanged'), clearable: true },
+            WebProxyPassword: { placeholder: this.$t('keep-unchanged'), clearable: true },
           };
 
           this.fields = Object.keys(fields).map(key => {

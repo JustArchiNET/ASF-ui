@@ -78,6 +78,8 @@
   "cancel": "Cancel",
   "changelog-full": "Full changelog",
   "check": "Check",
+  "clear-value": "<clear>",
+  "clear-value-tooltip": "Clear value",
   "commands": "Commands",
   "commands-send": "Click here to send your command",
   "commands-default": "For a list of available commands type: commands\nFor a short description of a command type: help <command>",
