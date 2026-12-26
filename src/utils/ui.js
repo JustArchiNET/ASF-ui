@@ -1,6 +1,5 @@
-import * as http from '../plugins/http';
 import { state as asf, UPDATECHANNEL } from '../store/modules/asf';
-import { set, get } from './storage';
+import fetchGitHubRelease from './fetchGitHubRelease';
 
 // eslint-disable-next-line no-undef
 export const ui = { gitCommitHash: APP_HASH };
@@ -20,18 +19,8 @@ function isNewerVersion(remoteVersion, localVersion) {
 }
 
 export async function isReleaseAvailable() {
-  const lastChecked = get('last-checked-for-update');
-
-  if (lastChecked && (lastChecked > (Date.now() - 60 * 60 * 1000))) {
-    const latestCachedVersion = get('latest-release');
-    return isNewerVersion(latestCachedVersion, asf.version);
-  }
-
-  const endpoint = (asf.updateChannel === UPDATECHANNEL.PRERELEASE) ? 'www/github/release' : 'www/github/release/latest';
-  const release = await http.get(endpoint);
-
-  set('latest-release', release.Version);
-  set('last-checked-for-update', Date.now());
+  const version = (asf.updateChannel === UPDATECHANNEL.PRERELEASE) ? '' : 'latest';
+  const release = await fetchGitHubRelease(version);
 
   return isNewerVersion(release.Version, asf.version);
 }

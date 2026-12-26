@@ -1,4 +1,5 @@
 import * as http from '../plugins/http';
+import fetchGitHubRelease from './fetchGitHubRelease';
 import getLocaleForWiki from './getLocaleForWiki';
 
 async function getEndpoint(page, version, locale) {
@@ -7,10 +8,10 @@ async function getEndpoint(page, version, locale) {
 
   if (!version) return defaultEndpoint;
 
-  const currentRelease = await http.get('www/github/release');
+  const currentRelease = await fetchGitHubRelease();
   if (version >= currentRelease.Version) return defaultEndpoint;
 
-  const oldRelease = await http.get(`www/github/release/${version}`);
+  const oldRelease = await fetchGitHubRelease(version);
   const nextReleaseTime = new Date(oldRelease.ReleasedAt);
   const wikiHistory = await http.get(`www/github/wiki/history/${page}${wikiLocale}`);
 
