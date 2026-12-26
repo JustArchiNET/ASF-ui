@@ -276,6 +276,8 @@
   "update-complete": "Updated!",
   "update-is-newest": "Local version is ahead of selected update channel",
   "update-is-up-to-date": "Already running the latest version",
+  "update-plugins": "Update plugins",
+  "update-plugins-trying": "Trying to update plugins...",
   "update-trying": "New release available! Trying to update...",
   "updates": "Updates",
   "welcome": "Welcome",
