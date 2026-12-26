@@ -2,7 +2,6 @@ const path = require('path');
 
 const { DefinePlugin } = require('webpack');
 const { VueLoaderPlugin } = require('vue-loader');
-const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const WebpackBeforeBuildPlugin = require('before-build-webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
@@ -30,6 +29,7 @@ module.exports = {
     main: './src/index.js',
   },
   output: {
+    clean: true,
     filename: 'scripts/[name].[contenthash:7].bundle.js',
     chunkFilename: 'scripts/[id].[contenthash:7].chunk.js',
     path: path.resolve(__dirname, '../dist'),
@@ -100,7 +100,6 @@ module.exports = {
       generateFlags();
       callback();
     }),
-    new CleanWebpackPlugin(),
     new VueLoaderPlugin(),
     new DefinePlugin(({
       APP_HASH: JSON.stringify(getCommitHash()),
