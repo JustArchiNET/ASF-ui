@@ -17,7 +17,7 @@
         >
         <button
           v-if="schema.clearable"
-          v-tooltip="cleared ? $t('keep-unchanged') : $t('clear-value-tooltip')"
+          v-tooltip="cleared ? $t('keep-unchanged-tooltip') : $t('clear-value-tooltip')"
           type="button"
           class="button input-string__clear"
           :class="{ 'button--cancel': cleared }"
