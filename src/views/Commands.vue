@@ -176,11 +176,24 @@
       },
       currentParameterValue() {
         if (this.currentParameter && this.currentParameter.substr(-2, 1) === 's') {
-          const currentParameterValue = this.command.split(' ')[this.currentParameterIndex].split(',');
-          return currentParameterValue[currentParameterValue.length - 1];
+          const currentParameterValues = this.command.split(' ')[this.currentParameterIndex].split(',');
+          const lastValue = currentParameterValues[currentParameterValues.length - 1];
+
+          if (this.currentParameter.toLowerCase() === '[bots]' && lastValue.includes('..')) {
+            const rangeValues = lastValue.split('..');
+            return rangeValues[rangeValues.length - 1];
+          }
+
+          return lastValue;
         }
 
         return this.command.split(' ')[this.currentParameterIndex];
+      },
+      isBotRangeParameter() {
+        if (!this.currentParameter || this.currentParameter.toLowerCase() !== '[bots]') return false;
+        const currentToken = this.command.split(' ')[this.currentParameterIndex] || '';
+        const lastValue = currentToken.split(',').pop();
+        return lastValue.includes('..');
       },
       suggestedParameterValue() {
         if (!this.currentParameterValue || !this.currentParameterValue.length) return;
@@ -191,7 +204,7 @@
           case '[bots]':
           case '<targetbot>':
             // eslint-disable-next-line no-case-declarations
-            const botGroups = ['ASF', '@ALL', '@FARMING', '@IDLE', '@OFFLINE', '@ONLINE'];
+            const botGroups = this.isBotRangeParameter ? [] : ['ASF', '@ALL', '@FARMING', '@IDLE', '@OFFLINE', '@ONLINE'];
 
             // eslint-disable-next-line no-case-declarations
             const suggestedBot = [...this.$store.getters['bots/bots'].map(bot => bot.name), ...botGroups]
@@ -308,8 +321,12 @@
         if (this.selectedCommand && this.suggestedParameterValue) {
           const splitCommand = this.command.split(' ');
           const splitCurrentParameter = splitCommand[splitCommand.length - 1].split(',');
+          const lastParameter = splitCurrentParameter[splitCurrentParameter.length - 1];
+          const completedParameter = (this.isBotRangeParameter && lastParameter.includes('..'))
+            ? [...lastParameter.split('..').slice(0, -1), this.suggestedParameterValue].join('..')
+            : this.suggestedParameterValue;
 
-          this.command = [...splitCommand.slice(0, -1), [...splitCurrentParameter.slice(0, -1), this.suggestedParameterValue].join(',')].join(' ');
+          this.command = [...splitCommand.slice(0, -1), [...splitCurrentParameter.slice(0, -1), completedParameter].join(',')].join(' ');
         } else if (this.command === 'oa') {
           this.command = 'owns ASF';
         } else if (this.command === 'sa') {
