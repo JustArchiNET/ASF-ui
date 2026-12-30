@@ -46,6 +46,7 @@
     "axios": "1.23.0",
     "copy-to-clipboard": "4.0.2",
     "flat": "6.0.1",
+    "gemoji": "8.1.0",
     "html-webpack-plugin": "5.6.8",
     "humanize-duration": "3.36.1",
     "linkify-html": "4.4.0",
