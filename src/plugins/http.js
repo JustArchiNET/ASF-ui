@@ -17,6 +17,12 @@ const http = axios.create({
   baseURL: (window.__BASE_PATH__) ? `${window.__BASE_PATH__}api` : '/api',
 });
 
+let queryPassword = null;
+
+function isHeaderSafePassword(password) {
+  return password === password.trim() && /^[\x20-\x7E]+$/.test(password);
+}
+
 http.interceptors.request.use(config => {
   // Check what language the user is using and prepare "Accept-Language" header accordingly
   const acceptedLanguages = [];
@@ -48,6 +54,10 @@ http.interceptors.request.use(config => {
   config.headers = config.headers || {};
   config.headers['Accept-Language'] = acceptLanguageHeader;
 
+  if (queryPassword) {
+    config.params = { ...config.params, password: queryPassword };
+  }
+
   return config;
 });
 
@@ -78,8 +88,19 @@ function catchError(err) {
 }
 
 export function authenticate(password) {
-  if (password) http.defaults.headers.common.Authentication = password;
-  else delete axios.defaults.headers.common.Authentication;
+  delete http.defaults.headers.common.Authentication;
+
+  if (!password) {
+    queryPassword = null;
+    return;
+  }
+
+  if (isHeaderSafePassword(password)) {
+    queryPassword = null;
+    http.defaults.headers.common.Authentication = password;
+  } else {
+    queryPassword = password;
+  }
 }
 
 export function get(endpoint, params = {}, options = {}) {
