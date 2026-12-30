@@ -15,9 +15,14 @@
     </router-link>
 
     <div class="bot__actions">
-      <router-link v-for="button in selectedButtons" v-if="button.name !== 'pause'" :key="button.name" v-tooltip="$t(`bot-fav-buttons-${button.name}`)" :to="{ name: `bot-${button.name}`, params: { bot: bot.name } }">
+      <router-link v-for="button in routeButtons" :key="button.name" v-tooltip="$t(`bot-fav-buttons-${button.name}`)" :to="{ name: `bot-${button.name}`, params: { bot: bot.name } }">
         <span class="bot__action"><FontAwesomeIcon :icon="button.icon"></FontAwesomeIcon></span>
       </router-link>
+
+      <span v-if="bot.active && bot.has2FA && is2faokButtonSelected" v-tooltip="$t('2fa-accept')" class="bot__action" @click="acceptConfirmations">
+        <FontAwesomeIcon v-if="accepting2FA" icon="spinner" spin></FontAwesomeIcon>
+        <FontAwesomeIcon v-else icon="check-circle"></FontAwesomeIcon>
+      </span>
 
       <span v-if="bot.paused && bot.active && isPauseButtonSelected" v-tooltip="$t('bot-title-resume', { bot: bot.name })" class="bot__action" @click="resume"><FontAwesomeIcon icon="play"></FontAwesomeIcon></span>
       <span v-if="!bot.paused && bot.active && isPauseButtonSelected" v-tooltip="$t('bot-title-pause', { bot: bot.name })" class="bot__action" @click="pause"><FontAwesomeIcon icon="pause"></FontAwesomeIcon></span>
@@ -37,6 +42,7 @@
     { name: 'bgr', icon: 'key' },
     { name: 'config', icon: 'wrench' },
     { name: 'pause', icon: 'none' },
+    { name: '2faok', icon: 'check-circle' },
   ];
 
   export default {
@@ -44,13 +50,24 @@
     props: {
       bot: Object,
     },
+    data() {
+      return {
+        accepting2FA: false,
+      };
+    },
     computed: {
       ...mapGetters({
         favButtons: 'settings/favButtons',
         isRunningHeadless: 'asf/isRunningHeadless',
       }),
+      routeButtons() {
+        return this.selectedButtons.filter(e => e.name !== 'pause' && e.name !== '2faok');
+      },
       isPauseButtonSelected() {
-        return this.selectedButtons.filter(e => e.name === 'pause').length > 0;
+        return this.selectedButtons.some(e => e.name === 'pause');
+      },
+      is2faokButtonSelected() {
+        return this.selectedButtons.some(e => e.name === '2faok');
       },
       selectedButtons() {
         return Array.from(this.favButtons.toString(2))
@@ -62,6 +79,28 @@
       },
     },
     methods: {
+      async acceptConfirmations() {
+        if (this.accepting2FA) return;
+        this.accepting2FA = true;
+
+        try {
+          const bot = this.bot.name;
+          const response = await this.$http.post(`bot/${bot}/twoFactorAuthentication/confirmations`, { accept: true });
+
+          if (response[bot].Success) {
+            const match = response[bot].Message.match(/\d+/);
+            const count = match ? match[0] : '0';
+            if (count === '0') this.$info(this.$t('2fa-accept-not-found'));
+            else this.$success(this.$t('2fa-accept-success', { bot, n: count }));
+          } else {
+            this.$error(response[bot].Message);
+          }
+        } catch (err) {
+          this.$error(err.message);
+        } finally {
+          this.accepting2FA = false;
+        }
+      },
       async pause() {
         try {
           await this.$http.botAction(this.bot.name, 'pause', { permanent: true, resumeInSeconds: 0 });
