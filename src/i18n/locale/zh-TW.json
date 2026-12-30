@@ -48,6 +48,7 @@
   "bot-delete-warning": "此操作<strong>無法</strong>復原。Bot <strong>{name}</strong> 將連同其所有檔案一同被永久刪除。",
   "bot-fav-buttons": "快速操作按鈕",
   "bot-fav-buttons-2fa": "雙重驗證",
+  "bot-fav-buttons-2faok": "接受所有交易確認",
   "bot-fav-buttons-bgr": "背景序號啟動器",
   "bot-fav-buttons-config": "設定",
   "bot-fav-buttons-description": "選擇您要在 Bot 資訊卡上顯示的按鈕，以便快速操作。",

@@ -1,14 +1,14 @@
 <template>
   <main class="main-container main-container--fullheight commands">
     <div class="container">
-      <div ref="terminal" class="terminal" @click="focusInput">
+      <div ref="terminal" class="terminal" @click="handleTerminalClick">
         <div v-for="({ type, time, message }, i) in log" :key="i" class="terminal-message">
           <span v-if="timestamps" class="terminal-message__time timestamp">[{{ time }}]</span>
           <span class="terminal-message__sign" :class="`terminal-message__sign--${type}`" v-text="type === 'out' ? '>' : '<'"></span>
           <span class="terminal-message__content">{{ message }}</span>
         </div>
         <div class="terminal__input-wrapper">
-          <span v-tooltip="$t('commands-send')" class="terminal-message__sign sign-input" @click="sendCommand">></span>
+          <span v-tooltip="$t(command.trim() ? 'commands-send' : 'commands-show')" class="terminal-message__sign sign-input" @click.stop="handleSignClick">></span>
           <input
             ref="terminal-input" type="text" spellcheck="false" :value="command" enterkeyhint="enter" class="terminal__input"
             @input="command = $event.target.value"
@@ -16,12 +16,22 @@
             @keydown.tab.prevent="autocomplete"
             @keydown.up="historyPrevious"
             @keydown.down="historyNext"
+            @keydown.esc="hideCommandList"
             @keydown.ctrl.65.prevent="jumpToStart"
             @keydown.ctrl.75.prevent="removeAfterCursor"
             @keydown.ctrl.76.prevent="clearTerminal"
             @keydown.ctrl.85.prevent="deleteBeforeCursorAndJumpToStart"
           >
           <input v-model="autocompleteSuggestion" type="text" spellcheck="false" class="terminal__input terminal__input--autocomplete">
+        </div>
+        <div v-if="commandListVisible" ref="command-list" class="command-list" @click.stop @keydown.esc="hideCommandList">
+          <button
+            v-for="{ command: syntax, description } in commandList" :key="syntax" type="button" class="command-list__item"
+            @click="selectCommand(syntax)"
+          >
+            <span class="command-list__command">{{ syntax }}</span>
+            <span class="command-list__description">{{ description }}</span>
+          </button>
         </div>
       </div>
     </div>
@@ -32,6 +42,7 @@
   import { mapGetters } from 'vuex';
   import * as storage from '../utils/storage';
   import fetchWiki from '../utils/fetchWiki';
+  import getCommandDetails from '../utils/getCommandDetails';
   import getSelectedText from '../utils/getSelectedText';
   import createVirtualDOM from '../utils/createVirtualDOM';
 
@@ -90,6 +101,7 @@
         commandHistoryIndex: -1,
         asfCommands: [],
         lastTabPressTime: 0,
+        commandListVisible: false,
       };
     },
     computed: {
@@ -122,6 +134,9 @@
       },
       allCommands() {
         return this.commands.concat(this.uiCommands).sort();
+      },
+      commandList() {
+        return [...this.allCommands].sort((a, b) => a.command.localeCompare(b.command));
       },
       allCommandsNames() {
         return this.commandsNames.concat(this.uiCommandsNames).sort();
@@ -176,11 +191,24 @@
       },
       currentParameterValue() {
         if (this.currentParameter && this.currentParameter.substr(-2, 1) === 's') {
-          const currentParameterValue = this.command.split(' ')[this.currentParameterIndex].split(',');
-          return currentParameterValue[currentParameterValue.length - 1];
+          const currentParameterValues = this.command.split(' ')[this.currentParameterIndex].split(',');
+          const lastValue = currentParameterValues[currentParameterValues.length - 1];
+
+          if (this.currentParameter.toLowerCase() === '[bots]' && lastValue.includes('..')) {
+            const rangeValues = lastValue.split('..');
+            return rangeValues[rangeValues.length - 1];
+          }
+
+          return lastValue;
         }
 
         return this.command.split(' ')[this.currentParameterIndex];
+      },
+      isBotRangeParameter() {
+        if (!this.currentParameter || this.currentParameter.toLowerCase() !== '[bots]') return false;
+        const currentToken = this.command.split(' ')[this.currentParameterIndex] || '';
+        const lastValue = currentToken.split(',').pop();
+        return lastValue.includes('..');
       },
       suggestedParameterValue() {
         if (!this.currentParameterValue || !this.currentParameterValue.length) return;
@@ -191,7 +219,7 @@
           case '[bots]':
           case '<targetbot>':
             // eslint-disable-next-line no-case-declarations
-            const botGroups = ['ASF', '@ALL', '@FARMING', '@IDLE', '@OFFLINE', '@ONLINE'];
+            const botGroups = this.isBotRangeParameter ? [] : ['ASF', '@ALL', '@FARMING', '@IDLE', '@OFFLINE', '@ONLINE'];
 
             // eslint-disable-next-line no-case-declarations
             const suggestedBot = [...this.$store.getters['bots/bots'].map(bot => bot.name), ...botGroups]
@@ -210,7 +238,7 @@
             }
 
             if (this.selectedCommand === 'redeem^') {
-              return ['FD', 'FF', 'FKMD', 'SD', 'SF', 'SI', 'SKMG', 'V']
+              return ['FAWK', 'FD', 'FF', 'FKMG', 'SAWK', 'SD', 'SF', 'SI', 'SKMG', 'V']
                 .find(name => name.toLowerCase().startsWith(this.currentParameterValue.toLowerCase()));
             }
 
@@ -234,6 +262,9 @@
       },
     },
     watch: {
+      command() {
+        this.commandListVisible = false;
+      },
       log() {
         this.$nextTick(() => {
           this.$refs.terminal.scrollTop = Math.max(0, this.$refs.terminal.scrollHeight - this.$refs.terminal.clientHeight);
@@ -249,6 +280,34 @@
       this.$refs['terminal-input'].focus();
     },
     methods: {
+      handleTerminalClick() {
+        this.commandListVisible = false;
+        this.focusInput();
+      },
+      handleSignClick() {
+        if (this.command.trim()) this.sendCommand();
+        else this.toggleCommandList();
+
+        this.focusInput();
+      },
+      toggleCommandList() {
+        this.commandListVisible = !this.commandListVisible;
+        if (!this.commandListVisible) return;
+
+        this.$nextTick(() => {
+          this.$refs['command-list'].scrollIntoView({ block: 'nearest' });
+        });
+      },
+      hideCommandList() {
+        this.commandListVisible = false;
+        this.$refs['terminal-input'].focus();
+      },
+      selectCommand(syntax) {
+        const [name, ...params] = syntax.split(' ');
+        this.command = params.length ? `${name} ` : name;
+        this.hideCommandList();
+        this.moveCursorToEnd();
+      },
       async sendCommand() {
         const commandToExecute = this.command.trim();
         this.command = '';
@@ -294,7 +353,7 @@
       },
       commandHelp(command) {
         const foundCommand = this.allCommands.find(allCommand => allCommand.command.split(' ')[0] === command);
-        if (foundCommand) return foundCommand.description;
+        if (foundCommand) return [foundCommand.description, foundCommand.details].filter(Boolean).join('\n\n');
         return this.$t('terminal-no-help', { command });
       },
       focusInput() {
@@ -308,8 +367,12 @@
         if (this.selectedCommand && this.suggestedParameterValue) {
           const splitCommand = this.command.split(' ');
           const splitCurrentParameter = splitCommand[splitCommand.length - 1].split(',');
+          const lastParameter = splitCurrentParameter[splitCurrentParameter.length - 1];
+          const completedParameter = (this.isBotRangeParameter && lastParameter.includes('..'))
+            ? [...lastParameter.split('..').slice(0, -1), this.suggestedParameterValue].join('..')
+            : this.suggestedParameterValue;
 
-          this.command = [...splitCommand.slice(0, -1), [...splitCurrentParameter.slice(0, -1), this.suggestedParameterValue].join(',')].join(' ');
+          this.command = [...splitCommand.slice(0, -1), [...splitCurrentParameter.slice(0, -1), completedParameter].join(',')].join(' ');
         } else if (this.command === 'oa') {
           this.command = 'owns ASF';
         } else if (this.command === 'sa') {
@@ -373,8 +436,13 @@
         const commandsTableHTML = virtualDOM.querySelector('.markdown-heading > h2').parentElement.nextElementSibling;
 
         return Array.from(commandsTableHTML.querySelectorAll('tbody tr'))
-          .map(tableRow => tableRow.textContent.trim().split('\n'))
-          .map(([command, access, description]) => ({ command, access, description }));
+          .map(tableRow => {
+            const [command, access, description] = tableRow.textContent.trim().split('\n');
+            const details = getCommandDetails(virtualDOM, tableRow, command.split(' ')[0]);
+            return {
+              command, access, description, details,
+            };
+          });
       },
       async fetchCommands() {
         const { locale } = this.$i18n;
@@ -391,7 +459,9 @@
 
         if (commandsCache) {
           const { timestamp, commands } = commandsCache;
-          if (timestamp > Date.now() - 6 * 60 * 60 * 1000) return commands;
+          // Cache created by older ASF-ui versions doesn't include details
+          const hasDetails = commands.every(({ details }) => details !== undefined);
+          if (hasDetails && timestamp > Date.now() - 6 * 60 * 60 * 1000) return commands;
         }
 
         return this.fetchCommands();
@@ -416,5 +486,42 @@
 
   .timestamp {
     margin-right: 0.5em;
+  }
+
+  .command-list {
+    border: 1px solid var(--color-text-disabled);
+    cursor: default;
+    margin-top: 0.5em;
+    max-height: 20em;
+    overflow-y: auto;
+  }
+
+  .command-list__item {
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    cursor: pointer;
+    display: block;
+    font-family: inherit;
+    font-size: 100%;
+    line-height: 1.3em;
+    padding: 0.3em 0.5em;
+    text-align: left;
+    width: 100%;
+
+    &:hover,
+    &:focus {
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+    }
+  }
+
+  .command-list__command {
+    color: var(--color-theme);
+    margin-right: 0.5em;
+  }
+
+  .command-list__description {
+    color: var(--color-text-disabled);
   }
 </style>

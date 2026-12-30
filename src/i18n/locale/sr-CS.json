@@ -39,6 +39,7 @@
   "bot-delete-warning": "Ova radnja se <strong>ne može</strong> opozvati. Bot <strong>{name}</strong> će biti trajno izbrisan zajedno sa svim njegovim fajlovima.",
   "bot-fav-buttons": "Dugme za brze akcije",
   "bot-fav-buttons-2fa": "2FA",
+  "bot-fav-buttons-2faok": "Prihvati sve potvrde",
   "bot-fav-buttons-bgr": "BGR",
   "bot-fav-buttons-config": "Konfiguracija",
   "bot-fav-buttons-description": "Izaberite dugme koje želite da bude prikazano na karticu bota radi brzih akcija.",

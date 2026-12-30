@@ -113,9 +113,10 @@
 
           const extendedFields = {
             GamesPlayedWhileIdle: { botName: this.bot.name },
-            SteamLogin: { placeholder: this.$t('keep-unchanged') },
-            SteamPassword: { placeholder: this.$t('keep-unchanged') },
-            SteamParentalCode: { placeholder: this.$t('keep-unchanged') },
+            SteamLogin: { placeholder: this.$t('keep-unchanged'), clearable: true },
+            SteamPassword: { placeholder: this.$t('keep-unchanged'), clearable: true },
+            SteamParentalCode: { placeholder: this.$t('keep-unchanged'), clearable: true },
+            WebProxyPassword: { placeholder: this.$t('keep-unchanged'), clearable: true },
           };
 
           this.fields = Object.keys(fields).map(key => {

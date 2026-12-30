@@ -33,6 +33,7 @@
   "bot-create-name-asf": "คุณไม่สามารถตั้งชื่อบอตเป็น ASF ได้",
   "bot-create-name-exist": "มีบอตชื่อ {name} อยู่แล้ว",
   "bot-fav-buttons-2fa": "2FA",
+  "bot-fav-buttons-2faok": "ยอมรับการยืนยันทั้งหมด",
   "bot-fav-buttons-bgr": "BGR",
   "bot-fav-buttons-config": "ตั้งค่า",
   "bot-fav-buttons-pause": "หยุดชั่วคราว/ดําเนินการต่อ",

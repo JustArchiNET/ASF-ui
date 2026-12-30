@@ -48,6 +48,7 @@
   "bot-delete-warning": "<strong>לא ניתן</strong> לבטל את הפעולה הזו. הבוט <strong>{name}</strong> יימחק לצמיתות יחד עם כל הקבצים שלו.",
   "bot-fav-buttons": "כפתור פעולה מהירה",
   "bot-fav-buttons-2fa": "2FA",
+  "bot-fav-buttons-2faok": "קבל את כל האישורים",
   "bot-fav-buttons-bgr": "BGR",
   "bot-fav-buttons-config": "הגדרות",
   "bot-fav-buttons-description": "בחר כפתור שברצונך שיוצג בכרטיס הבוט לפעולה קלה ומהירה.",

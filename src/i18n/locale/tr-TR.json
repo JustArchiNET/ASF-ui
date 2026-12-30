@@ -48,6 +48,7 @@
   "bot-delete-warning": "Bu işlem <strong>geri alınamaz</strong>. <strong>{name}</strong> botu, tüm dosyalarıyla birlikte kalıcı olarak silinecektir.",
   "bot-fav-buttons": "Hızlı eylem düğmesi",
   "bot-fav-buttons-2fa": "2AD",
+  "bot-fav-buttons-2faok": "Tüm onaylamaları kabul et",
   "bot-fav-buttons-bgr": "BGR",
   "bot-fav-buttons-config": "Yapılandırma",
   "bot-fav-buttons-description": "Hızlı erişim için bot kartında gösterilecek bir düğme seçin.",

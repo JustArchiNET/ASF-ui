@@ -39,6 +39,7 @@
   "bot-delete-warning": "Túto akciu <strong>nieje</strong> možné vrátiť. Bot <strong>{name}</strong> bude permanentne odstránený spoločne so všetkými príslušnými súbormi.",
   "bot-fav-buttons": "Tlačidlá rýchlej akcie",
   "bot-fav-buttons-2fa": "2FA",
+  "bot-fav-buttons-2faok": "Prijmite všetky potvrdenia",
   "bot-fav-buttons-bgr": "BGR",
   "bot-fav-buttons-config": "Konfigurácia",
   "bot-fav-buttons-description": "Zvoľte tlačidlo, ktoré chcete zobraziť pre bota pre rýchlejšiu navigáciu.",
