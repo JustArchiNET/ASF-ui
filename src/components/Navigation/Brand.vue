@@ -14,11 +14,6 @@
           <span>{{ $t('update') }}</span>
         </div>
 
-        <div class="brand__menu-item" @click="updatePlugins">
-          <FontAwesomeIcon class="brand__menu-icon" icon="puzzle-piece" fixedWidth></FontAwesomeIcon>
-          <span>{{ $t('update-plugins') }}</span>
-        </div>
-
         <div class="brand__menu-item" @click="restart">
           <FontAwesomeIcon class="brand__menu-icon" icon="undo-alt" fixedWidth></FontAwesomeIcon>
           <span>{{ $t('restart') }}</span>
@@ -44,7 +39,6 @@
         brandMenu: false,
         restarting: false,
         updating: false,
-        updatingPlugins: false,
       };
     },
     computed: mapGetters({
@@ -113,23 +107,6 @@
           else this.$info(this.$t('update-is-newest'));
         } finally {
           this.updating = false;
-        }
-      },
-      async updatePlugins() {
-        if (this.updatingPlugins) return;
-        this.updatingPlugins = true;
-
-        const notification = this.$snotify.info(this.$t('update-plugins-trying'), this.$t('info'));
-        notification.on('click', () => this.redirectToLog());
-
-        try {
-          const response = await this.$http.post('plugins/update', {});
-          this.brandMenu = false;
-          this.$success(response || this.$t('update-complete'));
-        } catch (err) {
-          this.$error(err.message);
-        } finally {
-          this.updatingPlugins = false;
         }
       },
       async restart() {

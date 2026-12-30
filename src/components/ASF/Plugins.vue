@@ -13,16 +13,13 @@
         <span class="plugin__name">{{ plugin.Name }}</span>
         <span class="plugin__version">{{ plugin.Version }}</span>
         <span v-if="plugin.IsOfficialPlugin" class="plugin__label">{{ $t('official') }}</span>
-        <a v-if="webInterfaceUrl(plugin)" class="plugin__link" :href="webInterfaceUrl(plugin)">{{ $t('plugin-web-interface') }}</a>
-      </div>
-    </div>
-
-    <div v-if="!loading && plugins.length" class="form-item">
-      <div class="form-item__buttons">
-        <button class="button button--confirm" :disabled="updating" @click="updatePlugins">
-          <FontAwesomeIcon v-if="updating" icon="spinner" spin></FontAwesomeIcon>
-          <span v-else>{{ $t('update-plugins') }}</span>
-        </button>
+        <div class="plugin__actions">
+          <a v-if="webInterfaceUrl(plugin)" class="button plugin__button" :href="webInterfaceUrl(plugin)">{{ $t('plugin-web-interface') }}</a>
+          <button v-if="!plugin.IsOfficialPlugin" class="button button--confirm plugin__button" :disabled="updating !== null" @click="updatePlugin(plugin)">
+            <FontAwesomeIcon v-if="updating === plugin" icon="spinner" spin></FontAwesomeIcon>
+            <span v-else>{{ $t('update') }}</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -34,7 +31,7 @@
     data() {
       return {
         loading: true,
-        updating: false,
+        updating: null,
         error: null,
         plugins: [],
       };
@@ -76,20 +73,21 @@
       }
     },
     methods: {
-      async updatePlugins() {
+      async updatePlugin(plugin) {
         if (this.updating) return;
-        this.updating = true;
+        this.updating = plugin;
 
-        const notification = this.$snotify.info(this.$t('update-plugins-trying'), this.$t('info'));
+        const notification = this.$snotify.info(this.$t('update-plugin-trying', { name: plugin.Name }), this.$t('info'));
         notification.on('click', () => this.$router.push({ name: 'log' }));
 
         try {
-          const response = await this.$http.post('plugins/update', {});
-          this.$success(response || this.$t('update-complete'));
+          // ASF matches plugins by assembly name, which the API doesn't expose, so this relies on it being the same as the plugin name
+          // The message also covers the case where no newer version was found, so it's not necessarily a success
+          this.$info(await this.$http.postForMessage('plugins/update', { Plugins: [plugin.Name] }));
         } catch (err) {
           this.$error(err.message);
         } finally {
-          this.updating = false;
+          this.updating = null;
         }
       },
       webInterfaceUrl(plugin) {
@@ -147,17 +145,24 @@
     }
   }
 
-  .plugin__link {
-    color: var(--color-theme);
-    font-weight: 600;
+  .plugin__actions {
+    display: flex;
+    gap: 0.5em;
     margin-left: auto;
     padding-left: 0.8em;
-    text-decoration: none;
 
     @media screen and (max-width: 400px) {
       margin-left: 0;
       padding-left: 0;
     }
+  }
+
+  .plugin__button {
+    font-family: inherit;
+    min-height: 2em;
+    min-width: 6em; // Keeps the width stable while the spinner is shown
+    padding: 0.25em 1em;
+    text-decoration: none;
   }
 
   .plugin__label {
