@@ -26,7 +26,7 @@ const keyTypes = {
   'System.UInt64': 'uint64',
 };
 
-// Constraints carried over from the OpenAPI schema for future use (#1445, #1650), not consumed by the editor yet
+// Constraints carried over from the OpenAPI schema, the editor only consumes validValues of enum collections so far (#1445, #1650)
 const passthroughKeys = {
   'minimum': 'minimum',
   'maximum': 'maximum',
@@ -34,6 +34,10 @@ const passthroughKeys = {
   'x-valid-values': 'validValues',
   'x-security-critical': 'securityCritical',
 };
+
+// ASF declares valid values of a collection on its items, but enum items are a component shared by every property using that enum
+// The values therefore show up on unrelated properties too (e.g. LootableTypes), so we only trust them for properties known to declare them
+const itemValidValuesProperties = ['CompleteTypesToSend'];
 
 function getTypes(schema) {
   if (Array.isArray(schema.type)) return schema.type;
@@ -78,12 +82,18 @@ function resolveType(schema) {
   return { type: 'unknown' };
 }
 
-function resolvePassthrough(schema) {
+function resolvePassthrough(schema, param) {
   const passthrough = {};
 
   Object.keys(passthroughKeys).forEach(key => {
     if (typeof schema[key] !== 'undefined') passthrough[passthroughKeys[key]] = cloneDeep(schema[key]);
   });
+
+  const itemValidValues = schema.items?.['x-valid-values'];
+
+  if (!passthrough.validValues && itemValidValues && itemValidValuesProperties.includes(param)) {
+    passthrough.validValues = cloneDeep(itemValidValues);
+  }
 
   return passthrough;
 }
@@ -122,7 +132,7 @@ async function unwindType(type) {
       paramName,
       param,
       ...resolvedType,
-      ...resolvePassthrough(propertySchema),
+      ...resolvePassthrough(propertySchema, param),
     };
   });
 
