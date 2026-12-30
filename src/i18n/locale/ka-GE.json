@@ -30,6 +30,7 @@
   "bot-create-name-exist": "ბოტი სახელით {name} უკვე არსებობს",
   "bot-fav-buttons": "სწრაფი მოქმედების ღილაკი",
   "bot-fav-buttons-2fa": "2FA",
+  "bot-fav-buttons-2faok": "ყველა დადასტურის მიღება",
   "bot-fav-buttons-config": "კონფიგურაცია",
   "bot-fav-buttons-pause": "დაპაუზება/გაგრძელება",
   "bot-game-name": "მხოლოდ თამაშის სახელები",

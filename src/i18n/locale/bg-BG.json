@@ -35,6 +35,7 @@
   "bot-delete-warning": "Това действие <strong>не може</strong> да бъде върнато. Ботът <strong>{name}</strong> ще бъде изтрит за постоянно заедно с останалите си файлове.",
   "bot-fav-buttons": "Бутон за бързо действие",
   "bot-fav-buttons-2fa": "Форма за двустепенна верификация",
+  "bot-fav-buttons-2faok": "Приеми всички потвърждения",
   "bot-fav-buttons-bgr": "лева",
   "bot-fav-buttons-config": "Конфигурация",
   "bot-fav-buttons-description": "Изберете бутона, който искате да бъде показан на картата на бота за лесно и бързо действие.",
