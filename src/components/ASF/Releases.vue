@@ -30,6 +30,7 @@
   import getLocaleForHD from '../../utils/getLocaleForHD';
   import * as storage from '../../utils/storage';
   import compareVersion from '../../utils/compareVersion';
+  import fetchGitHubRelease from '../../utils/fetchGitHubRelease';
   import { UPDATECHANNEL } from '../../store/modules/asf';
 
   export default {
@@ -109,18 +110,17 @@
         if (releasesCache) {
           const { timestamp, releases, version } = releasesCache;
           const currentTimestamp = Date.now() - 60 * 60 * 1000;
-          let isReadable = true;
+          const isValid = Array.isArray(releases)
+            && releases.length > 0
+            && releases.every(r => r && typeof r.changelog === 'string' && r.changelog.length > 0);
 
-          releases.forEach(r => {
-            const cl = r.changelog;
-            if (!cl || !cl.startsWith('<p>Changes since')) isReadable = false;
-          });
-
-          if (version === this.version && timestamp > currentTimestamp && isReadable) return releases;
+          if (version === this.version && timestamp > currentTimestamp && isValid) return releases;
         }
 
         const releases = await this.fetchReleases();
-        storage.set('cache:releases', { timestamp: Date.now(), releases, version: this.version });
+        if (releases.length > 0) {
+          storage.set('cache:releases', { timestamp: Date.now(), releases, version: this.version });
+        }
         return releases;
       },
       async fetchReleases() {
@@ -137,7 +137,7 @@
       },
       async fetchRelease(version = '') {
         try {
-          const release = await this.$http.get(`www/github/release/${version}`);
+          const release = await fetchGitHubRelease(version);
           const publishedAt = new Date(release.ReleasedAt);
           const linkifyOptions = { ignoreTags: ['code'] };
           let changelog = linkifyHtml(release.ChangelogHTML, linkifyOptions).replace(/<a href="/g, '<a target="_blank" rel="noreferrer noopener" href="');
