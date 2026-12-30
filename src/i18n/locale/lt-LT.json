@@ -48,6 +48,7 @@
   "bot-delete-warning": "Šis veiksmas <strong>negali</strong> būti atšauktas. Robotas <strong>{name}</strong> ir visi jo failai bus ištrinti visam laikui.",
   "bot-fav-buttons": "Spačiosiojo veiksmo mygtukas",
   "bot-fav-buttons-2fa": "2FA",
+  "bot-fav-buttons-2faok": "Priimkite visus patvirtinimus",
   "bot-fav-buttons-bgr": "BGR",
   "bot-fav-buttons-config": "Nustatymai",
   "bot-fav-buttons-description": "Pasirinktie mygtuką kurį norite rodyti ant roboto kortelės lengvam ir greitam veiksmui.",

@@ -48,6 +48,7 @@
   "bot-delete-warning": "Hành động này <strong>không thể</strong> được hoàn tác. Bot <strong>{name}</strong> sẽ bị xóa vĩnh viễn cùng với tất cả tệp tin của nó.",
   "bot-fav-buttons": "Nút hành động nhanh",
   "bot-fav-buttons-2fa": "2FA",
+  "bot-fav-buttons-2faok": "Chấp nhận toàn bộ lượt xác nhận",
   "bot-fav-buttons-bgr": "BGR",
   "bot-fav-buttons-config": "Cấu hình",
   "bot-fav-buttons-description": "Chọn một nút bạn muốn được hiển thị trên thẻ bot để hành động dễ dàng và nhanh chóng.",

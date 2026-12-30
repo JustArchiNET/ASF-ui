@@ -48,6 +48,7 @@
   "bot-delete-warning": "این حرکت قابلیت بازگشتن<strong>ندارد</strong>. ربات <strong>{name}</strong> برای همیشه در کنار فایل هایش حذف خواهد شد.",
   "bot-fav-buttons": "دکمه ی عملیات سریع",
   "bot-fav-buttons-2fa": "تایید دومرحله ای",
+  "bot-fav-buttons-2faok": "قبول همه تاییدیه ها",
   "bot-fav-buttons-bgr": "استفاده کردن کلید بازی پس زمینه ای",
   "bot-fav-buttons-config": "کانفیگ",
   "bot-fav-buttons-description": "یک دکمه ای که می خواهید در قسمت این ربات نشان داده شود را انتخاب کنید.",

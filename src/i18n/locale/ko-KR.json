@@ -48,6 +48,7 @@
   "bot-delete-warning": "이 작업은 <strong>되돌릴 수 없습니다.</strong> 봇 <strong>{name}</strong>은(는) 모든 파일과 함께 영구적으로 삭제됩니다.",
   "bot-fav-buttons": "빠른 실행 버튼",
   "bot-fav-buttons-2fa": "2단계 인증",
+  "bot-fav-buttons-2faok": "모든 확인 요청 수락",
   "bot-fav-buttons-bgr": "백그라운드 게임 등록기",
   "bot-fav-buttons-config": "환경설정",
   "bot-fav-buttons-description": "쉽고 빠른 동작을 위해 봇 카드위에 표시될 버튼을 선택하십시오.",

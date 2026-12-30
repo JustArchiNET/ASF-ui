@@ -48,6 +48,7 @@
   "bot-delete-warning": "DIS ACSHUN <strong>CANT</strong> BE UNDONE. TEH BOT <strong>{name}</strong> WILL PERMANENTLY BE DELETD TOGETHR WIF ALL IZ FILEZ.",
   "bot-fav-buttons": "QUICK ACSHUN BUTN",
   "bot-fav-buttons-2fa": "2FA",
+  "bot-fav-buttons-2faok": "ACCEPT ALL CONFIRMASHUNS",
   "bot-fav-buttons-bgr": "BGR",
   "bot-fav-buttons-config": "CONFIG",
   "bot-fav-buttons-description": "CHOOSE BUTN U WANTS 2 BE DISPLAYD ON BOT CARD 4 EASY AN QUICK ACSHUN.",
