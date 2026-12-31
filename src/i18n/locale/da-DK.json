@@ -83,6 +83,7 @@
   "clear-value-tooltip": "Ryd værdi",
   "commands": "Kommandoer",
   "commands-send": "Klik her for at sende din kommando",
+  "commands-show": "Klik her for at vise tilgængelige kommandoer",
   "commands-default": "For en liste over tilgængelige kommandoer: kommandoer\nFor en kort beskrivelse af en kommandotype: help <command>",
   "config": "Konfiguration",
   "config-invalid-license": "LicenseID er ikke gyldig!",

@@ -83,6 +83,7 @@
   "clear-value-tooltip": "Tyhjennä arvo",
   "commands": "Komennot",
   "commands-send": "Klikkaa tästä lähettääksesi komento",
+  "commands-show": "Klikkaa tästä näyttääksesi käytettävissä olevat komennot",
   "commands-default": "Käytettävissä olevien komentojen luettelo: commands\nLyhyt kuvaus komennosta: help <command>",
   "config": "Asetukset",
   "config-invalid-license": "LicenseID ei ole kelvollinen!",

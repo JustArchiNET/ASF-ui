@@ -82,6 +82,7 @@
   "clear-value-tooltip": "Borrar valor",
   "commands": "Comandos",
   "commands-send": "Haz clic aquí para enviar el comando",
+  "commands-show": "Haga clic aquí para mostrar los comandos disponibles",
   "commands-default": "Para una lista de comandos disponibles escribe: commands\nPara una breve descripción de un tipo de comando escribe: help <command>",
   "config": "Configuración",
   "config-invalid-license": "¡LicenseID no es válido!",

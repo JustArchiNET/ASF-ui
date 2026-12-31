@@ -83,6 +83,7 @@
   "clear-value-tooltip": "Vymazat hodnotu",
   "commands": "Příkazy",
   "commands-send": "Klikněte zde pro odeslání příkazu",
+  "commands-show": "Klikněte zde pro zobrazení dostupných příkazů",
   "commands-default": "Pro seznam dostupných příkazů napište: commands\nPro krátký popis typu příkazu: help <command>",
   "config": "Konfigurace",
   "config-invalid-license": "Id licence není platné!",

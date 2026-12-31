@@ -83,6 +83,7 @@
   "clear-value-tooltip": "Șterge valoarea",
   "commands": "Comenzi",
   "commands-send": "Apasă aici pentru a-ți trimite comanda",
+  "commands-show": "Click aici pentru a afișa comenzile disponibile",
   "commands-default": "Pentru o listă de tipuri de comenzi disponibile: commands\nPentru o scurtă descriere a tipului de comandă: help <command>",
   "config": "Configurație",
   "config-invalid-license": "LicenseID nu este valid!",

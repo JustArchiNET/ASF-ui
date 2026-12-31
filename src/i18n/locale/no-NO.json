@@ -81,6 +81,7 @@
   "clear-value-tooltip": "Tøm verdi",
   "commands": "Kommandoer",
   "commands-send": "Klikk her for å sende din kommando",
+  "commands-show": "Klikk her for å vise tilgjengelige kommandoer",
   "commands-default": "For en liste over tilgjengelige kommandoer type: commands\nFor en kort beskrivelse av en kommandotype: help <command>",
   "config": "Konfigurasjon",
   "config-invalid-license": "Lisens-ID er ikke gyldig!",

@@ -83,6 +83,7 @@
   "clear-value-tooltip": "清除值",
   "commands": "命令",
   "commands-send": "点击此处发送您的命令",
+  "commands-show": "点击这里显示可用的命令",
   "commands-default": "要获取可用命令列表，请输入：commands\n要获取命令简介，请输入：help <command>",
   "config": "配置",
   "config-invalid-license": "LicenseID 无效！",

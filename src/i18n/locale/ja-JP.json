@@ -83,6 +83,7 @@
   "clear-value-tooltip": "値をクリア",
   "commands": "コマンド",
   "commands-send": "コマンドを送信するにはここをクリック",
+  "commands-show": "利用可能なコマンドを表示するにはここをクリック",
   "commands-default": "利用可能なコマンドの一覧を表示するには: commands\nコマンドの簡潔な説明を表示するには: help <command>",
   "config": "設定",
   "config-invalid-license": "ライセンスIDが有効ではありません",

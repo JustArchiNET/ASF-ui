@@ -83,6 +83,7 @@
   "clear-value-tooltip": "Duidelijke waarde",
   "commands": "Commando's",
   "commands-send": "Klik hier om uw opdracht te verzenden",
+  "commands-show": "Klik hier om beschikbare commando's te tonen",
   "commands-default": "Voor een lijst met beschikbare opdrachten typt u: opdrachten\nVoor een korte beschrijving van een commando typt u: help <command>",
   "config": "Configuratie",
   "config-invalid-license": "LicentieID is niet geldig!",

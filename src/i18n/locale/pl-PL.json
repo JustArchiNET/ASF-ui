@@ -83,6 +83,7 @@
   "clear-value-tooltip": "Wyczyść wartość",
   "commands": "Komendy",
   "commands-send": "Kliknij tutaj, aby wysłać komendę",
+  "commands-show": "Kliknij tutaj, aby wyświetlić dostępne polecenia",
   "commands-default": "Aby wyświetlić listę dostępnych poleceń, wpisz: commands\nAby wyświetlić krótki opis typu polecenia, wpisz: help <command>",
   "config": "Konfiguracja",
   "config-invalid-license": "LicenseID jest nieprawidłowy!",

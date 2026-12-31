@@ -82,6 +82,7 @@
   "clear-value-tooltip": "Εκκαθάριση τιμής",
   "commands": "Εντολές",
   "commands-send": "Κάντε κλικ εδώ για να στείλετε την εντολή σας",
+  "commands-show": "Κάντε κλικ εδώ για να εμφανίσετε τις διαθέσιμες εντολές",
   "commands-default": "Για μια λίστα διαθέσιμων εντολών: commands\nΓια μια σύντομη περιγραφή ενός τύπου εντολής: help <command>",
   "config": "Ρυθμίσεις",
   "config-invalid-license": "Το LicenseID δεν είναι έγκυρο!",

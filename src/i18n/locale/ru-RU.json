@@ -82,6 +82,7 @@
   "clear-value-tooltip": "Очистить значение",
   "commands": "Команды",
   "commands-send": "Нажмите здесь, чтобы отправить свою команду",
+  "commands-show": "Нажмите здесь, чтобы показать доступные команды",
   "commands-default": "Для списка доступных команд введите: commands\nДля краткого описания типа команды: help <command>",
   "config": "Конфигурация",
   "config-invalid-license": "Неверный LicenceID!",

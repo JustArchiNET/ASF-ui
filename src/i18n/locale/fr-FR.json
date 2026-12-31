@@ -83,6 +83,7 @@
   "clear-value-tooltip": "Effacer la valeur",
   "commands": "Commandes",
   "commands-send": "Cliquez ici pour envoyer votre commande",
+  "commands-show": "Cliquez ici pour afficher les commandes disponibles",
   "commands-default": "Pour une liste de commandes disponibles, tapez : commands\nPour une courte description d'un type de commande : help <commande>",
   "config": "Configuration",
   "config-invalid-license": "LicenceID n'est pas valide !",

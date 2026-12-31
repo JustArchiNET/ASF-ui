@@ -83,6 +83,7 @@
   "clear-value-tooltip": "Wert löschen",
   "commands": "Befehle",
   "commands-send": "Hier klicken um den Befehl zu senden",
+  "commands-show": "Hier klicken, um verfügbare Befehle anzuzeigen",
   "commands-default": "Für eine Liste aller verfügbaren Befehle tippen Sie: commands\nFür eine kurze Beschreibung eines Befehls stattdessen: help <command>",
   "config": "Konfiguration",
   "config-invalid-license": "Lizenz-ID ist ungültig!",

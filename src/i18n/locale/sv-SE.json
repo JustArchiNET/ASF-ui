@@ -83,6 +83,7 @@
   "clear-value-tooltip": "Rensa värde",
   "commands": "Kommandon",
   "commands-send": "Klicka här för att skicka ditt kommando",
+  "commands-show": "Klicka här för att visa tillgängliga kommandon",
   "commands-default": "För en lista över tillgängliga kommando skriv: commands\nFör en kort beskrivning av en kommandotyp: help <command>",
   "config": "Konfig",
   "config-invalid-license": "LicenseID är inte giltigt!",
