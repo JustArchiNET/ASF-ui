@@ -111,6 +111,11 @@ export function post(endpoint, data, options = {}) {
   return http.post(endpoint, data, options).then(processResponse).catch(catchError);
 }
 
+// Some endpoints report their outcome in "Message" instead of "Result"
+export function postForMessage(endpoint, data, options = {}) {
+  return http.post(endpoint, data, options).then(checkForError).then(response => response.data.Message).catch(catchError);
+}
+
 export function del(endpoint, options = {}) {
   return http.delete(endpoint, options).then(processResponse).catch(catchError);
 }
@@ -133,6 +138,7 @@ export default {
       authenticate,
       get,
       post,
+      postForMessage,
       del,
       command,
       botAction,
