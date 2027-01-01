@@ -1,0 +1,142 @@
+import { test, expect, botCard, field, openBot } from './fixtures';
+
+// What the editor sends back when nothing was changed: uint64 values only as string
+function editable(config: Record<string, any>) {
+  const { SteamMasterClanID, SteamOwnerID, ...rest } = JSON.parse(JSON.stringify(config));
+  return rest;
+}
+
+test('saves every kind of bot setting and leaves the rest untouched', async ({ page, asf }) => {
+  const original = editable(asf.bots.alpha.BotConfig);
+  await openBot(page, 'alpha', 'config');
+
+  await field(page, 'Enabled').getByRole('button', { name: '✔' }).click();
+  await page.locator('#OnlineStatus').selectOption({ label: 'Busy' });
+  await expect(page.locator('#OnlineStatus option', { hasText: 'Max' })).toHaveCount(0);
+  await page.locator('#BotBehaviour').selectOption({ label: 'DismissInventoryNotifications' });
+  await field(page, 'BotBehaviour').getByRole('button', { name: 'RejectInvalidFriendInvites' }).click();
+  await page.locator('#HoursUntilCardDrops').fill('5');
+  await page.locator('#CustomGamePlayedWhileFarming').fill('Testing');
+  await page.locator('#LootableTypes').selectOption({ label: 'Emoticon' });
+  await field(page, 'LootableTypes').getByRole('button', { name: 'BoosterPack' }).click();
+  await page.locator('#FarmingOrders').selectOption({ label: 'AppIDsAscending' });
+  await page.locator('#s_SteamMasterClanID').fill('103582791400000002');
+
+  const permissions = field(page, 'SteamUserPermissions');
+  await permissions.locator('.multiselect').click();
+  await permissions.locator('.multiselect__input').fill('76561198000000099');
+  await permissions.locator('.multiselect__input').press('Enter');
+  await permissions.locator('select').selectOption({ label: 'Operator' });
+  await permissions.getByRole('button', { name: 'Add' }).click();
+  await permissions.getByRole('button', { name: '76561198000000001' }).click();
+
+  const games = field(page, 'GamesPlayedWhileIdle');
+  await expect(games.getByRole('button', { name: 'Team Fortress 2 (440)' })).toBeVisible();
+  await games.locator('.multiselect').click();
+  await games.locator('.multiselect__input').fill('portal');
+  await expect(games.locator('.multiselect__option', { hasText: 'Portal 2 (620)' })).toBeVisible();
+  await games.locator('.multiselect__input').press('Enter');
+  await expect(games.getByRole('button', { name: 'Portal 2 (620)' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page).toHaveURL('/bot/alpha');
+
+  expect(asf.find('POST', 'bot/alpha').map(({ body }) => body)).toEqual([{
+    botConfig: {
+      ...original,
+      Enabled: true,
+      OnlineStatus: 2,
+      BotBehaviour: 8,
+      HoursUntilCardDrops: 5,
+      CustomGamePlayedWhileFarming: 'Testing',
+      LootableTypes: [2, 3, 5],
+      FarmingOrders: [2, 1],
+      s_SteamMasterClanID: '103582791400000002',
+      SteamUserPermissions: { '76561198000000099': 2 },
+      GamesPlayedWhileIdle: [440, 620],
+    },
+  }]);
+});
+
+test('does not save a bot config without changes', async ({ page, asf }) => {
+  await openBot(page, 'alpha', 'config');
+  await page.locator('#HoursUntilCardDrops').fill('5');
+  await page.locator('#HoursUntilCardDrops').fill('3');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('You did not make any changes!')).toBeVisible();
+  expect(asf.find('POST', 'bot/alpha')).toHaveLength(0);
+});
+
+test('only clears a secret value on request', async ({ page, asf }) => {
+  const original = editable(asf.bots.alpha.BotConfig);
+  await openBot(page, 'alpha', 'config');
+  await field(page, 'SteamLogin').locator('.input-string__clear').click();
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page).toHaveURL('/bot/alpha');
+  expect(asf.find('POST', 'bot/alpha').map(({ body }) => body)).toEqual([{ botConfig: { ...original, SteamLogin: null } }]);
+});
+
+test('carries an encrypted password over to the bot config, but not in the address', async ({ page, asf }) => {
+  await openBot(page, 'alpha', 'config');
+  await field(page, 'SteamPassword').locator('label [data-icon="key"]').click();
+  await expect(page).toHaveURL('/bot/alpha/config/SteamPassword/encrypt');
+
+  await page.locator('#PasswordFormat').selectOption({ label: 'AES' });
+  await page.locator('#password').fill('hunter2');
+  await page.getByRole('button', { name: 'Encrypt' }).click();
+
+  await expect(page).toHaveURL('/bot/alpha/config');
+  await expect(page.locator('#SteamPassword')).toHaveValue('protected(hunter2)');
+  expect(asf.find('POST', 'asf/encrypt').map(({ body }) => body)).toEqual([{ CryptoMethod: 1, StringToEncrypt: 'hunter2' }]);
+
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page).toHaveURL('/bot/alpha');
+  expect(asf.find('POST', 'bot/alpha')[0].body.botConfig).toMatchObject({ PasswordFormat: 1, SteamPassword: 'protected(hunter2)' });
+});
+
+test('saves the ASF config with a hashed password and waits for the restart', async ({ page, asf }) => {
+  const original = editable(asf.globalConfig);
+  await page.goto('/asf-config');
+  await field(page, 'IPCPassword').locator('label [data-icon="key"]').click();
+  await page.locator('.modal #IPCPasswordFormat').selectOption({ label: 'SCrypt' });
+  await page.locator('#hash').fill('hunter2');
+  await page.locator('#hash').press('Enter');
+  await expect(page).toHaveURL('/asf-config');
+  await expect(page.locator('#IPCPassword')).toHaveValue('protected(hunter2)');
+
+  const blacklist = field(page, 'Blacklist');
+  await blacklist.locator('input').fill('440');
+  await blacklist.locator('input').press('Enter');
+
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('Restart in progress, please wait...')).toBeVisible();
+  await expect(page.getByText('Restarted!')).toBeVisible();
+  await expect(page).toHaveURL('/bots');
+  expect(asf.find('POST', 'asf').map(({ body }) => body)).toEqual([{
+    globalConfig: { ...original, Blacklist: [440, 730], IPCPassword: 'protected(hunter2)', IPCPasswordFormat: 1 },
+  }]);
+});
+
+test('changes selected settings of several bots at once', async ({ page, asf }) => {
+  const original = JSON.parse(JSON.stringify(asf.bots.alpha.BotConfig));
+  await page.goto('/mass-editor');
+  await botCard(page, 'alpha').click();
+  await botCard(page, 'charlie').click();
+  await page.getByRole('button', { name: 'Next' }).click();
+
+  await page.locator('.multiselect').click();
+  for (const name of ['OnlineStatus', 'HoursUntilCardDrops', 'FarmingOrders']) await page.locator('.multiselect__option', { hasText: name }).click();
+  await page.locator('.multiselect__option', { hasText: 'FarmingOrders' }).click(); // Deselects it again
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Next' }).click();
+
+  await page.locator('#OnlineStatus').selectOption({ label: 'Away' });
+  await page.locator('#HoursUntilCardDrops').fill('7');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('Configs for selected bots have been saved!')).toBeVisible();
+
+  const expected = [{ botConfig: { ...original, OnlineStatus: 3, HoursUntilCardDrops: 7 } }];
+  for (const name of ['alpha', 'charlie']) expect(asf.find('POST', `bot/${name}`).map(({ body }) => body), name).toEqual(expected);
+  expect(asf.find('POST', 'bot/bravo')).toHaveLength(0);
+});

@@ -9,7 +9,8 @@
     "lint": "eslint src scripts webpack --fix",
     "build": "webpack --config webpack/config.prod.js",
     "build:analyze": "webpack --config webpack/config.analyze.js",
-    "deploy": "webpack --config webpack/config.deploy.js"
+    "deploy": "webpack --config webpack/config.deploy.js",
+    "test:e2e": "playwright test"
   },
   "private": true,
   "devDependencies": {
@@ -17,6 +18,7 @@
     "@babel/eslint-parser": "7.29.20",
     "@babel/plugin-syntax-dynamic-import": "7.8.3",
     "@babel/preset-env": "7.29.20",
+    "@playwright/test": "1.66.1",
     "babel-loader": "10.1.1",
     "before-build-webpack": "0.2.15",
     "copy-webpack-plugin": "13.0.1",
