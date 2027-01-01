@@ -97,31 +97,32 @@
 </script>
 
 <style lang="scss">
-  @import './style/settings';
-  @import './style/components';
+  @use 'sass:color';
+  @use './style/settings' as *;
+  @use './style/components';
 
   :root {
     --navigation-width: #{$size-navigation};
     --navigation-height: #{$size-navigation-small};
     --color-theme: #{$color-theme-blue};
-    --color-theme-dark: #{darken($color-theme-blue, 5)};
-    --color-theme-light: #{lighten($color-theme-blue, 5)};
+    --color-theme-dark: #{color.adjust($color-theme-blue, $lightness: -5%)};
+    --color-theme-light: #{color.adjust($color-theme-blue, $lightness: 5%)};
     --color-text: #{$color-text};
     --color-text-dark: #{$color-text-dark};
     --color-text-info: #{$color-text-info};
-    --color-text-secondary: #{darken($color-text, 10)};
-    --color-text-disabled: #{darken($color-text, 25)};
-    --color-border: #{darken($color-text, 25)};
+    --color-text-secondary: #{color.adjust($color-text, $lightness: -10%)};
+    --color-text-disabled: #{color.adjust($color-text, $lightness: -25%)};
+    --color-border: #{color.adjust($color-text, $lightness: -25%)};
     --color-background: #ecf0f5;
     --color-background-modal: #ecf0f5;
     --color-background-light: #fff;
     --color-background-dark: #a7a7a7;
     --color-navigation: #222d32;
-    --color-navigation-dark: #{darken(#222d32, 3)};
-    --color-navigation-darker: #{darken(#222d32, 10)};
+    --color-navigation-dark: #{color.adjust(#222d32, $lightness: -3%)};
+    --color-navigation-darker: #{color.adjust(#222d32, $lightness: -10%)};
 
     --color-button-cancel: #{$color-theme-red};
-    --color-button-cancel-active: #{lighten($color-theme-red, 5)};
+    --color-button-cancel-active: #{color.adjust($color-theme-red, $lightness: 5%)};
     --color-button-default: #222d32;
 
     --color-releases-pre: var(--color-text-secondary);
@@ -196,8 +197,8 @@
     --color-text-dark: #94999b;
     --color-text-info: #ffa500;
     --color-border: rgba(0, 0, 0, .5);
-    --color-text-secondary: #{darken(#bfbfbf, 10)};
-    --color-text-disabled: #{darken(#bfbfbf, 20)};
+    --color-text-secondary: #{color.adjust(#bfbfbf, $lightness: -10%)};
+    --color-text-disabled: #{color.adjust(#bfbfbf, $lightness: -20%)};
     --color-button-default: #4f5454;
     --color-releases-pre: var(--color-text-dark);
     --color-releases-code: rgb(205 217 229 / 15%);
@@ -205,40 +206,40 @@
 
   .theme-blue {
     --color-theme: #{$color-theme-blue};
-    --color-theme-dark: #{darken($color-theme-blue, 5)};
-    --color-theme-light: #{lighten($color-theme-blue, 5)};
+    --color-theme-dark: #{color.adjust($color-theme-blue, $lightness: -5%)};
+    --color-theme-light: #{color.adjust($color-theme-blue, $lightness: 5%)};
   }
 
   .theme-red {
     --color-theme: #{$color-theme-red};
-    --color-theme-dark: #{darken($color-theme-red, 5)};
-    --color-theme-light: #{lighten($color-theme-red, 5)};
-    --color-button-cancel: #{darken($color-theme-orange, 5)};
+    --color-theme-dark: #{color.adjust($color-theme-red, $lightness: -5%)};
+    --color-theme-light: #{color.adjust($color-theme-red, $lightness: 5%)};
+    --color-button-cancel: #{color.adjust($color-theme-orange, $lightness: -5%)};
     --color-button-cancel-active: #{$color-theme-orange};
   }
 
   .theme-teal {
     --color-theme: #{$color-theme-teal};
-    --color-theme-dark: #{darken($color-theme-teal, 5)};
-    --color-theme-light: #{lighten($color-theme-teal, 5)};
+    --color-theme-dark: #{color.adjust($color-theme-teal, $lightness: -5%)};
+    --color-theme-light: #{color.adjust($color-theme-teal, $lightness: 5%)};
   }
 
   .theme-purple {
     --color-theme: #{$color-theme-purple};
-    --color-theme-dark: #{darken($color-theme-purple, 5)};
-    --color-theme-light: #{lighten($color-theme-purple, 5)};
+    --color-theme-dark: #{color.adjust($color-theme-purple, $lightness: -5%)};
+    --color-theme-light: #{color.adjust($color-theme-purple, $lightness: 5%)};
   }
 
   .theme-green {
     --color-theme: #{$color-theme-green};
-    --color-theme-dark: #{darken($color-theme-green, 5)};
-    --color-theme-light: #{lighten($color-theme-green, 5)};
+    --color-theme-dark: #{color.adjust($color-theme-green, $lightness: -5%)};
+    --color-theme-light: #{color.adjust($color-theme-green, $lightness: 5%)};
   }
 
   .theme-orange {
     --color-theme: #{$color-theme-orange};
-    --color-theme-dark: #{darken($color-theme-orange, 5)};
-    --color-theme-light: #{lighten($color-theme-orange, 5)};
+    --color-theme-dark: #{color.adjust($color-theme-orange, $lightness: -5%)};
+    --color-theme-light: #{color.adjust($color-theme-orange, $lightness: 5%)};
   }
 
   .content {

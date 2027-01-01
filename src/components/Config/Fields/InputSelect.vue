@@ -124,5 +124,5 @@
 </script>
 
 <style lang="scss">
-  @import "../../../style/partials/multiselect";
+  @use "../../../style/partials/multiselect";
 </style>

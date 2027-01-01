@@ -132,7 +132,7 @@
 </script>
 
 <style lang="scss">
-  @import "../../../style/partials/multiselect";
+  @use "../../../style/partials/multiselect";
 
   .form-item__hint {
     color: var(--color-text-dark);

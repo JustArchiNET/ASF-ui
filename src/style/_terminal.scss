@@ -1,4 +1,4 @@
-@import './settings';
+@use 'settings' as *;
 
 .terminal {
 	background: black;

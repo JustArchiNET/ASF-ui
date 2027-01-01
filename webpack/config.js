@@ -108,6 +108,8 @@ module.exports = {
       template: './src/index.html',
     }),
   ],
+  // vue-loader 15 default-imports every style block, but vue-style-loader has no default export
+  ignoreWarnings: [/export 'default' \(imported as 'style\d+'\) was not found in '[^']*\?vue&type=style/],
   watchOptions: {
     ignored: /generated/,
   },

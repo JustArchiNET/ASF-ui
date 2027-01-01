@@ -1,9 +1,8 @@
-@import 'settings';
-@import 'container';
-@import 'typhography';
-@import 'form';
-@import 'terminal';
-@import 'status';
-@import 'notification';
-@import 'utility';
-@import 'tooltip';
+@use 'container';
+@use 'typhography';
+@use 'form';
+@use 'terminal';
+@use 'status';
+@use 'notification';
+@use 'utility';
+@use 'tooltip';
