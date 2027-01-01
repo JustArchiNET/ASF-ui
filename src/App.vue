@@ -29,10 +29,10 @@ watchEffect(() => {
   document.body.style.overflowY = route.meta.modal ? 'hidden' : 'auto';
 });
 
-// The setup page explains what is wrong and how to get back
+// The setup page explains what is wrong, and returns to the current page once it is solved
 watch(() => auth.status, (status) => {
   if (!['GATEWAY_TIMEOUT', 'NETWORK_ERROR', 'RATE_LIMITED', 'UNAUTHORIZED'].includes(status)) return;
-  if (route.name && route.name !== 'setup') router.replace({ name: 'setup' });
+  if (route.name && route.name !== 'setup') router.replace({ name: 'setup', state: { returnTo: route.fullPath } });
 }, { immediate: true });
 
 useEventListener('resize', () => {

@@ -41,10 +41,10 @@ const steps = computed(() => {
   const missing = missingBots ?? (selectedParams.value.length ? undefined : t('mass-editor-properties-disabled'));
 
   return [
-    { name: 'bots' },
-    { name: 'properties', blockedBy: missingBots },
-    { name: 'values', blockedBy: missing },
-    { name: 'check', blockedBy: missing },
+    { name: 'bots', title: t('bots') },
+    { name: 'properties', title: t('mass-editor-step-properties'), blockedBy: missingBots },
+    { name: 'values', title: t('mass-editor-step-values'), blockedBy: missing },
+    { name: 'check', title: t('mass-editor-step-check'), blockedBy: missing },
   ];
 });
 

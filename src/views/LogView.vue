@@ -17,7 +17,16 @@ const lines = shallowReactive<(LogLine & { id: number })[]>([]);
 let firstId = 0;
 let lastId = 0;
 
-useLiveLog((newLines) => {
+/** How many lines of the file are not shown yet, unknown until they are needed */
+const remaining = ref<number | null>(null);
+
+useLiveLog((newLines, isReconnected) => {
+  // Lines may be missing in between and ASF starts a new file when it restarts, so this starts over like a reload
+  if (isReconnected) {
+    lines.length = 0;
+    remaining.value = null;
+  }
+
   for (const line of newLines) lines.push({ id: lastId++, ...parseLogLine(line) });
 });
 
@@ -32,8 +41,6 @@ watch(() => lines.length, async () => {
 // Lines from the log file
 const loading = ref(false);
 const downloading = ref(false);
-/** How many lines of the file are not shown yet, unknown until they are needed */
-const remaining = ref<number | null>(null);
 const isComplete = computed(() => remaining.value !== null && remaining.value <= 0);
 
 async function loadPrevious() {

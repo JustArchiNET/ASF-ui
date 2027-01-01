@@ -164,6 +164,43 @@ test('shows an error when the log is closed, but not when leaving the page', asy
   await expect(page.getByText('Websocket error! Error code: 1011')).toBeVisible();
 });
 
+test('reconnects the log and returns to it after ASF was gone', async ({ page, asf }) => {
+  const lines = page.locator('.terminal-message');
+  const send = (text: string) => asf.log!.send(JSON.stringify({ Result: `2026-12-31 10:00:00|ArchiSteamFarm-1|INFO|ASF|${text}` }));
+  await page.goto('/log');
+  await expect.poll(() => asf.log).not.toBeNull();
+  send('first');
+  send('second');
+  await expect(lines).toHaveCount(2);
+
+  // ASF sends its latest lines again, they must not appear twice
+  const before = asf.log;
+  await before!.close({ code: 1000 });
+  await expect.poll(() => asf.log !== before).toBe(true);
+  send('second');
+  send('third');
+  await expect(lines).toContainText(['second', 'third']);
+  await expect(lines).toHaveCount(2);
+
+  asf.down = true;
+  await asf.log!.close({ code: 1000 });
+  await expect(page).toHaveURL('/setup');
+  asf.down = false;
+  await expect(page).toHaveURL('/log', { timeout: 10_000 });
+});
+
+test('does not try a wrong password again when the log is closed', async ({ page, asf }) => {
+  await page.goto('/log');
+  await expect.poll(() => asf.log).not.toBeNull();
+  const closed = asf.log;
+  asf.password = 'changed';
+  await closed!.close({ code: 1000 });
+  await expect(page).toHaveURL('/setup');
+  await page.waitForTimeout(3000);
+  expect(asf.log).toBe(closed);
+  expect(asf.requests.filter(({ path, method, headers }) => method === 'GET' && path === 'asf' && headers.authentication !== 'changed').length).toBeLessThan(5);
+});
+
 test('shows thousands of log lines quickly', async ({ page, asf }) => {
   await page.goto('/log');
   await expect.poll(() => asf.log).not.toBeNull();

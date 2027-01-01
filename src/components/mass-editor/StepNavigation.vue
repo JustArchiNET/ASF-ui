@@ -1,6 +1,7 @@
 <script lang="ts">
 export interface Step {
   name: string;
+  title: string;
   /** What is missing before this step can be opened */
   blockedBy?: string;
 }
@@ -32,7 +33,7 @@ function open({ name, blockedBy }: Step) {
         <div class="wizard__step-number">
           {{ index + 1 }}
         </div>
-        <span class="wizard__step-name">{{ step.name }}</span>
+        <span class="wizard__step-name">{{ step.title }}</span>
       </div>
       <div
         v-if="index !== 0"

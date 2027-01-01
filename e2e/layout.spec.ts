@@ -25,10 +25,10 @@ test('shows the setup page while ASF is down and continues by itself', async ({ 
   await expect(page).toHaveURL('/setup');
   await expect(page.locator('.status-text')).toContainText('4');
   asf.down = false;
-  await expect(page).toHaveURL('/bots');
-  // The setup page is gone, so it must not react to this connection loss anymore
-  await page.getByRole('link', { name: 'Plugins' }).click();
   await expect(page).toHaveURL('/plugins');
+  // The setup page is gone, so it must not react to this connection loss anymore
+  await page.getByRole('link', { name: 'Bots', exact: true }).click();
+  await expect(page).toHaveURL('/bots');
 });
 
 test('notifications can be clicked, held and disappear', async ({ page }) => {

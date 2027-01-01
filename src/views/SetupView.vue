@@ -90,7 +90,7 @@ onMounted(async () => {
 
 // Nothing left to do here once ASF accepts our requests
 watch(() => ready.value && auth.authenticated, (done) => {
-  if (done) router.replace({ name: 'home' });
+  if (done) router.replace(window.history.state?.returnTo ?? { name: 'home' });
 });
 </script>
 
