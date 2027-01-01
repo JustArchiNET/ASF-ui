@@ -23,7 +23,7 @@ export class Asf {
     // Nothing may leave the machine: fonts, avatars and links outside the app get an empty answer
     await page.route(url => url.hostname !== '127.0.0.1', route => route.fulfill({ status: 200, body: '' }));
     await page.route('**/swagger/ASF/swagger.json', route => route.fulfill({ json: swagger }));
-    await page.route(/\/api\//i, route => this.handle(route));
+    await page.route(url => /^(\/ASF)?\/api\//.test(url.pathname), route => this.handle(route));
     await page.routeWebSocket(/\/api\/nlog/, socket => { this.log = socket; });
   }
 
