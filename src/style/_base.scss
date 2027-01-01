@@ -53,6 +53,13 @@ button {
 	}
 }
 
+// iPhones zoom into a field with smaller text once it gets the focus, and stay there. Only they know this property.
+@supports (-webkit-touch-callout: none) {
+	input, select, textarea {
+		font-size: 16px !important;
+	}
+}
+
 // Only while the keyboard is used
 a, button {
 	&:focus-visible {
