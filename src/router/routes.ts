@@ -18,13 +18,15 @@ declare module 'vue-router' {
 // Stands in for every view that is still in legacy/views, the comment names the file
 const pending = () => import('@/views/MigrationView.vue');
 
-const Bots = pending; // Bots.vue
+const Bots = () => import('@/views/BotsView.vue');
 const AsfConfig = pending; // ASFConfig.vue
 
 const botWindow = (path: string, name: string, modal: () => Promise<RouteComponent>, arrows = false): RouteRecordRaw => ({
   path: `/bot/${path}`,
   name,
   components: { default: Bots, modal },
+  // "bot" is only a name, so the views get it as "name"
+  props: { modal: ({ params: { bot, ...params } }) => ({ name: bot, ...params }) },
   meta: { title: 'bots', modal: true, arrows, closeRoute: 'bots' },
 });
 
@@ -35,14 +37,14 @@ export const routes: RouteRecordRaw[] = [
   { path: '/bots', name: 'bots', component: Bots, meta: { title: 'bots' } },
   { path: '/bot', redirect: { name: 'bots' } },
   botWindow('new', 'bot-create', pending /* modals/BotCreate.vue */),
-  botWindow(':bot', 'bot', pending /* modals/Bot.vue */, true),
+  botWindow(':bot', 'bot', () => import('@/views/bot/BotView.vue'), true),
   botWindow(':bot/config', 'bot-config', pending /* modals/BotConfig.vue */, true),
   botWindow(':bot/config/:label/encrypt', 'password-encrypt', pending /* modals/PasswordEncrypt.vue */),
-  botWindow(':bot/bgr', 'bot-bgr', pending /* modals/BotBGR.vue */, true),
-  botWindow(':bot/2fa', 'bot-2fa', pending /* modals/Bot2FA.vue */, true),
-  botWindow(':bot/2fa/delete', 'bot-2fa-delete', pending /* modals/Bot2FADelete.vue */, true),
-  botWindow(':bot/input/:type', 'bot-input', pending /* modals/BotInput.vue */),
-  botWindow(':bot/delete', 'bot-delete', pending /* modals/BotDelete.vue */),
+  botWindow(':bot/bgr', 'bot-bgr', () => import('@/views/bot/BotBgrView.vue'), true),
+  botWindow(':bot/2fa', 'bot-2fa', () => import('@/views/bot/BotTwoFactorView.vue'), true),
+  botWindow(':bot/2fa/delete', 'bot-2fa-delete', () => import('@/views/bot/BotTwoFactorDeleteView.vue'), true),
+  botWindow(':bot/input/:type(Login|Password|SteamGuard|SteamParentalCode|TwoFactorAuthentication)', 'bot-input', () => import('@/views/bot/BotInputView.vue')),
+  botWindow(':bot/delete', 'bot-delete', () => import('@/views/bot/BotDeleteView.vue')),
   botWindow(':bot/copy', 'bot-copy', pending /* modals/BotCopy.vue */),
 
   { path: '/commands', name: 'commands', component: pending /* Commands.vue */, meta: { title: 'commands' } },

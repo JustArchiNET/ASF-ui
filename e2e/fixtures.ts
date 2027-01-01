@@ -19,11 +19,13 @@ export class Asf {
   down = false;
   startTime = Date.now() - 3_600_000;
   requests: ApiRequest[] = [];
+  redeemed: Record<'UsedKeys' | 'UnusedKeys', Record<string, string>> = { UsedKeys: {}, UnusedKeys: {} };
+  private tokens = 0;
   log: WebSocketRoute | null = null;
 
   async install(page: Page) {
     // Nothing may leave the machine: fonts, avatars and links outside the app get an empty answer
-    await page.route(url => url.hostname !== '127.0.0.1', route => route.fulfill({ status: 200, body: '' }));
+    await page.route(url => url.hostname !== '127.0.0.1', route => (route.request().url().endsWith('.jpg') ? route.fulfill({ path: 'public/images/defaultAvatar.jpg' }) : route.fulfill({ status: 200, body: '' })));
     await page.route('**/swagger/ASF/swagger.json', route => route.fulfill({ json: swagger }));
     await page.route(url => /^(\/ASF)?\/api\//.test(url.pathname), route => this.handle(route));
     await page.routeWebSocket(/\/api\/nlog/, socket => { this.log = socket; });
@@ -58,9 +60,9 @@ export class Asf {
   }
 
   private respond({ method, path, search, body }: ApiRequest): unknown {
-    const [root, name, action] = path.split('/');
+    const [root, name, action, detail] = path.split('/');
 
-    if (root === 'bot') return this.respondBot(method, name, action, body);
+    if (root === 'bot') return this.respondBot(method, name, [action, detail].filter(Boolean).join('/'), body);
 
     switch (`${method} ${path}`) {
       case 'GET asf':
@@ -111,7 +113,9 @@ export class Asf {
     return undefined;
   }
 
-  private respondBot(method: string, name: string, action: string | undefined, body: any): unknown {
+  private respondBot(method: string, name: string, action: string, body: any): unknown {
+    const answer = (Result: unknown, Message = 'OK') => ({ [name]: { Success: true, Message, Result } });
+
     if (method === 'GET' && !action) return clone(name === 'asf' ? this.bots : { [name]: this.bots[name] });
 
     if (method === 'DELETE' && !action) {
@@ -130,6 +134,18 @@ export class Asf {
       case 'stop': this.bots[name].KeepRunning = false; return null;
       case 'pause': this.bots[name].CardsFarmer.Paused = true; return null;
       case 'resume': this.bots[name].CardsFarmer.Paused = false; return null;
+      case 'input':
+        this.bots[name].RequiredInput = 0;
+        return null;
+      case 'twoFactorAuthentication':
+        this.bots[name].HasMobileAuthenticator = method === 'POST';
+        return answer(null);
+      case 'twoFactorAuthentication/token': return answer(`TOK${name[0].toUpperCase()}${++this.tokens}`);
+      case 'twoFactorAuthentication/confirmations': return answer(null, body.accept ? 'Handled 3 confirmations' : 'Handled 0 confirmations');
+      case 'gamesToRedeemInBackground':
+        if (method === 'DELETE') this.redeemed = { UsedKeys: {}, UnusedKeys: {} };
+        if (method === 'POST') return { [name]: body.gamesToRedeemInBackground };
+        return { [name]: this.redeemed };
       default: return undefined;
     }
   }

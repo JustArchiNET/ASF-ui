@@ -35,6 +35,13 @@ export function t(key: MessageKey, values?: MessageValues) {
   return messageLocale ? format(messages[messageLocale]![key]!, values, messageLocale) : key;
 }
 
+const escapeHtml = (text: string) => text.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
+
+/** Like t(), for messages that contain HTML. The values may come from anywhere, so they are only ever shown as text. */
+export function tHtml(key: MessageKey, values: Record<string, string | number> = {}) {
+  return t(key, Object.fromEntries(Object.entries(values).map(([name, value]) => [name, escapeHtml(String(value))])));
+}
+
 async function loadLocale(name: string) {
   const load = loaders.get(name);
   if (!load) throw new Error(`Locale "${name}" is not available`);

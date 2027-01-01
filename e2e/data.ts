@@ -87,7 +87,7 @@ const createBotConfig = () => ({
   SteamUserPermissions: { '76561198000000001': 3 },
 });
 
-export const createBot = (name: string, changes: Record<string, any> = {}) => ({
+export const createBot = (name: string, changes: Record<string, any> = {}): Record<string, any> => ({
   BotName: name,
   Nickname: null,
   s_SteamID: '0',

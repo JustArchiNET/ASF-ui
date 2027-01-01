@@ -1,15 +1,13 @@
 <script setup lang="ts">
-import { faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import humanizeDuration from 'humanize-duration';
 import linkifyHtml from 'linkify-html';
 import { computed, ref } from 'vue';
+import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import useAsfUpdate from '@/composables/useAsfUpdate';
 import { t } from '@/i18n';
 import { updateChannels, useAsfStore } from '@/stores/asf';
 import compareVersion from '@/utils/compareVersion';
 import fetchGitHubRelease from '@/utils/fetchGitHubRelease';
-import getLocaleForHD from '@/utils/getLocaleForHD';
+import formatDuration from '@/utils/formatDuration';
 import renderGitHubReferences from '@/utils/renderGitHubReferences';
 
 interface Release {
@@ -33,8 +31,7 @@ const installableRelease = computed(() => {
 });
 
 function getTimeText(releasedAt: Date) {
-  const time = humanizeDuration(Date.now() - releasedAt.getTime(), {
-    language: getLocaleForHD(),
+  const time = formatDuration((Date.now() - releasedAt.getTime()) / 1000, {
     largest: 2,
     maxDecimalPoints: 0,
     conjunction: t('released-ago-conjunction'),
@@ -85,16 +82,7 @@ load();
   <main class="main-container main-container--fullheight">
     <div class="container">
       <div class="releases">
-        <h3
-          v-if="loading"
-          class="subtitle"
-        >
-          <FontAwesomeIcon
-            :icon="faSpinner"
-            size="lg"
-            spin
-          />
-        </h3>
+        <LoadingSpinner v-if="loading" />
 
         <h3
           v-else-if="!releases.length"

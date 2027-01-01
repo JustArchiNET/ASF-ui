@@ -4,6 +4,8 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import copy from 'copy-to-clipboard';
 import { ref } from 'vue';
 import * as api from '@/api/asf';
+import LoadingButton from '@/components/LoadingButton.vue';
+import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import { t } from '@/i18n';
 import { notify, notifyError } from '@/utils/notify';
 
@@ -60,43 +62,26 @@ refresh();
     <div class="container">
       <div class="form-item">
         <div class="form-item__buttons">
-          <button
-            class="button button--small"
+          <LoadingButton
+            class="button--small"
+            :loading="loading"
             :disabled="loading"
             @click="refresh"
           >
-            <FontAwesomeIcon
-              v-if="loading"
-              :icon="faSpinner"
-              spin
-            />
-            <span v-else>{{ t('asf-bans-refresh') }}</span>
-          </button>
-          <button
+            {{ t('asf-bans-refresh') }}
+          </LoadingButton>
+          <LoadingButton
             v-if="bannedIps.length"
-            class="button button--small pull-right"
+            class="button--small pull-right"
+            :loading="removing === all"
             @click="removeBan(all)"
           >
-            <FontAwesomeIcon
-              v-if="removing === all"
-              :icon="faSpinner"
-              spin
-            />
-            <span v-else>{{ t('asf-bans-remove-all') }}</span>
-          </button>
+            {{ t('asf-bans-remove-all') }}
+          </LoadingButton>
         </div>
       </div>
 
-      <h3
-        v-if="loading"
-        class="subtitle"
-      >
-        <FontAwesomeIcon
-          :icon="faSpinner"
-          size="lg"
-          spin
-        />
-      </h3>
+      <LoadingSpinner v-if="loading" />
 
       <p
         v-else-if="!bannedIps.length"

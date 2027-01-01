@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { getPlugins, updatePlugins } from '@/api/asf';
 import type { PluginData } from '@/api/types';
+import LoadingButton from '@/components/LoadingButton.vue';
+import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import { t } from '@/i18n';
 import { basePath } from '@/utils/basePath';
 import { notify, notifyError } from '@/utils/notify';
@@ -81,16 +81,7 @@ load();
   <main class="main-container main-container--fullheight">
     <div class="container">
       <div class="plugins">
-        <h3
-          v-if="loading"
-          class="subtitle"
-        >
-          <FontAwesomeIcon
-            :icon="faSpinner"
-            size="lg"
-            spin
-          />
-        </h3>
+        <LoadingSpinner v-if="loading" />
 
         <h3
           v-if="statusText"
@@ -117,19 +108,15 @@ load();
                 class="button plugin__button"
                 :href="plugin.webInterfaceUrl"
               >{{ t('plugin-web-interface') }}</a>
-              <button
+              <LoadingButton
                 v-if="plugin.canBeUpdated"
-                class="button button--confirm plugin__button"
+                class="button--confirm plugin__button"
+                :loading="updating === plugin"
                 :disabled="!!updating"
                 @click="updatePlugin(plugin)"
               >
-                <FontAwesomeIcon
-                  v-if="updating === plugin"
-                  :icon="faSpinner"
-                  spin
-                />
-                <span v-else>{{ t('update') }}</span>
-              </button>
+                {{ t('update') }}
+              </LoadingButton>
             </div>
           </div>
         </div>

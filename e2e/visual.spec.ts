@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures';
+import { test, expect, openBot } from './fixtures';
 
 // Compares screenshots with the Vue 2 version. See playwright.config.ts for where the pictures are kept.
 const simple = ['/releases', '/plugins', '/asf-bans', '/welcome'];
@@ -10,7 +10,7 @@ for (const dark of [false, true]) {
       await page.addInitScript(dark => localStorage.setItem('asf-ui:layout:dark-mode', String(dark)), dark);
       await page.goto(path);
       await page.waitForLoadState('networkidle');
-      await expect(page).toHaveScreenshot();
+      await expect.soft(page).toHaveScreenshot();
     });
   }
 }
@@ -20,7 +20,7 @@ test('/setup', async ({ page, asf }) => {
   await page.goto('/setup');
   await expect(page.locator('#password')).toBeVisible();
   await page.waitForTimeout(4000); // Notifications are gone
-  await expect(page).toHaveScreenshot();
+  await expect.soft(page).toHaveScreenshot();
 });
 
 test('small navigation and menus', async ({ page }) => {
@@ -30,20 +30,66 @@ test('small navigation and menus', async ({ page }) => {
   await page.locator('.navigation__button:has([data-icon="gears"])').click();
   await page.mouse.move(700, 600);
   await page.waitForTimeout(600);
-  await expect(page).toHaveScreenshot('small.png');
+  await expect.soft(page).toHaveScreenshot('small.png');
   await page.locator('.navigation__button:has([data-icon="language"])').click();
   await page.mouse.move(700, 600);
   await page.waitForTimeout(600);
-  await expect(page).toHaveScreenshot('languages.png');
+  await expect.soft(page).toHaveScreenshot('languages.png');
   await page.locator('.brand').click();
   await page.mouse.move(700, 600);
   await page.waitForTimeout(600);
-  await expect(page).toHaveScreenshot('brand.png');
+  await expect.soft(page).toHaveScreenshot('brand.png');
 });
 
 test('phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/plugins');
   await page.waitForLoadState('networkidle');
-  await expect(page).toHaveScreenshot();
+  await expect.soft(page).toHaveScreenshot();
+});
+
+for (const dark of [false, true]) {
+  test(`bots ${dark ? 'dark' : 'light'}`, async ({ page, asf }) => {
+    asf.settings = { theme: dark ? 'purple' : 'green', darkMode: dark };
+    asf.bots.alpha.HasMobileAuthenticator = true;
+    asf.bots.alpha.GamesToRedeemInBackgroundCount = 2;
+    asf.redeemed = { UsedKeys: { 'AAAAA-AAAAA-AAAAA': 'Old game' }, UnusedKeys: {} };
+    await page.addInitScript(dark => {
+      localStorage.setItem('asf-ui:layout:dark-mode', String(dark));
+      localStorage.setItem('asf-ui:layout:theme', dark ? '"purple"' : '"green"');
+      localStorage.setItem('asf-ui:settings:fav-buttons', dark ? '31' : '0');
+      localStorage.setItem('asf-ui:settings:game-name', String(dark));
+      localStorage.setItem('asf-ui:settings:selected-bots', dark ? '["farming","online"]' : '[]');
+    }, dark);
+    const suffix = dark ? '-dark' : '';
+    const settle = async () => { await page.mouse.move(700, 895); await page.waitForTimeout(500); };
+
+    await openBot(page, 'alpha');
+    await settle();
+    await expect.soft(page).toHaveScreenshot(`bot${suffix}.png`);
+    for (const window of ['2fa', 'bgr', 'delete'] as const) {
+      await openBot(page, 'alpha', window);
+      if (window === '2fa') await page.locator('.form-item__input-token').evaluate((input: HTMLInputElement) => { input.style.color = 'transparent'; });
+      await settle();
+      await expect.soft(page).toHaveScreenshot(`${window}${suffix}.png`);
+    }
+    await page.goto('/bots');
+    await page.waitForLoadState('networkidle');
+    await settle();
+    await expect.soft(page).toHaveScreenshot(`bots${suffix}.png`);
+    await openBot(page, 'charlie', '2fa');
+    await settle();
+    await expect.soft(page).toHaveScreenshot(`no-2fa${suffix}.png`);
+  });
+}
+
+test('bots on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/bots');
+  await page.waitForLoadState('networkidle');
+  await expect.soft(page).toHaveScreenshot('bots-phone.png');
+  await openBot(page, 'alpha');
+  await page.mouse.move(5, 795);
+  await page.waitForTimeout(500);
+  await expect.soft(page).toHaveScreenshot('bot-phone.png');
 });

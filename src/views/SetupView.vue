@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { faEye, faEyeSlash, faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
+import LoadingButton from '@/components/LoadingButton.vue';
+import SecretInput from '@/components/SecretInput.vue';
 import { t } from '@/i18n';
 import { useAsfStore } from '@/stores/asf';
 import { useAuthStore } from '@/stores/auth';
@@ -14,7 +14,6 @@ const asf = useAsfStore();
 const auth = useAuthStore();
 
 const password = ref('');
-const showPassword = ref(false);
 const processing = ref(false);
 
 // Problems that can go away by themselves, so we keep trying
@@ -112,48 +111,23 @@ watch(() => ready.value && auth.authenticated, (done) => {
           v-if="auth.status === 'UNAUTHORIZED'"
           class="form-item"
         >
-          <div class="form-item__code">
-            <div>
-              <label
-                for="password"
-                class="form-item__label"
-              >{{ t('password') }}</label>
-              <input
-                id="password"
-                v-model="password"
-                class="form-item__input"
-                :type="showPassword ? 'text' : 'password'"
-                @keydown.enter="submitPassword"
-              >
-            </div>
-            <div class="form-item__buttons form-item__buttons--column">
-              <button
-                v-tooltip="t(showPassword ? 'input-switch-hide' : 'input-switch-show')"
-                class="button button--helper"
-                @click="showPassword = !showPassword"
-              >
-                <FontAwesomeIcon
-                  :icon="showPassword ? faEyeSlash : faEye"
-                  size="lg"
-                />
-              </button>
-            </div>
-          </div>
+          <SecretInput
+            id="password"
+            v-model="password"
+            :label="t('password')"
+            @keydown.enter="submitPassword"
+          />
         </div>
 
         <div class="form-item">
           <div class="form-item__buttons form-item__buttons--center">
-            <button
-              class="button button--confirm"
+            <LoadingButton
+              class="button--confirm"
+              :loading="processing"
               @click="auth.status === 'UNAUTHORIZED' ? submitPassword() : refresh()"
             >
-              <FontAwesomeIcon
-                v-if="processing"
-                :icon="faSpinner"
-                spin
-              />
-              <span v-else>{{ t(auth.status === 'UNAUTHORIZED' ? 'continue' : 'refresh') }}</span>
-            </button>
+              {{ t(auth.status === 'UNAUTHORIZED' ? 'continue' : 'refresh') }}
+            </LoadingButton>
           </div>
         </div>
       </template>
@@ -168,9 +142,5 @@ watch(() => ready.value && auth.authenticated, (done) => {
   a {
     color: var(--color-theme);
   }
-}
-
-.button--helper {
-  max-width: 2em;
 }
 </style>
