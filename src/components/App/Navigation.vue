@@ -7,6 +7,7 @@
         <NavigationLink :name="$t('commands')" icon="laptop" :to="{ name: 'commands' }"></NavigationLink>
         <NavigationLink :name="$t('releases')" icon="code-branch" :to="{ name: 'releases' }"></NavigationLink>
         <NavigationLink :name="$t('plugins')" icon="puzzle-piece" :to="{ name: 'plugins' }"></NavigationLink>
+        <NavigationLink v-for="plugin in pluginPages" :key="plugin.name" :name="plugin.name" icon="puzzle-piece" :href="plugin.href"></NavigationLink>
         <NavigationLink :name="$t('log')" icon="file-alt" :to="{ name: 'log' }"></NavigationLink>
       </div>
 
@@ -40,17 +41,35 @@
   import NavigationCategoryTitle from '../Navigation/CategoryTitle.vue';
   import NavigationBots from '../Navigation/Bots.vue';
   import NavigationStatistics from '../Navigation/Statistics.vue';
+  import webInterfaceUrl from '../../utils/webInterfaceUrl';
 
   export default {
     name: 'AppNavigation',
     components: {
       NavigationLink, NavigationCategoryTitle, NavigationStatistics, NavigationBots,
     },
+    data() {
+      return { pluginPages: [] };
+    },
     computed: mapGetters({
       authenticated: 'auth/authenticated',
       smallNavigation: 'layout/smallNavigation',
     }),
     watch: {
+      authenticated: {
+        immediate: true,
+        async handler(value) {
+          if (!value) return;
+
+          try {
+            // Every plugin that hosts a web interface (IWebInterface) gets a link in the menu
+            const plugins = await this.$http.get('Plugins', { official: false, custom: true });
+            this.pluginPages = plugins.filter(plugin => webInterfaceUrl(plugin)).map(plugin => ({ name: plugin.Name, href: webInterfaceUrl(plugin) }));
+          } catch (err) {
+            this.pluginPages = [];
+          }
+        },
+      },
       smallNavigation: {
         handler(value) {
           this.onTransitionStart();
