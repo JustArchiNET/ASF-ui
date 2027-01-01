@@ -48,6 +48,7 @@
   "bot-delete-warning": "Šo darbību <strong>nevar</strong> atsaukt. Bots <strong>{name}</strong> tiks neatgriezeniski izdzēsts kopā ar visiem tā failiem.",
   "bot-fav-buttons": "Ātro darbību taustiņš",
   "bot-fav-buttons-2fa": "2FA",
+  "bot-fav-buttons-2faok": "Pieņemt visus apstiprinājumus",
   "bot-fav-buttons-bgr": "BGR",
   "bot-fav-buttons-config": "Konfigurēt",
   "bot-fav-buttons-description": "Izvēlies pogu, kura lai tiek attēlota uz bota kārts vieglākai un ātrākai darbībai.",

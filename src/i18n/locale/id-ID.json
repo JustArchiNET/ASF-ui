@@ -48,6 +48,7 @@
   "bot-delete-warning": "Tindakan ini <strong>tidak dapat</strong> dibatalkan. Bot <strong>{name}</strong> akan dihapus secara permanen bersama semua filenya.",
   "bot-fav-buttons": "Tombol aksi cepat",
   "bot-fav-buttons-2fa": "2FA",
+  "bot-fav-buttons-2faok": "Terima semua konfirmasi",
   "bot-fav-buttons-bgr": "BGR",
   "bot-fav-buttons-config": "Konfigurasi",
   "bot-fav-buttons-description": "Pilih tombol yang ingin ditampilkan di kartu bot untuk aksi cepat dan mudah.",
