@@ -15,9 +15,6 @@ declare module 'vue-router' {
   }
 }
 
-// Stands in for every view that is still in legacy/views, the comment names the file
-const pending = () => import('@/views/MigrationView.vue');
-
 const Bots = () => import('@/views/BotsView.vue');
 const AsfConfig = () => import('@/views/AsfConfigView.vue');
 
@@ -47,10 +44,10 @@ export const routes: RouteRecordRaw[] = [
   botWindow(':bot/delete', 'bot-delete', () => import('@/views/bot/BotDeleteView.vue')),
   botWindow(':bot/copy', 'bot-copy', () => import('@/views/bot/BotCopyView.vue')),
 
-  { path: '/commands', name: 'commands', component: pending /* Commands.vue */, meta: { title: 'commands' } },
+  { path: '/commands', name: 'commands', component: () => import('@/views/CommandsView.vue'), meta: { title: 'commands' } },
   { path: '/releases', name: 'releases', component: () => import('@/views/ReleasesView.vue'), meta: { title: 'releases' } },
   { path: '/plugins', name: 'plugins', component: () => import('@/views/PluginsView.vue'), meta: { title: 'plugins' } },
-  { path: '/log', name: 'log', component: pending /* Log.vue */, meta: { title: 'log' } },
+  { path: '/log', name: 'log', component: () => import('@/views/LogView.vue'), meta: { title: 'log' } },
 
   { path: '/asf-config', name: 'asf-config', component: AsfConfig, meta: { title: 'asf-config' } },
   {

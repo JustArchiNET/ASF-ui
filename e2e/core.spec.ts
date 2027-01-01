@@ -8,10 +8,19 @@ test.describe.configure({ mode: 'default', timeout: 60_000 });
 let server: ViteDevServer;
 let address: string;
 
-test.beforeAll(async () => {
+test.beforeAll(async ({ browser }) => {
+  test.setTimeout(60_000);
   server = await createServer({ server: { port: 0, host: '127.0.0.1', open: false, hmr: false, watch: null }, logLevel: 'error' });
   await server.listen();
   address = server.resolvedUrls!.local[0]!.replace(/\/$/, '');
+
+  // The first visit compiles everything, which takes long while other tests are running
+  const page = await browser.newPage();
+  // Nothing may reach a real ASF through the proxy
+  await page.route(/\/(api|swagger)\//i, route => route.abort());
+  await page.goto(address);
+  await expect(page).toHaveTitle(/^ASF/, { timeout: 50_000 });
+  await page.close();
 });
 test.afterAll(() => server.close());
 

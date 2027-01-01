@@ -111,3 +111,55 @@ test('switches dark mode, theme and language', async ({ page, asf }) => {
   await expect(app).toHaveClass(/theme-teal/);
   expect(asf.requests.at(-1)!.headers['accept-language']).toMatch(/^de-DE,/);
 });
+
+test('edits commands with the keyboard and the command list', async ({ page, asf }) => {
+  await page.goto('/commands');
+  const input = page.locator('.terminal__input').first();
+  const messages = page.locator('.terminal-message');
+  await expect(input).toBeFocused();
+
+  await input.press('Tab');
+  await input.press('Tab');
+  await expect(input).toHaveValue('commands');
+  await input.fill('status alpha');
+  await input.press('Control+a');
+  for (let i = 0; i < 7; i++) await input.press('ArrowRight');
+  await input.press('Control+k');
+  await expect(input).toHaveValue('status ');
+  await input.press('Control+u');
+  await expect(input).toHaveValue('');
+
+  await page.locator('.sign-input').click();
+  await page.locator('.command-list__item', { hasText: 'pause' }).click();
+  await expect(input).toHaveValue('pause ');
+  await expect(input).toBeFocused();
+  await expect(page.locator('.command-list')).toBeHidden();
+  await input.pressSequentially('alpha..br');
+  await input.press('Tab');
+  await expect(input).toHaveValue('pause alpha..bravo');
+  await page.locator('.sign-input').click();
+  await expect(messages.last()).toContainText('Ran pause alpha..bravo');
+
+  await input.fill('clear');
+  await input.press('Enter');
+  await expect(messages).toHaveCount(0);
+  await input.press('ArrowUp');
+  await expect(input).toHaveValue('clear');
+  await input.press('ArrowDown');
+  await expect(input).toHaveValue('');
+  expect(asf.find('POST', 'command')).toHaveLength(1);
+});
+
+test('shows an error when the log is closed, but not when leaving the page', async ({ page, asf }) => {
+  await page.goto('/log');
+  await expect.poll(() => asf.log).not.toBeNull();
+  await page.getByRole('link', { name: 'Bots', exact: true }).click();
+  await page.waitForTimeout(500);
+  await expect(page.getByText('Websocket error')).toHaveCount(0);
+
+  asf.log = null;
+  await page.getByRole('link', { name: 'Log', exact: true }).click();
+  await expect.poll(() => asf.log).not.toBeNull();
+  await asf.log!.close({ code: 1011 });
+  await expect(page.getByText('Websocket error! Error code: 1011')).toBeVisible();
+});

@@ -16,6 +16,16 @@
 	max-width: 1000px;
 }
 
+// The terminal fills the page and scrolls on its own
+.main-container--terminal {
+	display: grid;
+	grid-template-rows: 1fr;
+
+	> div {
+		min-height: 0;
+	}
+}
+
 .main-container--center {
 	align-items: center;
 	display: flex;

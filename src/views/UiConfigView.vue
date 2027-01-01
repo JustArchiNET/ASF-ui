@@ -6,7 +6,7 @@ import ConfigEditor from '@/components/config/ConfigEditor.vue';
 import { getUiCategories } from '@/config/categories';
 import type { ConfigField, ValueType } from '@/config/types';
 import { t } from '@/i18n';
-import { quickActions, useSettingsStore } from '@/stores/settings';
+import { logParts, quickActions, useSettingsStore } from '@/stores/settings';
 import { notify } from '@/utils/notify';
 
 const settings = useSettingsStore();
@@ -80,10 +80,10 @@ const fields = computed(() => [
     type: 'flag',
     values: {
       [t('none')]: 0,
-      [t('log-information-time')]: 1,
-      [t('log-information-process')]: 2,
-      [t('log-information-level')]: 4,
-      [t('log-information-logger')]: 8,
+      [t('log-information-time')]: logParts.time,
+      [t('log-information-process')]: logParts.process,
+      [t('log-information-level')]: logParts.level,
+      [t('log-information-logger')]: logParts.logger,
       [t('all')]: 15,
     },
   }),

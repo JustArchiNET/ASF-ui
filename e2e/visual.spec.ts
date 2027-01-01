@@ -156,3 +156,39 @@ test('config on a phone', async ({ page }) => {
   await page.waitForTimeout(500);
   await expect.soft(page).toHaveScreenshot('config-bot-phone.png');
 });
+
+for (const phone of [false, true]) {
+  test(`terminal ${phone ? 'phone' : 'desktop'}`, async ({ page, asf }) => {
+    if (phone) await page.setViewportSize({ width: 390, height: 800 });
+    await page.addInitScript(phone => {
+      localStorage.setItem('asf-ui:settings:logInformation', phone ? '13' : '15');
+      localStorage.setItem('asf-ui:settings:logTimestamp', phone ? '"timeOnlyUs"' : '"timeDateEu"');
+    }, phone);
+    const suffix = phone ? '-phone' : '';
+    await page.goto('/commands');
+    const input = page.locator('.terminal__input').first();
+    await input.fill('help pause');
+    await input.press('Enter');
+    await input.fill('pause al');
+    await expect(page.locator('.terminal-message')).toHaveCount(3);
+    await page.waitForTimeout(300);
+    await expect.soft(page).toHaveScreenshot(`commands${suffix}.png`, { caret: 'hide' });
+    await input.fill('');
+    await page.locator('.sign-input').click();
+    await page.mouse.move(200, 790);
+    await page.waitForTimeout(300);
+    await expect.soft(page).toHaveScreenshot(`commands-list${suffix}.png`);
+
+    await page.goto('/log');
+    await expect.poll(() => asf.log).not.toBeNull();
+    const lines = [
+      'INFO|ASF|InitASF() ArchiSteamFarm V6.1.0.0', 'WARN|alpha|Something is odd', 'ERROR|alpha|Failed | with a separator',
+      `DEBUG|ASF|${'long '.repeat(60)}`, 'Trace|ASF|trace',
+    ].map(line => `2026-12-31 15:04:05|ArchiSteamFarm-1|${line}`);
+    for (const line of [...lines, 'A message of a plugin']) asf.log!.send(JSON.stringify({ Result: line }));
+    await expect(page.locator('.terminal-message')).toHaveCount(6);
+    await page.mouse.move(200, 790);
+    await page.waitForTimeout(300);
+    await expect.soft(page).toHaveScreenshot(`log${suffix}.png`);
+  });
+}
