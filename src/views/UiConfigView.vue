@@ -120,7 +120,7 @@ function save() {
         :categories="categories"
       />
 
-      <div class="form-item">
+      <div class="form-item form-item--actions">
         <button
           class="button button--confirm"
           @click="save"

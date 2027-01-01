@@ -1,4 +1,5 @@
 import { test, expect, botCard, field, openBot } from './fixtures';
+import { swagger } from './data';
 
 // What the editor sends back when nothing was changed: uint64 values only as string
 function editable(config: Record<string, any>) {
@@ -10,7 +11,7 @@ test('saves every kind of bot setting and leaves the rest untouched', async ({ p
   const original = editable(asf.bots.alpha.BotConfig);
   await openBot(page, 'alpha', 'config');
 
-  await field(page, 'Enabled').getByRole('button', { name: '✔' }).click();
+  await field(page, 'Enabled').getByRole('switch').click();
   await page.locator('#OnlineStatus').selectOption({ label: 'Busy' });
   await expect(page.locator('#OnlineStatus option', { hasText: 'Max' })).toHaveCount(0);
   await page.locator('#BotBehaviour').selectOption({ label: 'DismissInventoryNotifications' });
@@ -217,7 +218,7 @@ test('applies the interface settings without a reload', async ({ page }) => {
   await page.goto('/ui-config');
   await page.evaluate(() => { (window as any).stillHere = true; });
   await page.locator('#favButtons').selectOption({ label: 'All' });
-  await page.locator('.form-item--config', { hasText: 'categories' }).getByRole('button', { name: '✖' }).click();
+  await page.locator('.form-item--config', { hasText: 'categories' }).getByRole('switch').click();
   await expect(page.locator('.form-group')).not.toHaveCount(0);
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.locator('.form-group')).toHaveCount(0);
@@ -237,4 +238,30 @@ test('checks and saves the license', async ({ page, asf }) => {
   await page.locator('#LicenseID').fill(license);
   await page.getByRole('button', { name: 'Save' }).click();
   await expect.poll(() => asf.find('POST', 'asf').map(({ body }) => body.globalConfig.LicenseID)).toEqual([license]);
+});
+
+test('searches long configs and keeps what was entered', async ({ page, asf }) => {
+  const description = structuredClone(swagger) as any;
+  const { properties } = description.paths['/Api/ASF'].post.requestBody.content['application/json'].schema.properties.GlobalConfig;
+  for (let i = 0; i < 15; i++) properties[`Extra${i}`] = { type: 'integer', format: 'uint8', default: 0 };
+  await page.route('**/swagger/ASF/swagger.json', route => route.fulfill({ json: description }));
+  await page.goto('/asf-config');
+
+  await page.locator('#CurrentCulture').fill('de-DE');
+  const settings = page.locator('.form-item--config:visible');
+  await page.getByRole('searchbox').fill('autorest');
+  await expect(settings).toHaveCount(1);
+  await field(page, 'AutoRestart').getByRole('switch').click();
+  await page.getByRole('searchbox').fill('nothing like this');
+  await expect(settings).toHaveCount(0);
+  await expect(page.locator('.config-editor__no-result')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect.poll(() => asf.find('POST', 'asf')[0]?.body.globalConfig).toMatchObject({ AutoRestart: false, CurrentCulture: 'de-DE' });
+});
+
+test('keeps the save button visible in long configs', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 400 });
+  await page.goto('/asf-config');
+  await expect(page.getByRole('button', { name: 'Save' })).toBeInViewport({ ratio: 1 });
 });

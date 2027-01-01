@@ -81,8 +81,7 @@ const getStoreUrl = (appId: number) => `https://store.steampowered.com/app/${app
   }
 
   @media screen and (max-width: 530px) {
-    font-size: 1.2em;
-    grid-template-columns: none;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

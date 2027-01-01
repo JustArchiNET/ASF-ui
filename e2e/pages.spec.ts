@@ -81,7 +81,7 @@ test('shows live and previous log lines', async ({ page, asf }) => {
 test('saves the interface settings', async ({ page }) => {
   await page.goto('/ui-config');
   await page.locator('#defaultView').selectOption({ label: 'Commands' });
-  await page.locator('.form-item--config', { hasText: 'nickname' }).getByRole('button', { name: '✔' }).click();
+  await page.locator('.form-item--config', { hasText: 'nickname' }).getByRole('switch').click();
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText('Settings saved!')).toBeVisible();
 

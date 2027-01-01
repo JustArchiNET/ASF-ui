@@ -96,7 +96,7 @@ watch(() => name, load, { immediate: true });
         :categories="categories"
       />
 
-      <div class="form-item">
+      <div class="form-item form-item--actions">
         <div class="form-item__buttons">
           <LoadingButton
             class="button--confirm"

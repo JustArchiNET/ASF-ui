@@ -108,3 +108,10 @@ test('filters and sorts bots, and shows the chosen buttons', async ({ page, asf 
   await page.locator('.bot-filter__reset').click();
   await expect(names).toHaveCount(5);
 });
+
+test('highlights bots that need something from the user', async ({ page, asf }) => {
+  asf.bots.bravo.RequiredInput = 2;
+  await page.goto('/bots');
+  await expect(botCard(page, 'bravo')).toHaveClass(/status--attention/);
+  await expect(botCard(page, 'alpha')).not.toHaveClass(/status--attention/);
+});

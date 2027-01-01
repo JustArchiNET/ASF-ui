@@ -73,6 +73,11 @@ function toggleStatus(status: BotStatus) {
   overflow: hidden;
   padding: 0.25em 0.1em;
   text-shadow: 0 0 1px var(--color-text-dark);
+
+  // White text would be hard to read on the bright colors
+  .app:not(.app--dark-mode) & {
+    background: color-mix(in srgb, var(--color-status), black 40%);
+  }
 }
 
 .bot-card__value {

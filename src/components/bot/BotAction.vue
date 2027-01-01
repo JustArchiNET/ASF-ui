@@ -25,7 +25,7 @@ defineProps<{ icon: IconDefinition; to?: RouteLocationRaw }>();
 
 <style lang="scss">
 .bot-action {
-  color: var(--color-text-disabled);
+  color: var(--color-icon);
   cursor: pointer;
   margin: 0 0.1em;
   padding: 0.25em;

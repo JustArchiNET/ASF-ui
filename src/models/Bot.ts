@@ -55,8 +55,17 @@ export class Bot {
     return 'farming';
   }
 
+  /** Whether the bot can't start until the user enters something, like a password. */
+  get needsInput() {
+    return this.status === 'disabled' && this.requiredInput !== 0;
+  }
+
+  get statusClass() {
+    return `status--${this.needsInput ? 'attention' : this.status}`;
+  }
+
   get statusText() {
-    if (this.status === 'disabled' && this.requiredInput !== 0) return t('bot-status-input');
+    if (this.needsInput) return t('bot-status-input');
 
     const statusText = t(`bot-status-${this.status}`);
     if (this.status !== 'farming') return statusText;

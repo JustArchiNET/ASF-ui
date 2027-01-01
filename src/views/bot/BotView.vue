@@ -19,7 +19,7 @@ const farmingInfo = computed(() => {
   const isFarming = bot.value?.status === 'farming';
   return [
     { icon: faGamepad, value: isFarming ? bot.value!.gamesToFarm.length : '-' },
-    { icon: faClock, value: isFarming ? formatDuration(bot.value!.timeRemainingSeconds) : '-' },
+    { icon: faClock, value: isFarming ? formatDuration(bot.value!.timeRemainingSeconds, { largest: 2 }) : '-' },
     { icon: faClone, value: isFarming ? bot.value!.cardsRemaining : '-' },
   ];
 });
@@ -32,7 +32,7 @@ const farmingInfo = computed(() => {
   >
     <div
       class="bot-profile"
-      :class="`status--${bot.status}`"
+      :class="bot.statusClass"
     >
       <div class="bot-profile__avatar-wrapper">
         <component
@@ -193,14 +193,10 @@ const farmingInfo = computed(() => {
 .bot-farming-info {
   display: grid;
   grid-gap: 0.7em;
-  grid-template-columns: repeat(3, 1fr);
+  // The time needs far more space than the two numbers
+  grid-template-columns: auto 1fr auto;
   margin: 1em 0 0;
   width: 100%;
-
-  @media screen and (max-width: 530px) {
-    grid-gap: 0.5em;
-    grid-template-columns: 1fr;
-  }
 }
 
 .farming-info {
@@ -219,11 +215,11 @@ const farmingInfo = computed(() => {
 }
 
 .farming-info__value {
-  font-size: 1.2em;
+  font-size: 1.05em;
   font-weight: 600;
   margin: 0;
   overflow: hidden;
-  padding: 5px;
+  padding: 0.4em 0.7em 0.4em 0.4em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

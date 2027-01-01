@@ -22,6 +22,21 @@
 	}
 }
 
+// Stays visible at the bottom while the page or window above it scrolls
+.form-item--actions {
+	background: var(--color-background-light);
+	border-top: 1px solid var(--color-separator);
+	bottom: -1em;
+	margin: 0 -1em -1em;
+	padding: 0.75em 1em;
+	position: sticky;
+	z-index: 5;
+
+	&:last-child {
+		margin-bottom: -1em;
+	}
+}
+
 .form-item__buttons {
 	align-items: center;
 	display: flex;
@@ -192,9 +207,9 @@
 }
 
 .form-item__description-icon {
-	color: var(--color-text-disabled);
+	color: var(--color-icon);
 	cursor: pointer;
-	font-size: 0.75em;
+	font-size: 0.9em;
 	margin-left: 0.5em;
 }
 

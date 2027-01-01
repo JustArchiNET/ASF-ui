@@ -19,7 +19,7 @@ function toggle(name: string) {
       v-for="bot in bots"
       :key="bot.name"
       class="bot"
-      :class="[`status--${bot.status}`, { selected: selected?.includes(bot.name) }]"
+      :class="[bot.statusClass, { selected: selected?.includes(bot.name) }]"
       @click="toggle(bot.name)"
     >
       <img

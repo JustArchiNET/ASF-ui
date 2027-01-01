@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { isEqual, omit, sortBy } from 'lodash-es';
-import { computed, onMounted, useTemplateRef, watch } from 'vue';
+import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
 import type { Config } from '@/api/types';
 import useEventListener from '@/composables/useEventListener';
 import type { ConfigCategory } from '@/config/categories';
@@ -30,6 +30,14 @@ const groups = computed(() => {
   ].filter(group => group.fields.length);
 });
 
+// Long configs can be searched. The other properties are only hidden, so they keep what was entered and the label width stays the same.
+const search = ref('');
+const isSearchable = computed(() => fields.length > 20);
+
+function isFound(field: ConfigField) {
+  return `${field.label ?? ''} ${field.param}`.toLowerCase().includes(search.value.trim().toLowerCase());
+}
+
 function isDefault({ type, defaultValue }: ConfigField, value: unknown) {
   // The order does not matter in a set
   if (type === 'hashSet') return isEqual(sortBy(value as unknown[]), sortBy(defaultValue as unknown[]));
@@ -48,7 +56,7 @@ function updateLabelWidth() {
   if (!editor.value) return;
   editor.value.style.setProperty('--label-width', 'auto');
   const labels = [...editor.value.querySelectorAll('.form-item__label')];
-  const width = Math.max(0, ...labels.map(label => Math.ceil(parseFloat(getComputedStyle(label).width))));
+  const width = Math.max(0, ...labels.map(label => Math.ceil(parseFloat(getComputedStyle(label).width) || 0)));
   editor.value.style.setProperty('--label-width', `${width}px`);
 }
 
@@ -62,8 +70,24 @@ watch(groups, updateLabelWidth, { flush: 'post' });
     ref="editor"
     class="config-editor"
   >
+    <input
+      v-if="isSearchable"
+      v-model="search"
+      class="form-item__input config-editor__search"
+      type="search"
+      :placeholder="t('mass-editor-search')"
+      :aria-label="t('mass-editor-search')"
+    >
+    <p
+      v-if="isSearchable && !fields.some(isFound)"
+      class="config-editor__no-result"
+    >
+      {{ t('mass-editor-search-not-found') }}
+    </p>
+
     <fieldset
       v-for="group in groups"
+      v-show="group.fields.some(isFound)"
       :key="group.name ?? ''"
       :class="group.name === null ? 'config-uncategorized' : 'form-group'"
     >
@@ -75,6 +99,7 @@ watch(groups, updateLabelWidth, { flush: 'post' });
       </legend>
       <ConfigInput
         v-for="field in group.fields"
+        v-show="isFound(field)"
         :key="field.paramName"
         :field="field"
         :model-value="config[field.paramName]"
@@ -91,6 +116,14 @@ watch(groups, updateLabelWidth, { flush: 'post' });
   &:last-child {
     margin-bottom: 0;
   }
+}
+
+.config-editor__search {
+  margin-bottom: 1.5em;
+}
+
+.config-editor__no-result {
+  text-align: center;
 }
 
 .config-uncategorized {

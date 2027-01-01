@@ -93,6 +93,6 @@ defineProps<{
 }
 
 .navigation-statistic__name {
-  font-size: 0.9em;
+  font-size: 0.8em;
 }
 </style>

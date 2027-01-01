@@ -30,7 +30,7 @@ const open = () => router.push({ name: 'bot', params: { bot: bot.name } });
 <template>
   <div
     class="bot"
-    :class="`status--${bot.status}`"
+    :class="bot.statusClass"
   >
     <a
       v-if="bot.steamid !== '0'"
@@ -62,7 +62,10 @@ const open = () => router.push({ name: 'bot', params: { bot: bot.name } });
         v-tooltip.bottom-start="bot.name"
         class="bot__status-property bot__status-property--name"
       >{{ bot.viewableName }}</span>
-      <span class="bot__status-property bot__status-property--text">{{ bot.statusText }}</span>
+      <span
+        class="bot__status-property bot__status-property--text"
+        :class="{ 'bot__status-property--attention': bot.needsInput }"
+      >{{ bot.statusText }}</span>
     </div>
 
     <div class="bot__actions">
@@ -151,6 +154,12 @@ const open = () => router.push({ name: 'bot', params: { bot: bot.name } });
   font-style: italic;
 }
 
+.bot__status-property--attention {
+  color: var(--color-attention);
+  font-style: normal;
+  font-weight: 600;
+}
+
 .bot__actions {
   align-items: center;
   display: flex;
@@ -159,7 +168,7 @@ const open = () => router.push({ name: 'bot', params: { bot: bot.name } });
 }
 
 .bot__action {
-  color: var(--color-text-disabled);
+  color: var(--color-icon);
   cursor: pointer;
   display: block;
   padding: 0.5em;

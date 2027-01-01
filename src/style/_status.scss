@@ -1,6 +1,11 @@
 @use 'sass:color';
 @use 'settings' as *;
 
+// The user has to do something, so this has to stand out from the other states
+.status--attention {
+	--color-status: #{$color-theme-orange};
+}
+
 .status--disabled {
 	--color-status: #{$color-status-disabled};
 

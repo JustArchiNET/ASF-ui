@@ -14,7 +14,7 @@
 	width: 100%;
 
 	@media screen and (max-width: 600px) {
-		font-size: 10px;
+		font-size: 12px;
 		word-break: break-word;
 	}
 }
@@ -26,9 +26,10 @@
 	margin: 0 0 0.1em;
 	width: 100%;
 
+	// Touch screens can't show the rest of a line by hovering
 	&.terminal-message--truncated {
-		&:not(:hover) {
-			.terminal-message__content {
+		@media (hover: hover) and (min-width: 601px) {
+			&:not(:hover) .terminal-message__content {
 				overflow: hidden;
 				text-overflow: ellipsis;
 				white-space: nowrap;

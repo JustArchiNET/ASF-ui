@@ -154,4 +154,44 @@ useEventListener('keyup', ({ key, target }) => {
     right: -1em;
   }
 }
+
+// Uses the whole width, the controls are in a bar above the window
+@media screen and (max-width: 600px) {
+  .modal {
+    align-items: flex-start;
+  }
+
+  .modal__body {
+    padding-top: 3rem;
+    width: 100%;
+  }
+
+  .modal__main {
+    border-radius: 0;
+    max-height: calc(100dvh - 3rem);
+    max-width: none;
+  }
+
+  .modal__close, .modal__arrow {
+    color: #ddd;
+    font-size: 1.25rem;
+    height: 1.25rem;
+    padding: 0.875rem;
+    top: 0;
+    width: 1.25rem;
+  }
+
+  .modal__close {
+    right: 0;
+  }
+
+  .modal__arrow.left {
+    left: 0;
+  }
+
+  .modal__arrow.right {
+    left: 3rem;
+    right: auto;
+  }
+}
 </style>

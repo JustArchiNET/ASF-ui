@@ -18,6 +18,10 @@
 	--color-text-secondary: #{color.adjust($color-text, $lightness: -10%)};
 	--color-text-disabled: #{color.adjust($color-text, $lightness: -25%)};
 	--color-border: #{color.adjust($color-text, $lightness: -25%)};
+	--color-separator: rgb(0 0 0 / 12%);
+	--color-icon: #6b747a;
+	--color-switch: #b3bac0;
+	--color-attention: #b36b00;
 	--color-background: #ecf0f5;
 	--color-background-modal: #ecf0f5;
 	--color-background-light: #fff;
@@ -46,6 +50,10 @@
 	--color-text-dark: #94999b;
 	--color-text-info: #ffa500;
 	--color-border: rgba(0, 0, 0, .5);
+	--color-separator: rgb(255 255 255 / 12%);
+	--color-icon: #a5a9ab;
+	--color-switch: #5a5f62;
+	--color-attention: #ffa726;
 	--color-text-secondary: #{color.adjust(#bfbfbf, $lightness: -10%)};
 	--color-text-disabled: #{color.adjust(#bfbfbf, $lightness: -20%)};
 	--color-button-default: #4f5454;
