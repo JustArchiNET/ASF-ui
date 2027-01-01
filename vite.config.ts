@@ -26,6 +26,9 @@ export default defineConfig(({ mode }) => {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },
     server: {
+      // By default only the IPv6 address of "localhost" may be used. Firefox on Windows then often needs two seconds longer
+      // to open a WebSocket, which delays the log.
+      host: '127.0.0.1',
       open: true,
       proxy: {
         '/api': { target, ws: true },
