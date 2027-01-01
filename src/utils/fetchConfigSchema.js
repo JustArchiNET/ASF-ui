@@ -26,7 +26,7 @@ const keyTypes = {
   'System.UInt64': 'uint64',
 };
 
-// Constraints carried over from the OpenAPI schema for future use (#1445, #1650), not consumed by the editor yet
+// Constraints carried over from the OpenAPI schema, the editor only consumes validValues of enum collections so far (#1445, #1650)
 const passthroughKeys = {
   'minimum': 'minimum',
   'maximum': 'maximum',

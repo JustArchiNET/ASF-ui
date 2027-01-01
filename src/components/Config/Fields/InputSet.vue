@@ -8,7 +8,7 @@
         <option v-if="value.length" value="__NONE__">
           {{ $t('none') }}
         </option>
-        <option v-for="(enumValue, name) in enumValues" v-show="!value.includes(enumValue)" :key="name" :value="enumValue">
+        <option v-for="(enumValue, name) in selectableEnumValues" v-show="!value.includes(enumValue)" :key="name" :value="enumValue">
           {{ name }}
         </option>
         <option v-if="availableEnumValues.length" value="__ALL__">
@@ -42,15 +42,21 @@
       availableEnumValues() {
         const availableEnumValues = [];
 
-        Object.keys(this.enumValues).forEach(key => {
-          if (this.value.includes(this.enumValues[key])) return;
-          availableEnumValues.push(this.enumValues[key]);
+        Object.keys(this.selectableEnumValues).forEach(key => {
+          if (this.value.includes(this.selectableEnumValues[key])) return;
+          availableEnumValues.push(this.selectableEnumValues[key]);
         });
 
         return availableEnumValues;
       },
       enumValues() {
         return this.schema.values.values;
+      },
+      selectableEnumValues() {
+        const { validValues } = this.schema;
+        if (!validValues) return this.enumValues;
+
+        return Object.fromEntries(Object.entries(this.enumValues).filter(([, enumValue]) => validValues.includes(enumValue)));
       },
     },
     created() {
@@ -65,7 +71,7 @@
         }
 
         if (input === '__ALL__') {
-          this.value = Object.values(this.enumValues).slice().sort();
+          this.value = Object.values(this.selectableEnumValues).sort();
           this.selectedElement = null;
           return;
         }
