@@ -1,7 +1,7 @@
-// Everything that runs in Node.js. build/boot.ts and the tests contain code for the browser as well, hence the DOM types.
+// Everything that runs in Node.js. build/boot.ts contains code for the browser as well, hence the DOM types.
 {
   "extends": "@tsconfig/node26/tsconfig.json",
-  "include": ["*.config.ts", "build/**/*.ts", "e2e/**/*.ts"],
+  "include": ["*.config.ts", "build/**/*.ts"],
   "compilerOptions": {
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "module": "preserve",

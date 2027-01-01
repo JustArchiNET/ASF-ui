@@ -6,8 +6,6 @@ out
 .DS_Store
 test.js
 notes.txt
-e2e/.results
-e2e/.vue2
 *.local
 *.tsbuildinfo
 .eslintcache

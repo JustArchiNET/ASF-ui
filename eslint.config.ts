@@ -5,8 +5,7 @@ import { globalIgnores } from 'eslint/config';
 
 export default defineConfigWithVueTs(
   { name: 'app/files-to-lint', files: ['**/*.{ts,vue}'] },
-  // e2e is removed after the migration
-  globalIgnores(['dist', 'e2e', 'scripts/reverse-proxy']),
+  globalIgnores(['dist', 'scripts/reverse-proxy']),
 
   pluginVue.configs['flat/recommended'],
   vueTsConfigs.recommended,

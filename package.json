@@ -14,11 +14,9 @@
     "preview": "vite preview",
     "type-check": "vue-tsc --build",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "test:e2e": "playwright test"
+    "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.1",
     "@stylistic/eslint-plugin": "6.1.2",
     "@tsconfig/node26": "26.0.2",
     "@types/humanize-duration": "3.27.4",
