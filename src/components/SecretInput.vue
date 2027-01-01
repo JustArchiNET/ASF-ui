@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { onMounted, ref, useTemplateRef } from 'vue';
+import SvgIcon from './SvgIcon.vue';
 import { t } from '@/i18n';
 
 // Everything else, like listeners, is meant for the input itself
@@ -42,9 +42,9 @@ onMounted(() => {
         :aria-label="t(isVisible ? 'input-switch-hide' : 'input-switch-show')"
         @click="isVisible = !isVisible"
       >
-        <FontAwesomeIcon
+        <SvgIcon
           :icon="isVisible ? faEyeSlash : faEye"
-          size="lg"
+          large
         />
       </button>
     </div>

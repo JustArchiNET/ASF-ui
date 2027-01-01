@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { faCircleCheck, faCircleInfo, faCircleXmark } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import SvgIcon from '@/components/SvgIcon.vue';
 import { t } from '@/i18n';
 import { useSettingsStore } from '@/stores/settings';
 import { dismiss, notifications, type Notification } from '@/utils/notify';
@@ -43,7 +43,7 @@ function onClick(notification: Notification) {
             {{ notification.message }}
           </div>
         </div>
-        <FontAwesomeIcon
+        <SvgIcon
           class="notification__icon"
           :icon="icons[notification.type]"
         />

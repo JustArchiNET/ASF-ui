@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import linkifyHtml from 'linkify-html';
 import { computed, ref } from 'vue';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import useAsfUpdate from '@/composables/useAsfUpdate';
@@ -44,14 +43,11 @@ async function getRelease(version?: string): Promise<Release | undefined> {
     const release = await fetchGitHubRelease(version);
     if (!release) return;
 
-    const changelog = linkifyHtml(renderGitHubReferences(release.ChangelogHTML), { ignoreTags: ['code'] })
-      .replace(/<a href="/g, '<a target="_blank" rel="noreferrer noopener" href="');
-
     return {
       version: release.Version,
       stable: release.Stable,
       publishedAt: new Date(release.ReleasedAt),
-      changelog: changelog || t('releases-changelog'),
+      changelog: renderGitHubReferences(release.ChangelogHTML) || t('releases-changelog'),
     };
   } catch (error) {
     // The other releases can still be shown

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { faClock, faClone, faGamepad, faKey, faLock, faPause, faPlay, faPowerOff, faTrash, faWrench } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed } from 'vue';
 import BotGames from '@/components/bot/BotGames.vue';
 import IconButton from '@/components/IconButton.vue';
+import SvgIcon from '@/components/SvgIcon.vue';
 import useBotActions from '@/composables/useBotActions';
 import { t } from '@/i18n';
 import { useBotsStore } from '@/stores/bots';
@@ -119,7 +119,7 @@ const farmingInfo = computed(() => {
         class="farming-info"
       >
         <div class="farming-info__icon">
-          <FontAwesomeIcon :icon="icon" />
+          <SvgIcon :icon="icon" />
         </div>
         <p class="farming-info__value">
           {{ value }}

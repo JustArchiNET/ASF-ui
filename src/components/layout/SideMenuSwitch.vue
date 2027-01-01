@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { faCircleCheck, faCircleXmark } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { faCircleCheck, faCircleXmark, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import SvgIcon from '@/components/SvgIcon.vue';
 
 defineProps<{
   name: string;
@@ -18,14 +17,14 @@ defineProps<{
     :aria-checked="checked"
   >
     <span class="side-menu__switch-left-side">
-      <FontAwesomeIcon
+      <SvgIcon
         :icon="icon"
         fixed-width
       />
       <span>{{ name }}</span>
     </span>
 
-    <FontAwesomeIcon :icon="checked ? faCircleCheck : faCircleXmark" />
+    <SvgIcon :icon="checked ? faCircleCheck : faCircleXmark" />
   </button>
 </template>
 

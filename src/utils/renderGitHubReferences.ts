@@ -4,7 +4,7 @@ import { parseHtml } from './wiki';
 const githubUrl = 'https://github.com';
 const repositoryUrl = `${githubUrl}/JustArchiNET/ArchiSteamFarm`;
 
-const referenceRegex = /(?<prefix>^|[^\w/@.-])(?:@(?<user>[a-z\d]+(?:-[a-z\d]+)*)|#(?<issue>\d+)|(?<advisory>GHSA(?:-[a-z\d]{4}){3})|(?<commit>[a-f\d]{40}))(?![\w-])|:(?<emoji>[a-z\d_+-]+):/gi;
+const referenceRegex = /(?<url>https?:\/\/[^\s<>"]*[^\s<>"'.,:;!?()*[\]])|(?<prefix>^|[^\w/@.-])(?:@(?<user>[a-z\d]+(?:-[a-z\d]+)*)|#(?<issue>\d+)|(?<advisory>GHSA(?:-[a-z\d]{4}){3})|(?<commit>[a-f\d]{40}))(?![\w-])|:(?<emoji>[a-z\d_+-]+):/gi;
 
 function createLink(text: string, href: string) {
   const link = document.createElement('a');
@@ -13,7 +13,8 @@ function createLink(text: string, href: string) {
   return link;
 }
 
-function createReference({ user, issue, advisory, commit, emoji }: Record<string, string | undefined>) {
+function createReference({ url, user, issue, advisory, commit, emoji }: Record<string, string | undefined>) {
+  if (url) return createLink(url, url);
   if (user) return createLink(`@${user}`, `${githubUrl}/${user}`);
   if (issue) return createLink(`#${issue}`, `${repositoryUrl}/issues/${issue}`); // GitHub redirects to the pull request if needed
   if (advisory) return createLink(advisory, `${repositoryUrl}/security/advisories/${advisory}`);
@@ -37,7 +38,7 @@ function renderText(text: string) {
   return fragment;
 }
 
-// GitHub adds emojis and links to users, issues, advisories and commits when displaying a release,
+// GitHub adds emojis and links to addresses, users, issues, advisories and commits when displaying a release,
 // they're not part of the markdown itself and therefore missing from the HTML that ASF gives us
 export default function renderGitHubReferences(html: string) {
   const { body } = parseHtml(html);
@@ -49,6 +50,11 @@ export default function renderGitHubReferences(html: string) {
   textNodes
     .filter(node => !node.parentElement?.closest('a, code, pre'))
     .forEach(node => node.replaceWith(renderText(node.data)));
+
+  for (const link of body.querySelectorAll('a')) {
+    link.target = '_blank';
+    link.rel = 'noreferrer noopener';
+  }
 
   return body.innerHTML;
 }

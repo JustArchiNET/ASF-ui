@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { sortBy } from 'lodash-es';
 import { computed, ref } from 'vue';
+import SvgIcon from '@/components/SvgIcon.vue';
 import type { FieldOf } from '@/config/types';
 import { getErrors } from '@/config/validator';
 import { t } from '@/i18n';
@@ -57,7 +57,7 @@ function onKeyDown(event: KeyboardEvent) {
         @click="remove(index)"
       >
         <span class="form-item__tag-value">{{ tag }}</span>
-        <FontAwesomeIcon
+        <SvgIcon
           class="form-item__tag-remove"
           :icon="faXmark"
         />

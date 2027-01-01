@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { RouterLink, type RouteLocationRaw } from 'vue-router';
+import SvgIcon from '@/components/SvgIcon.vue';
 
 defineProps<{
   name: string;
@@ -18,7 +18,7 @@ defineProps<{
     :aria-label="name"
   >
     <span class="navigation-link__icon">
-      <FontAwesomeIcon
+      <SvgIcon
         :icon="icon"
         fixed-width
       />

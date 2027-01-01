@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { faHourglassEnd, faHourglassHalf, faHourglassStart } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon, FontAwesomeLayers } from '@fortawesome/vue-fontawesome';
 import copy from 'copy-to-clipboard';
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import { getRedeemedKeys, redeemKeys, resetRedeemedKeys } from '@/api/asf';
 import GameKeys from '@/components/bot/GameKeys.vue';
 import LoadingButton from '@/components/LoadingButton.vue';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
+import SvgIcon from '@/components/SvgIcon.vue';
 import useAction from '@/composables/useAction';
 import useModal from '@/composables/useModal';
 import { t } from '@/i18n';
@@ -139,15 +139,12 @@ async function copyKeys(copiedKeys: Keys) {
           v-if="bot.isConnected"
           class="bgr__info-icon"
         >
-          <FontAwesomeLayers class="hourglass-spin">
-            <FontAwesomeIcon :icon="faHourglassStart" />
-            <FontAwesomeIcon :icon="faHourglassHalf" />
-            <FontAwesomeIcon :icon="faHourglassEnd" />
-            <FontAwesomeIcon
-              :icon="faHourglassEnd"
-              spin
-            />
-          </FontAwesomeLayers>
+          <div class="hourglass">
+            <SvgIcon :icon="faHourglassStart" />
+            <SvgIcon :icon="faHourglassHalf" />
+            <SvgIcon :icon="faHourglassEnd" />
+            <SvgIcon :icon="faHourglassEnd" />
+          </div>
         </div>
         <p class="subtitle">
           {{ queueText }}
@@ -281,23 +278,27 @@ async function copyKeys(copiedKeys: Keys) {
   padding-right: 0.5em;
 }
 
-.hourglass-spin {
-  [class*="fa-hourglass"] {
+// Shows one icon after the other, the last one turns around
+.hourglass {
+  display: grid;
+  width: 1em;
+
+  > svg {
     animation: showHide 4s steps(1) infinite;
+    grid-area: 1 / 1;
+    margin: auto;
     opacity: 0;
   }
 
-  .fa-hourglass-half {
+  > :nth-child(2) {
     animation-delay: 1s;
   }
-  .fa-hourglass-start {
-    animation-delay: 0s;
-  }
-  .fa-hourglass-end {
+
+  > :nth-child(3) {
     animation-delay: 2s;
   }
 
-  .fa-hourglass-end.fa-spin {
+  > :nth-child(4) {
     animation: showHideSpin 4s linear infinite;
   }
 }

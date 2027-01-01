@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { faClock, faClone, faGamepad, faPlus } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import BotCard from '@/components/bot/BotCard.vue';
 import InfoCard from '@/components/InfoCard.vue';
+import SvgIcon from '@/components/SvgIcon.vue';
 import useSortedBots from '@/composables/useSortedBots';
 import { t } from '@/i18n';
 import { useBotsStore } from '@/stores/bots';
@@ -54,7 +54,7 @@ const ifFarming = (value: string | number) => (bots.farmingCount ? value : '-');
         :to="{ name: 'bot-create' }"
       >
         <div class="bot-placeholder__button bot-placeholder__button--add">
-          <FontAwesomeIcon
+          <SvgIcon
             :icon="faPlus"
             class="bot-placeholder__icon"
           />

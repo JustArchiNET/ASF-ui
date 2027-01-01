@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { faAngleDown, faCloudArrowDown, faPowerOff, faRotateLeft, faXmark } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { exitAsf, restartAsf } from '@/api/asf';
+import SvgIcon from '@/components/SvgIcon.vue';
 import useAction from '@/composables/useAction';
 import useAsfUpdate from '@/composables/useAsfUpdate';
 import useClickOutside from '@/composables/useClickOutside';
@@ -68,7 +68,7 @@ const { run: shutdown } = useAction(async () => {
         v-if="auth.authenticated"
         class="brand__icon"
       >
-        <FontAwesomeIcon :icon="isOpen ? faXmark : faAngleDown" />
+        <SvgIcon :icon="isOpen ? faXmark : faAngleDown" />
       </span>
     </button>
 
@@ -84,7 +84,7 @@ const { run: shutdown } = useAction(async () => {
           :aria-label="t('update')"
           @click="choose(checkAndUpdate)"
         >
-          <FontAwesomeIcon
+          <SvgIcon
             class="brand__menu-icon"
             :icon="faCloudArrowDown"
             fixed-width
@@ -98,7 +98,7 @@ const { run: shutdown } = useAction(async () => {
           :aria-label="t('restart')"
           @click="choose(restart)"
         >
-          <FontAwesomeIcon
+          <SvgIcon
             class="brand__menu-icon"
             :icon="faRotateLeft"
             fixed-width
@@ -112,7 +112,7 @@ const { run: shutdown } = useAction(async () => {
           :aria-label="t('shutdown')"
           @click="choose(shutdown)"
         >
-          <FontAwesomeIcon
+          <SvgIcon
             class="brand__menu-icon"
             :icon="faPowerOff"
             fixed-width

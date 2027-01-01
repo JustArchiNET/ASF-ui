@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import SvgIcon from '@/components/SvgIcon.vue';
 
 defineProps<{
   name: string;
@@ -18,10 +18,10 @@ defineProps<{
     :aria-label="name"
   >
     <span class="footer__link-icon">
-      <FontAwesomeIcon
+      <SvgIcon
         v-tooltip="name"
         :icon="icon"
-        size="lg"
+        large
         fixed-width
       />
     </span>

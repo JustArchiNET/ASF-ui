@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { faClipboard, faRotateRight, faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import copy from 'copy-to-clipboard';
 import { computed, onUnmounted, ref, useTemplateRef, watch } from 'vue';
 import { RouterLink } from 'vue-router';
 import { getTwoFactorToken, importTwoFactor } from '@/api/asf';
 import LoadingButton from '@/components/LoadingButton.vue';
+import SvgIcon from '@/components/SvgIcon.vue';
 import useAction from '@/composables/useAction';
 import useConfirmations from '@/composables/useConfirmations';
 import useModal from '@/composables/useModal';
@@ -135,10 +135,10 @@ const { running: importing, run: importFile } = useAction(async () => {
             :disabled="refreshing"
             @click="refreshToken"
           >
-            <FontAwesomeIcon
+            <SvgIcon
               :icon="refreshing ? faSpinner : faRotateRight"
               :spin="refreshing"
-              size="lg"
+              large
             />
           </button>
           <button
@@ -146,9 +146,9 @@ const { running: importing, run: importFile } = useAction(async () => {
             class="button button--helper"
             @click="copyToken"
           >
-            <FontAwesomeIcon
+            <SvgIcon
               :icon="faClipboard"
-              size="lg"
+              large
             />
           </button>
         </div>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { faMoon, faPalette, faSquare } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import SideMenuSwitch from './SideMenuSwitch.vue';
+import SvgIcon from '@/components/SvgIcon.vue';
 import { t } from '@/i18n';
 import { useLayoutStore } from '@/stores/layout';
 import { themes, useThemeStore } from '@/stores/theme';
@@ -30,7 +30,7 @@ const theme = useThemeStore();
     />
 
     <div class="side-menu__category">
-      <FontAwesomeIcon
+      <SvgIcon
         :icon="faPalette"
         fixed-width
       />

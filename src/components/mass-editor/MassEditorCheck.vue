@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, ref } from 'vue';
 import { getBotConfig, saveBotConfig } from '@/api/asf';
 import type { Config } from '@/api/types';
+import SvgIcon from '@/components/SvgIcon.vue';
 import { t } from '@/i18n';
 import type { Bot } from '@/models/Bot';
 import isSameConfig from '@/utils/isSameConfig';
@@ -76,7 +76,7 @@ async function save() {
         @click="save"
       >
         <template v-if="saving">
-          <FontAwesomeIcon
+          <SvgIcon
             :icon="faSpinner"
             spin
           />

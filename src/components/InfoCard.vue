@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import SvgIcon from './SvgIcon.vue';
 
 defineProps<{ title: string; value: string | number; icon: IconDefinition }>();
 </script>
@@ -8,7 +8,7 @@ defineProps<{ title: string; value: string | number; icon: IconDefinition }>();
 <template>
   <div class="info-card">
     <div class="info-card__icon">
-      <FontAwesomeIcon :icon="icon" />
+      <SvgIcon :icon="icon" />
     </div>
     <div class="info-card__body">
       <p class="info-card__title">

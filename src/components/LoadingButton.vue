@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import SvgIcon from './SvgIcon.vue';
 
 /** A button that shows a spinner instead of its text while its action is running. */
 defineProps<{ loading: boolean }>();
@@ -8,7 +8,7 @@ defineProps<{ loading: boolean }>();
 
 <template>
   <button class="button">
-    <FontAwesomeIcon
+    <SvgIcon
       v-if="loading"
       :icon="faSpinner"
       spin

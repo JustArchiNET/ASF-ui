@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { faBan, faCodeBranch, faFileLines, faLaptop, faPaste, faPenToSquare, faPuzzlePiece, faUsers, faWrench } from '@fortawesome/free-solid-svg-icons';
+import { faBan, faCodeBranch, faFileLines, faLaptop, faPaste, faPenToSquare, faPuzzlePiece, faUsers, faWrench, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import NavigationBots from '@/components/navigation/NavigationBots.vue';
 import NavigationLink from '@/components/navigation/NavigationLink.vue';
 import NavigationStatistics from '@/components/navigation/NavigationStatistics.vue';

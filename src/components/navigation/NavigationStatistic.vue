@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import SvgIcon from '@/components/SvgIcon.vue';
 
 defineProps<{
   name: string;
@@ -16,7 +16,7 @@ defineProps<{
   >
     <span class="navigation-statistic__left-side">
       <span class="navigation-statistic__icon">
-        <FontAwesomeIcon
+        <SvgIcon
           :icon="icon"
           fixed-width
         />

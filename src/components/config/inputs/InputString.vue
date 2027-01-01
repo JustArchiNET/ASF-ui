@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { faArrowRotateLeft, faTrash } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed } from 'vue';
+import SvgIcon from '@/components/SvgIcon.vue';
 import type { ConfigField } from '@/config/types';
 import { getErrors } from '@/config/validator';
 import { t } from '@/i18n';
@@ -51,7 +51,7 @@ function onKeyPress(event: KeyboardEvent) {
       :aria-label="t(isCleared ? 'keep-unchanged-tooltip' : 'clear-value-tooltip')"
       @click="value = isCleared ? undefined : null"
     >
-      <FontAwesomeIcon :icon="isCleared ? faArrowRotateLeft : faTrash" />
+      <SvgIcon :icon="isCleared ? faArrowRotateLeft : faTrash" />
     </button>
   </div>
   <InputErrors :errors="errors" />

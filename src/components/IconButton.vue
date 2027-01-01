@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { RouterLink, type RouteLocationRaw } from 'vue-router';
+import SvgIcon from './SvgIcon.vue';
 
 /** An icon that opens a page if there is one, otherwise it is a button. */
 const { to = undefined, tooltip = true } = defineProps<{
@@ -24,7 +24,7 @@ const { to = undefined, tooltip = true } = defineProps<{
     :to="to"
     :aria-label="label"
   >
-    <FontAwesomeIcon
+    <SvgIcon
       :icon="icon"
       :spin="spin"
       :fixed-width="fixedWidth"
