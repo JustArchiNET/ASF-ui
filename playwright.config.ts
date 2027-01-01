@@ -6,11 +6,13 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
   outputDir: './e2e/.results',
+  // Pictures of the Vue 2 version, made with ASF_UI_DIST=<Vue 2 build> and --update-snapshots
+  snapshotPathTemplate: '{testDir}/.vue2/{arg}{ext}',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   workers: 6,
   timeout: 20_000,
-  expect: { timeout: 7_000 },
+  expect: { timeout: 7_000, toHaveScreenshot: { stylePath: './e2e/visual.css', maxDiffPixels: 60 } },
   reporter: 'list',
   use: {
     baseURL: 'http://127.0.0.1:4173',

@@ -1,0 +1,16 @@
+// The colors of our tooltips, floating-vue brings the rest
+.v-popper--theme-tooltip {
+	font-size: 0.8em;
+	max-width: 100%;
+
+	.v-popper__inner {
+		background: var(--color-navigation);
+		border-radius: 4px;
+		color: var(--color-text);
+		padding: 0.25em 0.75em;
+	}
+
+	.v-popper__arrow-outer {
+		border-color: var(--color-navigation);
+	}
+}

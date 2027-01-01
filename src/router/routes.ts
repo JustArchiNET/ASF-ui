@@ -29,8 +29,8 @@ const botWindow = (path: string, name: string, modal: () => Promise<RouteCompone
 });
 
 export const routes: RouteRecordRaw[] = [
-  { path: '/setup', name: 'setup', component: pending /* Setup.vue */, meta: { title: 'setup', noPasswordRequired: true } },
-  { path: '/welcome', name: 'welcome', component: pending /* Welcome.vue */, meta: { title: 'welcome', noPasswordRequired: true } },
+  { path: '/setup', name: 'setup', component: () => import('@/views/SetupView.vue'), meta: { title: 'setup', noPasswordRequired: true } },
+  { path: '/welcome', name: 'welcome', component: () => import('@/views/WelcomeView.vue'), meta: { title: 'welcome', noPasswordRequired: true } },
 
   { path: '/bots', name: 'bots', component: Bots, meta: { title: 'bots' } },
   { path: '/bot', redirect: { name: 'bots' } },
@@ -46,8 +46,8 @@ export const routes: RouteRecordRaw[] = [
   botWindow(':bot/copy', 'bot-copy', pending /* modals/BotCopy.vue */),
 
   { path: '/commands', name: 'commands', component: pending /* Commands.vue */, meta: { title: 'commands' } },
-  { path: '/releases', name: 'releases', component: pending /* Releases.vue */, meta: { title: 'releases' } },
-  { path: '/plugins', name: 'plugins', component: pending /* Plugins.vue */, meta: { title: 'plugins' } },
+  { path: '/releases', name: 'releases', component: () => import('@/views/ReleasesView.vue'), meta: { title: 'releases' } },
+  { path: '/plugins', name: 'plugins', component: () => import('@/views/PluginsView.vue'), meta: { title: 'plugins' } },
   { path: '/log', name: 'log', component: pending /* Log.vue */, meta: { title: 'log' } },
 
   { path: '/asf-config', name: 'asf-config', component: AsfConfig, meta: { title: 'asf-config' } },
@@ -57,7 +57,7 @@ export const routes: RouteRecordRaw[] = [
     components: { default: AsfConfig, modal: pending /* modals/PasswordHash.vue */ },
     meta: { title: 'asf-config', modal: true, closeRoute: 'asf-config' },
   },
-  { path: '/asf-bans', name: 'asf-bans', component: pending /* ASFBans.vue */, meta: { title: 'asf-bans' } },
+  { path: '/asf-bans', name: 'asf-bans', component: () => import('@/views/BansView.vue'), meta: { title: 'asf-bans' } },
   { path: '/ui-config', name: 'ui-config', component: pending /* UIConfig.vue */, meta: { title: 'ui-config' } },
   { path: '/mass-editor', name: 'mass-editor', component: pending /* MassEditor.vue */, meta: { title: 'mass-editor' } },
 ];

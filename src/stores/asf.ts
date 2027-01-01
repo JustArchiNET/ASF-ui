@@ -24,6 +24,8 @@ export const useAsfStore = defineStore('asf', () => {
   const data = shallowRef<AsfData | null>(null);
   const currencyCodes = shallowRef<Record<string, number>>({});
   const now = ref(Date.now());
+  /** Set while ASF is about to restart, the setup page waits for it. */
+  const pendingRestart = shallowRef<{ reason: 'restart' | 'update'; previousStartTime?: string } | null>(null);
 
   const version = computed(() => data.value?.Version ?? null);
   const buildVariant = computed(() => data.value?.BuildVariant ?? null);
@@ -56,6 +58,13 @@ export const useAsfStore = defineStore('asf', () => {
     }
   }
 
+  /** Sends a request that makes ASF restart. */
+  async function expectRestart(reason: 'restart' | 'update', request: () => Promise<unknown>) {
+    const previousStartTime = data.value?.ProcessStartTime;
+    await request();
+    pendingRestart.value = { reason, previousStartTime };
+  }
+
   async function loadCurrencyCodes() {
     try {
       // The codes are only listed in the schema of a bot
@@ -74,6 +83,7 @@ export const useAsfStore = defineStore('asf', () => {
     data,
     currencyCodes,
     now,
+    pendingRestart,
     version,
     buildVariant,
     startTime,
@@ -85,6 +95,7 @@ export const useAsfStore = defineStore('asf', () => {
     isRunningHeadless,
     update,
     updateClock,
+    expectRestart,
     loadCurrencyCodes,
     getCurrencyCode,
   };

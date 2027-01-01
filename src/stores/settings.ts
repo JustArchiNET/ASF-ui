@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import type { BotStatus } from '@/models/Bot';
-import useStoredRef from '@/utils/useStoredRef';
+import useStoredRef from '@/composables/useStoredRef';
 
 export type NotificationPosition = `${'left' | 'center' | 'right'}${'Top' | 'Bottom'}`;
 export type LogTimestamp = `time${'Only' | 'Date'}${'Eu' | 'Locale' | 'Us'}`;

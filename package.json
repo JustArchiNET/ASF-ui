@@ -45,6 +45,7 @@
     "@vue/devtools-api": "8.2.1",
     "axios": "1.23.0",
     "copy-to-clipboard": "4.0.2",
+    "floating-vue": "5.4.0",
     "gemoji": "8.1.0",
     "humanize-duration": "3.36.1",
     "linkify-html": "4.4.0",

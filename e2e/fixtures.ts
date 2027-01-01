@@ -15,6 +15,8 @@ export class Asf {
   bans = ['10.0.0.1'];
   logLines: string[] = [];
   password: string | null = null;
+  /** Requests fail as if ASF was not running */
+  down = false;
   startTime = Date.now() - 3_600_000;
   requests: ApiRequest[] = [];
   log: WebSocketRoute | null = null;
@@ -44,6 +46,8 @@ export class Asf {
       method: request.method(), path, pathname: url.pathname, search: url.searchParams, headers: request.headers(), body: request.postDataJSON(),
     };
     this.requests.push(entry);
+
+    if (this.down) return route.abort();
 
     const given = entry.headers.authentication ?? url.searchParams.get('password');
     if (this.password && given !== this.password) return route.fulfill({ status: 401, json: { Success: false, Message: 'Unauthorized' } });
@@ -80,6 +84,12 @@ export class Asf {
         return null;
       case 'GET ipc/bans':
         return this.bans;
+      case 'DELETE ipc/bans':
+        this.bans = [];
+        return null;
+      case 'POST asf/exit':
+      case 'POST plugins/update':
+        return null;
       case 'GET Plugins':
         return search.get('official') === 'true' ? [{ Name: 'ItemsMatcher', Version: version }] : [{ Name: 'MyPlugin', Version: '1.2.3', AssemblyName: 'MyPlugin', SupportsUpdates: true }];
       case 'POST command':
@@ -89,6 +99,11 @@ export class Asf {
         const end = search.has('lastAt') ? Number(search.get('lastAt')) : this.logLines.length;
         return { TotalLines: this.logLines.length, Content: this.logLines.slice(Math.max(0, end - Number(search.get('count'))), end) };
       }
+    }
+
+    if (root === 'ipc' && action && method === 'DELETE') {
+      this.bans = this.bans.filter(ip => ip !== action);
+      return null;
     }
 
     if (path.startsWith('www/github/release')) return release;

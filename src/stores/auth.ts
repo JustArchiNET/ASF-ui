@@ -49,7 +49,8 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function updateStatus() {
     status.value = await requestStatus();
-    if (status.value === 'UNAUTHORIZED') storage.remove('ipc-password');
+    // The password is wrong or ASF does not have one
+    if (status.value === 'UNAUTHORIZED' || status.value === 'NO_IPC_PASSWORD') applyPassword(null);
   }
 
   function initialize() {

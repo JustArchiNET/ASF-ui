@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import * as storage from '@/utils/storage';
-import useStoredRef from '@/utils/useStoredRef';
+import useStoredRef from '@/composables/useStoredRef';
 
 export const useLayoutStore = defineStore('layout', () => {
   const boxed = useStoredRef('layout:boxed-layout', false);

@@ -1,0 +1,2 @@
+/* Differs between two runs or two builds */
+.footer__statistic, .navigation-statistic__value, .release__time { visibility: hidden; }

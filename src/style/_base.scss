@@ -1,0 +1,38 @@
+html {
+	font-family: "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size: 16px;
+	height: 100%;
+}
+
+body {
+	background: var(--color-background-dark);
+	height: 100%;
+	margin: 0;
+}
+
+@media screen and (max-height: 835px), screen and (max-width: 1366px) {
+	html {
+		font-size: 14px;
+	}
+}
+
+@media screen and (max-height: 720px), screen and (max-width: 1000px) {
+	html {
+		font-size: 12px;
+	}
+}
+
+::-webkit-scrollbar {
+	background-color: var(--color-background-dark);
+	height: 10px;
+	width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: #333;
+	border-radius: 2px;
+}
+
+a {
+	text-decoration: none;
+}
