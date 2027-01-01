@@ -15,7 +15,7 @@
         <span v-if="plugin.IsOfficialPlugin" class="plugin__label">{{ $t('official') }}</span>
         <div class="plugin__actions">
           <a v-if="webInterfaceUrl(plugin)" class="button plugin__button" :href="webInterfaceUrl(plugin)">{{ $t('plugin-web-interface') }}</a>
-          <button v-if="!plugin.IsOfficialPlugin" class="button button--confirm plugin__button" :disabled="updating !== null" @click="updatePlugin(plugin)">
+          <button v-if="!plugin.IsOfficialPlugin && plugin.SupportsUpdates" class="button button--confirm plugin__button" :disabled="updating !== null" @click="updatePlugin(plugin)">
             <FontAwesomeIcon v-if="updating === plugin" icon="spinner" spin></FontAwesomeIcon>
             <span v-else>{{ $t('update') }}</span>
           </button>
@@ -81,9 +81,8 @@
         notification.on('click', () => this.$router.push({ name: 'log' }));
 
         try {
-          // ASF matches plugins by assembly name, which the API doesn't expose, so this relies on it being the same as the plugin name
           // The message also covers the case where no newer version was found, so it's not necessarily a success
-          this.$info(await this.$http.postForMessage('plugins/update', { Plugins: [plugin.Name] }));
+          this.$info(await this.$http.postForMessage('plugins/update', { Plugins: [plugin.AssemblyName] }));
         } catch (err) {
           this.$error(err.message);
         } finally {
