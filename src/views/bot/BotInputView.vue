@@ -3,11 +3,12 @@ import { computed, ref } from 'vue';
 import { sendBotInput, startBot } from '@/api/asf';
 import LoadingButton from '@/components/LoadingButton.vue';
 import SecretInput from '@/components/SecretInput.vue';
+import useAction from '@/composables/useAction';
 import useModal from '@/composables/useModal';
 import { t } from '@/i18n';
 import { useBotsStore } from '@/stores/bots';
 import getUserInputType, { type RequestedInputType } from '@/utils/getUserInputType';
-import { notify, notifyError } from '@/utils/notify';
+import { notify } from '@/utils/notify';
 
 const { name, type } = defineProps<{ name: string; type: RequestedInputType }>();
 
@@ -17,31 +18,22 @@ const { leave } = useModal();
 
 const messageType = computed(() => type.toLowerCase() as Lowercase<RequestedInputType>);
 const value = ref('');
-const submitting = ref(false);
 
-async function submit() {
-  if (submitting.value || !bot.value) return;
+const { running: submitting, run: submit } = useAction(async () => {
+  if (!bot.value) return;
 
   if (!value.value) {
     notify.error(t(`input-no-code-${messageType.value}`));
     return;
   }
 
-  submitting.value = true;
-
-  try {
-    // ASF may not need it anymore
-    const { requiredInput } = bot.value;
-    if (getUserInputType(requiredInput) === type) await sendBotInput(name, requiredInput, value.value);
-    await startBot(name);
-    bots.patchBot(name, { active: true });
-    leave();
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    submitting.value = false;
-  }
-}
+  // ASF may not need it anymore
+  const { requiredInput } = bot.value;
+  if (getUserInputType(requiredInput) === type) await sendBotInput(name, requiredInput, value.value);
+  await startBot(name);
+  bots.patchBot(name, { active: true });
+  leave();
+});
 </script>
 
 <template>

@@ -7,6 +7,7 @@ import { getRedeemedKeys, redeemKeys, resetRedeemedKeys } from '@/api/asf';
 import GameKeys from '@/components/bot/GameKeys.vue';
 import LoadingButton from '@/components/LoadingButton.vue';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
+import useAction from '@/composables/useAction';
 import useModal from '@/composables/useModal';
 import { t } from '@/i18n';
 import { useBotsStore } from '@/stores/bots';
@@ -24,7 +25,6 @@ const { back } = useModal();
 
 const step = ref<Step>('input');
 const loading = ref(false);
-const processing = ref(false);
 const text = ref('');
 const usedKeys = ref<Keys>({});
 const unusedKeys = ref<Keys>({});
@@ -72,25 +72,12 @@ watch(step, async (newStep) => {
   textarea.value?.focus();
 }, { immediate: true });
 
-async function process(action: () => Promise<void>) {
-  if (processing.value) return;
-  processing.value = true;
-
-  try {
-    await action();
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    processing.value = false;
-  }
-}
-
-const redeem = () => process(async () => {
+const { running: redeeming, run: redeem } = useAction(async () => {
   addedKeys.value = (await redeemKeys(name, keys.value))[name] ?? {};
   step.value = 'summary';
 });
 
-const reset = () => process(async () => {
+const { running: resetting, run: reset } = useAction(async () => {
   await resetRedeemedKeys(name);
   usedKeys.value = {};
   unusedKeys.value = {};
@@ -212,7 +199,7 @@ async function copyKeys(copiedKeys: Keys) {
         <LoadingButton
           v-if="count(keys)"
           class="button--confirm"
-          :loading="processing"
+          :loading="redeeming"
           @click="redeem"
         >
           {{ t('confirm') }}
@@ -234,7 +221,7 @@ async function copyKeys(copiedKeys: Keys) {
       <div class="form-item__buttons form-item__buttons--center">
         <LoadingButton
           class="button--cancel"
-          :loading="processing"
+          :loading="resetting"
           @click="reset"
         >
           {{ t('reset') }}

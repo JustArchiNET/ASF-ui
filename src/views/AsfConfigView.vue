@@ -6,6 +6,7 @@ import type { Config } from '@/api/types';
 import ConfigEditor from '@/components/config/ConfigEditor.vue';
 import LoadingButton from '@/components/LoadingButton.vue';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
+import useAction from '@/composables/useAction';
 import useConfigFields from '@/composables/useConfigFields';
 import { t } from '@/i18n';
 import { useAsfStore } from '@/stores/asf';
@@ -27,7 +28,6 @@ const { fields, categories, load: loadFields } = useConfigFields('asf', {
 
 const config = ref<Config>({});
 const loading = ref(true);
-const saving = ref(false);
 
 async function load() {
   try {
@@ -43,33 +43,24 @@ watch([() => draft.changes, loading], () => {
   if (draft.changes && !loading.value) config.value = { ...config.value, ...draft.take() };
 });
 
-async function save() {
-  if (saving.value) return;
-  saving.value = true;
-
-  try {
-    if (isSameConfig(config.value, await getAsfConfig())) {
-      notify.info(t('config-no-changes'));
-      notify.info(t('config-not-saved'));
-      return;
-    }
-
-    const { LicenseID: license } = config.value;
-    if (license && !guidRegex.test(String(license))) {
-      notify.error(t('config-invalid-license'));
-      notify.info(t('config-not-saved'));
-      return;
-    }
-
-    await asf.expectRestart('restart', () => saveAsfConfig(config.value));
-    notify.info(t('restart-initiated'));
-    await router.push({ name: 'setup' });
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    saving.value = false;
+const { running: saving, run: save } = useAction(async () => {
+  if (isSameConfig(config.value, await getAsfConfig())) {
+    notify.info(t('config-no-changes'));
+    notify.info(t('config-not-saved'));
+    return;
   }
-}
+
+  const { LicenseID: license } = config.value;
+  if (license && !guidRegex.test(String(license))) {
+    notify.error(t('config-invalid-license'));
+    notify.info(t('config-not-saved'));
+    return;
+  }
+
+  await asf.expectRestart('restart', () => saveAsfConfig(config.value));
+  notify.info(t('restart-initiated'));
+  await router.push({ name: 'setup' });
+});
 
 load();
 </script>

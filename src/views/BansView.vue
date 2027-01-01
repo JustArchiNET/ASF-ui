@@ -6,27 +6,18 @@ import * as api from '@/api/asf';
 import IconButton from '@/components/IconButton.vue';
 import LoadingButton from '@/components/LoadingButton.vue';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
+import useAction from '@/composables/useAction';
 import { t } from '@/i18n';
 import { notify, notifyError } from '@/utils/notify';
 
 const all = Symbol('all');
 
 const bannedIps = ref<string[]>([]);
-const loading = ref(false);
 const removing = ref<string | typeof all | null>(null);
 
-async function refresh() {
-  if (loading.value) return;
-  loading.value = true;
-
-  try {
-    bannedIps.value = await api.getBans();
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    loading.value = false;
-  }
-}
+const { running: loading, run: refresh } = useAction(async () => {
+  bannedIps.value = await api.getBans();
+});
 
 async function removeBan(ip: string | typeof all) {
   if (removing.value) return;

@@ -2,11 +2,11 @@
 import { computed, nextTick, ref, shallowReactive, useTemplateRef, watch } from 'vue';
 import { getLogFile } from '@/api/asf';
 import LoadingButton from '@/components/LoadingButton.vue';
+import useAction from '@/composables/useAction';
 import useLiveLog from '@/composables/useLiveLog';
 import { t } from '@/i18n';
 import { logParts, useSettingsStore, type LogTimestamp } from '@/stores/settings';
 import { downloadLog } from '@/utils/download';
-import { notifyError } from '@/utils/notify';
 import parseLogLine, { type LogLine } from '@/utils/parseLogLine';
 
 const settings = useSettingsStore();
@@ -39,43 +39,23 @@ watch(() => lines.length, async () => {
 });
 
 // Lines from the log file
-const loading = ref(false);
-const downloading = ref(false);
 const isComplete = computed(() => remaining.value !== null && remaining.value <= 0);
 
-async function loadPrevious() {
-  if (loading.value) return;
-  loading.value = true;
+const { running: loading, run: loadPrevious } = useAction(async () => {
+  const count = settings.previousAmount;
+  remaining.value ??= (await getLogFile(count)).TotalLines - lines.length;
+  if (remaining.value <= 0) return;
 
-  try {
-    const count = settings.previousAmount;
-    remaining.value ??= (await getLogFile(count)).TotalLines - lines.length;
-    if (remaining.value <= 0) return;
+  const { Content: previous } = await getLogFile(count, remaining.value);
+  firstId -= previous.length;
+  lines.unshift(...previous.map((line, index) => ({ id: firstId + index, ...parseLogLine(line) })));
+  remaining.value -= count;
+});
 
-    const { Content: previous } = await getLogFile(count, remaining.value);
-    firstId -= previous.length;
-    lines.unshift(...previous.map((line, index) => ({ id: firstId + index, ...parseLogLine(line) })));
-    remaining.value -= count;
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    loading.value = false;
-  }
-}
-
-async function download() {
-  if (downloading.value) return;
-  downloading.value = true;
-
-  try {
-    const maxCount = 2_147_483_647;
-    downloadLog((await getLogFile(maxCount)).Content);
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    downloading.value = false;
-  }
-}
+const { running: downloading, run: download } = useAction(async () => {
+  const maxCount = 2_147_483_647;
+  downloadLog((await getLogFile(maxCount)).Content);
+});
 
 // Appearance
 const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit' } as const;

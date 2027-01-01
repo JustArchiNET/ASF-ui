@@ -3,10 +3,11 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import LoadingButton from '@/components/LoadingButton.vue';
 import SecretInput from '@/components/SecretInput.vue';
+import useAction from '@/composables/useAction';
 import { t } from '@/i18n';
 import { useAsfStore } from '@/stores/asf';
 import { useAuthStore } from '@/stores/auth';
-import { notify, notifyError } from '@/utils/notify';
+import { notify } from '@/utils/notify';
 import waitForRestart from '@/utils/waitForRestart';
 
 const router = useRouter();
@@ -14,7 +15,6 @@ const asf = useAsfStore();
 const auth = useAuthStore();
 
 const password = ref('');
-const processing = ref(false);
 
 // Problems that can go away by themselves, so we keep trying
 const retryInterval = 5;
@@ -36,18 +36,8 @@ const statusText = computed(() => {
   }
 });
 
-async function process(action: () => Promise<unknown>) {
-  if (processing.value) return;
-  processing.value = true;
-
-  try {
-    await action();
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    processing.value = false;
-  }
-}
+// Only one of them can run at a time
+const { running: processing, run: process } = useAction((action: () => Promise<unknown>) => action());
 
 const refresh = () => process(async () => {
   await auth.updateStatus();

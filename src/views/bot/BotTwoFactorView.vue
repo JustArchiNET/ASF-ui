@@ -6,6 +6,7 @@ import { computed, onUnmounted, ref, useTemplateRef, watch } from 'vue';
 import { RouterLink } from 'vue-router';
 import { getTwoFactorToken, importTwoFactor } from '@/api/asf';
 import LoadingButton from '@/components/LoadingButton.vue';
+import useAction from '@/composables/useAction';
 import useConfirmations from '@/composables/useConfirmations';
 import useModal from '@/composables/useModal';
 import { t } from '@/i18n';
@@ -62,30 +63,22 @@ async function copyToken() {
 }
 
 const fileInput = useTemplateRef('file');
-const importing = ref(false);
 
-async function importFile() {
+const { running: importing, run: importFile } = useAction(async () => {
   const file = fileInput.value?.files?.[0];
-  if (!file || importing.value) return;
-  importing.value = true;
+  if (!file) return;
+  fileInput.value!.value = ''; // Otherwise selecting the same file again does nothing
 
-  try {
-    const response = (await importTwoFactor(name, JSON.parse(await file.text())))[name];
+  const response = (await importTwoFactor(name, JSON.parse(await file.text())))[name];
 
-    if (response?.Success) {
-      notify.success(t('2fa-import-success', { bot: name }));
-      await delay(1000);
-      close();
-    } else {
-      notify.error(response?.Message ?? t('error'));
-    }
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    importing.value = false;
-    if (fileInput.value) fileInput.value.value = ''; // Otherwise selecting the same file again does nothing
+  if (response?.Success) {
+    notify.success(t('2fa-import-success', { bot: name }));
+    await delay(1000);
+    close();
+  } else {
+    notify.error(response?.Message ?? t('error'));
   }
-}
+});
 </script>
 
 <template>

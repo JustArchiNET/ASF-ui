@@ -6,6 +6,7 @@ import type { Config } from '@/api/types';
 import ConfigEditor from '@/components/config/ConfigEditor.vue';
 import LoadingButton from '@/components/LoadingButton.vue';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
+import useAction from '@/composables/useAction';
 import useConfigFields from '@/composables/useConfigFields';
 import useModal from '@/composables/useModal';
 import { t } from '@/i18n';
@@ -33,7 +34,6 @@ const { fields, categories, load: loadFields } = useConfigFields('bot', {
 
 const config = ref<Config>({});
 const loading = ref(true);
-const saving = ref(false);
 
 async function load() {
   const requestedName = name;
@@ -51,24 +51,15 @@ async function load() {
   }
 }
 
-async function save() {
-  if (saving.value) return;
-  saving.value = true;
-
-  try {
-    if (isSameConfig(config.value, await getBotConfig(name))) {
-      notify.info(t('config-no-changes'));
-      return;
-    }
-
-    await saveBotConfig(name, config.value);
-    back();
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    saving.value = false;
+const { running: saving, run: save } = useAction(async () => {
+  if (isSameConfig(config.value, await getBotConfig(name))) {
+    notify.info(t('config-no-changes'));
+    return;
   }
-}
+
+  await saveBotConfig(name, config.value);
+  back();
+});
 
 watch(() => name, load, { immediate: true });
 </script>

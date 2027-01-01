@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { exitAsf, restartAsf } from '@/api/asf';
+import useAction from '@/composables/useAction';
 import useAsfUpdate from '@/composables/useAsfUpdate';
 import useClickOutside from '@/composables/useClickOutside';
 import { t } from '@/i18n';
@@ -11,7 +12,7 @@ import { useAsfStore } from '@/stores/asf';
 import { useAuthStore } from '@/stores/auth';
 import { useLayoutStore } from '@/stores/layout';
 import isReleaseAvailable from '@/utils/isReleaseAvailable';
-import { notify, notifyError } from '@/utils/notify';
+import { notify } from '@/utils/notify';
 
 const router = useRouter();
 const asf = useAsfStore();
@@ -20,7 +21,6 @@ const layout = useLayoutStore();
 const { update } = useAsfUpdate();
 
 const isOpen = ref(false);
-const restarting = ref(false);
 
 function toggle() {
   layout.sideMenu = false;
@@ -41,29 +41,16 @@ function checkAndUpdate() {
   update(isReleaseAvailable);
 }
 
-async function restart() {
-  if (restarting.value) return;
-  restarting.value = true;
+const { run: restart } = useAction(async () => {
+  await asf.expectRestart('restart', restartAsf);
+  notify.info(t('restart-initiated'));
+  await router.push({ name: 'setup' });
+});
 
-  try {
-    await asf.expectRestart('restart', restartAsf);
-    notify.info(t('restart-initiated'));
-    await router.push({ name: 'setup' });
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    restarting.value = false;
-  }
-}
-
-async function shutdown() {
-  try {
-    await exitAsf();
-    notify.info(t('shutdown-message'));
-  } catch (error) {
-    notifyError(error);
-  }
-}
+const { run: shutdown } = useAction(async () => {
+  await exitAsf();
+  notify.info(t('shutdown-message'));
+});
 </script>
 
 <template>

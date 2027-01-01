@@ -5,6 +5,7 @@ import type { Config } from '@/api/types';
 import LoadingButton from '@/components/LoadingButton.vue';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import SecretInput from '@/components/SecretInput.vue';
+import useAction from '@/composables/useAction';
 import useConfigFields from '@/composables/useConfigFields';
 import useModal from '@/composables/useModal';
 import { t } from '@/i18n';
@@ -35,7 +36,6 @@ const { fields, load: loadFields } = useConfigFields(config);
 const format = ref<Config>({});
 const password = ref('');
 const loading = ref(true);
-const saving = ref(false);
 
 const formatFields = computed(() => fields.value.filter(({ param }) => param === formatName));
 
@@ -49,21 +49,14 @@ async function load() {
   }
 }
 
-async function save() {
-  if (saving.value || !password.value) return;
-  saving.value = true;
+const { running: saving, run: save } = useAction(async () => {
+  if (!password.value) return;
 
-  try {
-    const method = format.value[formatName];
-    draft.changes = { [label]: await protect(method as number, password.value), [formatName]: method };
-    notify.info(t(`${kind}-success`));
-    await router.push(target);
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    saving.value = false;
-  }
-}
+  const method = format.value[formatName];
+  draft.changes = { [label]: await protect(method as number, password.value), [formatName]: method };
+  notify.info(t(`${kind}-success`));
+  await router.push(target);
+});
 
 load();
 </script>
