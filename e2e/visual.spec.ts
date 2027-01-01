@@ -1,4 +1,4 @@
-import { test, expect, openBot } from './fixtures';
+import { test, expect, botCard, field, openBot } from './fixtures';
 
 // Compares screenshots with the Vue 2 version. See playwright.config.ts for where the pictures are kept.
 const simple = ['/releases', '/plugins', '/asf-bans', '/welcome'];
@@ -92,4 +92,67 @@ test('bots on a phone', async ({ page }) => {
   await page.mouse.move(5, 795);
   await page.waitForTimeout(500);
   await expect.soft(page).toHaveScreenshot('bot-phone.png');
+});
+
+for (const dark of [false, true]) {
+  test(`config ${dark ? 'dark' : 'light'}`, async ({ page, asf }) => {
+    asf.settings = { theme: dark ? 'purple' : 'green', darkMode: dark };
+    await page.addInitScript(dark => {
+      localStorage.setItem('asf-ui:layout:dark-mode', String(dark));
+      localStorage.setItem('asf-ui:layout:theme', dark ? '"purple"' : '"green"');
+      localStorage.setItem('asf-ui:settings:display-categories', String(!dark));
+    }, dark);
+    const shoot = async (name: string) => {
+      await page.mouse.move(700, 895);
+      await page.waitForTimeout(500);
+      await expect.soft(page).toHaveScreenshot(`config-${name}${dark ? '-dark' : ''}.png`);
+    };
+
+    await page.goto('/ui-config');
+    await expect(page.locator('#defaultView')).toBeVisible();
+    await shoot('ui');
+    await page.goto('/asf-config');
+    await expect(page.locator('#IPCPassword')).toBeVisible();
+    await shoot('asf');
+    await field(page, 'IPCPassword').locator('label [data-icon="key"]').click();
+    await expect(page.locator('#hash')).toBeVisible();
+    await shoot('hash');
+
+    await openBot(page, 'alpha', 'config');
+    await expect(page.getByRole('button', { name: 'Team Fortress 2 (440)' })).toBeVisible();
+    await shoot('bot');
+    await field(page, 'SteamUserPermissions').scrollIntoViewIfNeeded();
+    await field(page, 'SteamUserPermissions').locator('.multiselect').click();
+    await shoot('bot-select');
+    await page.goto('/bots');
+    await page.locator('.bot-placeholder').click();
+    await expect(page.locator('#Name')).toBeVisible();
+    await shoot('create');
+
+    await page.goto('/mass-editor');
+    await botCard(page, 'alpha').click();
+    await shoot('mass-bots');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.locator('.multiselect').click();
+    for (const name of ['OnlineStatus', 'HoursUntilCardDrops']) await page.locator('.multiselect__option', { hasText: name }).click();
+    await shoot('mass-properties');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await shoot('mass-values');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await shoot('mass-check');
+  });
+}
+
+test('config on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/asf-config');
+  await expect(page.locator('#IPCPassword')).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect.soft(page).toHaveScreenshot('config-asf-phone.png');
+  await openBot(page, 'alpha', 'config');
+  await expect(page.getByRole('button', { name: 'Team Fortress 2 (440)' })).toBeVisible();
+  await page.mouse.move(5, 795);
+  await page.waitForTimeout(500);
+  await expect.soft(page).toHaveScreenshot('config-bot-phone.png');
 });

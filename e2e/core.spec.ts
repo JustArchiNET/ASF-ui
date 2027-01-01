@@ -2,6 +2,9 @@ import { createServer, type ViteDevServer } from 'vite';
 import { test, expect } from './fixtures';
 
 // Checks stores, router and translations directly in the running app. The dev server lets a test import the same modules the app uses.
+// One worker, because several dev servers would overwrite the cache of each other
+test.describe.configure({ mode: 'default', timeout: 60_000 });
+
 let server: ViteDevServer;
 let address: string;
 

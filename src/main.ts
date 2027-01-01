@@ -1,4 +1,5 @@
 import 'floating-vue/style.css';
+import 'vue-multiselect/dist/vue-multiselect.css';
 import './style/main.scss';
 import FloatingVue, { options as tooltipOptions } from 'floating-vue';
 import { createPinia } from 'pinia';

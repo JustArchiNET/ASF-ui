@@ -56,6 +56,11 @@ function getValueType(schema: OpenApiSchema): ValueType {
   return { type: 'unknown' };
 }
 
+function getDefaultValue({ type }: ValueType, schema: OpenApiSchema) {
+  // The "s_" copy of a 64-bit number is a string
+  return type === 'uint64' && schema.default != null ? String(schema.default) : cloneDeep(schema.default);
+}
+
 /** Gets every property of the ASF or bot config, in the order ASF lists them. */
 export async function fetchConfigFields(config: keyof typeof configs): Promise<ConfigField[]> {
   const { path, property } = configs[config];
@@ -75,7 +80,7 @@ export async function fetchConfigFields(config: keyof typeof configs): Promise<C
         paramName: valueType.type === 'uint64' ? `s_${param}` : param,
         // ASF never reveals the current value of security-critical properties, so the UI can't tell whether one is set.
         // They get no default: an untouched field then stays out of the request and ASF keeps the existing value, while a null would clear it.
-        defaultValue: schema['x-security-critical'] ? undefined : cloneDeep(schema.default),
+        defaultValue: schema['x-security-critical'] ? undefined : getDefaultValue(valueType, schema),
       };
     });
 }

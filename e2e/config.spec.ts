@@ -118,7 +118,8 @@ test('saves the ASF config with a hashed password and waits for the restart', as
 });
 
 test('changes selected settings of several bots at once', async ({ page, asf }) => {
-  const original = JSON.parse(JSON.stringify(asf.bots.alpha.BotConfig));
+  // The Vue 2 version also sent the rounded SteamMasterClanID
+  const original = editable(asf.bots.alpha.BotConfig);
   await page.goto('/mass-editor');
   await botCard(page, 'alpha').click();
   await botCard(page, 'charlie').click();
@@ -139,4 +140,88 @@ test('changes selected settings of several bots at once', async ({ page, asf }) 
   const expected = [{ botConfig: { ...original, OnlineStatus: 3, HoursUntilCardDrops: 7 } }];
   for (const name of ['alpha', 'charlie']) expect(asf.find('POST', `bot/${name}`).map(({ body }) => body), name).toEqual(expected);
   expect(asf.find('POST', 'bot/bravo')).toHaveLength(0);
+});
+
+// Not part of the Vue 2 version or broken there
+test('creates a copy of a bot', async ({ page, asf }) => {
+  const original = editable(asf.bots.alpha.BotConfig);
+  await openBot(page, 'alpha', 'config');
+  await page.getByRole('button', { name: 'Copy bot' }).click();
+  await page.locator('#Name').fill('bravo');
+  await page.locator('#SteamLogin').fill('new-login');
+  await page.getByRole('button', { name: 'Create' }).click();
+  await expect(page.getByText("There's already a bot named bravo")).toBeVisible();
+
+  await page.locator('#Name').fill('delta');
+  await page.getByRole('button', { name: 'Create' }).click();
+  await expect(page).toHaveURL('/bots');
+  await expect(botCard(page, 'delta')).toBeVisible();
+  expect(asf.find('POST', 'bot/delta').map(({ body }) => body)).toEqual([{ botConfig: { ...original, SteamLogin: 'new-login' } }]);
+});
+
+test('keeps other changes of the ASF config while a password is hashed', async ({ page, asf }) => {
+  await page.goto('/asf-config');
+  await page.locator('#CurrentCulture').fill('da-DK');
+  await field(page, 'IPCPassword').locator('label [data-icon="key"]').click();
+  await page.locator('#hash').fill('hunter2');
+  await page.locator('#hash').press('Enter');
+  await expect(page.locator('#IPCPassword')).toHaveValue('protected(hunter2)');
+  await expect(page.locator('#CurrentCulture')).toHaveValue('da-DK');
+
+  // The hash is only used once
+  await page.goto('/asf-config');
+  await expect(page.locator('#IPCPassword')).toHaveValue('');
+  expect(asf.find('POST', 'asf')).toHaveLength(0);
+});
+
+test('switches between the configs of bots', async ({ page, asf }) => {
+  asf.bots.bravo.BotConfig.HoursUntilCardDrops = 9;
+  await openBot(page, 'alpha', 'config');
+  await page.locator('#HoursUntilCardDrops').fill('5');
+  await page.locator('.modal__arrow.right').click();
+  await expect(page).toHaveURL('/bot/bravo/config');
+  await expect(page.locator('#HoursUntilCardDrops')).toHaveValue('9');
+
+  // Empty numbers go back to the default, invalid ones show an error
+  await page.locator('#HoursUntilCardDrops').fill('');
+  await page.locator('#HoursUntilCardDrops').blur();
+  await expect(page.locator('#HoursUntilCardDrops')).toHaveValue('3');
+  await page.locator('#HoursUntilCardDrops').fill('300');
+  await expect(page.getByText('Value is greater than allowed (255)!')).toBeVisible();
+});
+
+test('closes a search with Escape, but not the window around it', async ({ page }) => {
+  await openBot(page, 'alpha', 'config');
+  const games = field(page, 'GamesPlayedWhileIdle');
+  await games.locator('.multiselect').click();
+  await games.locator('.multiselect__input').press('Escape');
+  await expect(games.locator('.multiselect__content-wrapper')).toBeHidden();
+  await expect(page).toHaveURL('/bot/alpha/config');
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL('/bots');
+});
+
+test('opens and closes the description of a property', async ({ page }) => {
+  await page.goto('/ui-config');
+  const setting = page.locator('.form-item--config').first();
+  const description = setting.locator('.form-item__description');
+  await expect(description).toBeHidden();
+  await setting.locator('[data-icon="question"]').click();
+  await expect(description).toBeVisible();
+  await expect.poll(async () => (await description.boundingBox())!.height).toBeGreaterThan(30);
+  await setting.locator('[data-icon="question"]').click();
+  await expect(description).toBeHidden();
+});
+
+test('applies the interface settings without a reload', async ({ page }) => {
+  await page.goto('/ui-config');
+  await page.evaluate(() => { (window as any).stillHere = true; });
+  await page.locator('#favButtons').selectOption({ label: 'All' });
+  await page.locator('.form-item--config', { hasText: 'categories' }).getByRole('button', { name: '✖' }).click();
+  await expect(page.locator('.form-group')).not.toHaveCount(0);
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.locator('.form-group')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Bots', exact: true }).click();
+  await expect(botCard(page, 'alpha').locator('.bot__action')).toHaveCount(5);
+  expect(await page.evaluate(() => (window as any).stillHere)).toBe(true);
 });

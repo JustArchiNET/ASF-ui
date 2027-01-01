@@ -1,4 +1,4 @@
-@import '~vue-multiselect/dist/vue-multiselect.min.css';
+// Our colors and sizes for vue-multiselect
 
 .multiselect {
   border: 1px solid rgba(var(--color-text-dark), 0.1);
@@ -118,7 +118,7 @@
 }
 
 .multiselect__option--selected.multiselect__option--highlight:hover {
-  color: var(--color-button-cancel);;
+  color: var(--color-button-cancel);
   font-weight: 700;
 }
 

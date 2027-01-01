@@ -55,6 +55,7 @@
     "plurals-cldr": "2.0.1",
     "svg-country-flags": "1.2.10",
     "vue": "3.5.49",
+    "vue-multiselect": "3.5.0",
     "vue-router": "5.7.7"
   }
 }

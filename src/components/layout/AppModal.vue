@@ -22,9 +22,9 @@ function switchBot(offset: number) {
   router.push({ name: route.name, params: { bot: bots.bots[(index + offset + length) % length]!.name } });
 }
 
-useEventListener('keyup', ({ key }) => {
+useEventListener('keyup', ({ key, target }) => {
   // The keys have another meaning while typing
-  if (!isShown.value || document.activeElement?.matches('input, textarea')) return;
+  if (!isShown.value || (target instanceof Element && target.matches('input, textarea, select'))) return;
 
   if (key === 'Escape') close();
   else if (key === 'ArrowLeft' && showArrows.value) switchBot(-1);

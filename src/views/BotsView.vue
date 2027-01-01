@@ -5,8 +5,8 @@ import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import BotCard from '@/components/bot/BotCard.vue';
 import InfoCard from '@/components/InfoCard.vue';
+import useSortedBots from '@/composables/useSortedBots';
 import { t } from '@/i18n';
-import type { Bot, BotStatus } from '@/models/Bot';
 import { useBotsStore } from '@/stores/bots';
 import { useSettingsStore } from '@/stores/settings';
 import formatDuration from '@/utils/formatDuration';
@@ -15,18 +15,9 @@ const router = useRouter();
 const bots = useBotsStore();
 const settings = useSettingsStore();
 
-const statusOrder: BotStatus[] = ['farming', 'online', 'offline', 'disabled'];
-const compareNumeric = (a: Bot, b: Bot) => a.name.localeCompare(b.name, undefined, { numeric: true });
-const compareStatus = (a: Bot, b: Bot) => statusOrder.indexOf(a.status) - statusOrder.indexOf(b.status);
-
-const visibleBots = computed(() => {
-  // No selection means that there is no filter
-  const visible = bots.bots.filter(({ status }) => !settings.selectedBots.length || settings.selectedBots.includes(status));
-  // Sorting keeps the order of bots that are equal, so bots with the same status stay sorted by name
-  if (settings.orderBotsNumeric) visible.sort(compareNumeric);
-  if (settings.orderDisabledBotsLast) visible.sort(compareStatus);
-  return visible;
-});
+const sortedBots = useSortedBots();
+// No selection means that there is no filter
+const visibleBots = computed(() => sortedBots.value.filter(({ status }) => !settings.selectedBots.length || settings.selectedBots.includes(status)));
 
 const ifFarming = (value: string | number) => (bots.farmingCount ? value : '-');
 </script>

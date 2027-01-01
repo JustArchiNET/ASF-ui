@@ -24,9 +24,10 @@ export async function loadDescriptions(version: string | null, locale: string) {
       element = element.nextElementSibling;
     }
 
-    for (const link of elements.flatMap(element => [...element.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')])) {
-      link.href = `https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration${getLocaleForWiki(locale)}${link.hash}`;
+    for (const link of elements.flatMap(element => [...element.querySelectorAll<HTMLAnchorElement>('a[href]')])) {
+      if (link.getAttribute('href')!.startsWith('#')) link.href = `https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration${getLocaleForWiki(locale)}${link.hash}`;
       link.target = '_blank';
+      link.rel = 'noreferrer noopener';
     }
 
     descriptions[name.textContent] = elements.map(element => element.outerHTML).join(' ');

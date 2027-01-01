@@ -30,13 +30,9 @@ export const getBotCategories = (): ConfigCategory[] => [
   { name: t('performance'), fields: ['HoursUntilCardDrops'] },
 ];
 
-export const getNewBotCategories = (): ConfigCategory[] => [
-  { name: t('basic'), fields: ['Name', 'SteamLogin', 'SteamPassword'] },
-];
-
 export const getUiCategories = (): ConfigCategory[] => [
-  { name: t('general'), fields: [t('default-page'), t('notification-position'), t('notify-release'), t('display-categories'), t('tooltip-delay')] },
-  { name: t('bots'), fields: [t('bot-nicknames'), t('bot-game-name'), t('bot-order-numeric'), t('bot-order-disabled'), t('bot-fav-buttons')] },
-  { name: t('commands'), fields: [t('timestamps')] },
-  { name: t('log'), fields: [t('log-previous-amount'), t('log-information'), t('log-timestamp')] },
+  { name: t('general'), fields: ['defaultView', 'notificationPosition', 'notifyRelease', 'displayCategories', 'tooltipDelay'] },
+  { name: t('bots'), fields: ['nicknames', 'gameName', 'orderBotsNumeric', 'orderDisabledBotsLast', 'favButtons'] },
+  { name: t('commands'), fields: ['timestamps'] },
+  { name: t('log'), fields: ['previousAmount', 'logInformation', 'logTimestamp'] },
 ];

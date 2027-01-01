@@ -14,8 +14,12 @@ import type {
 
 const botUrl = (name: string, path = '') => `bot/${encodeURIComponent(name)}${path}`;
 
+// ASF sends 64-bit numbers twice. Only the "s_" copy is precise, so the editor must not send the other one back.
+const withoutNumericCopies = (config: Config): Config => Object.fromEntries(Object.entries(config).filter(([name]) => !(`s_${name}` in config)));
+
 // ASF
 export const getAsf = () => get<AsfData>('asf');
+export const getAsfConfig = async () => withoutNumericCopies((await getAsf()).GlobalConfig);
 export const saveAsfConfig = (globalConfig: Config) => post('asf', { globalConfig });
 export const updateAsf = () => post('asf/update', {});
 export const restartAsf = () => post('asf/restart');
@@ -27,7 +31,7 @@ export const getLogFile = (count: number, lastAt?: number) => get<LogFile>('nlog
 
 // Bots
 export const getBots = () => get<ByBot<BotData>>('bot/asf');
-export const getBotConfig = async (name: string) => (await get<ByBot<BotData | undefined>>(botUrl(name)))[name]?.BotConfig ?? {};
+export const getBotConfig = async (name: string) => withoutNumericCopies((await get<ByBot<BotData | undefined>>(botUrl(name)))[name]?.BotConfig ?? {});
 export const saveBotConfig = (name: string, botConfig: Config) => post(botUrl(name), { botConfig });
 export const deleteBot = (name: string) => del(botUrl(name));
 export const startBot = (name: string) => postForMessage(botUrl(name, '/start'));
