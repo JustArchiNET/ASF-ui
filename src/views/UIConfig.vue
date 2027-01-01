@@ -48,7 +48,7 @@
           param: this.$t('notification-position'),
           paramName: 'notificationPosition',
           type: 'enum',
-          defaultValue: 'rightBottom',
+          defaultValue: 'centerTop',
           values: {
             [this.$t('notification-position-left-top')]: 'leftTop',
             [this.$t('notification-position-left-bottom')]: 'leftBottom',
