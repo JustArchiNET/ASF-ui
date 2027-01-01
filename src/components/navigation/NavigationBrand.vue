@@ -22,7 +22,6 @@ const { update } = useAsfUpdate();
 const isOpen = ref(false);
 const restarting = ref(false);
 
-// Also called for clicks on the items, so choosing one closes the menu
 function toggle() {
   layout.sideMenu = false;
   isOpen.value = !isOpen.value;
@@ -31,6 +30,11 @@ function toggle() {
 useClickOutside('.brand', () => {
   isOpen.value = false;
 });
+
+function choose(action: () => unknown) {
+  isOpen.value = false;
+  action();
+}
 
 function checkAndUpdate() {
   notify.info(t('update-check'));
@@ -63,28 +67,35 @@ async function shutdown() {
 </script>
 
 <template>
-  <div
-    class="brand"
-    @click="toggle"
-  >
-    <span class="brand__name brand__name--small"><b>A</b>SF</span>
-    <span class="brand__name brand__name--big"><b>Archi</b>SteamFarm</span>
-    <div
-      v-if="auth.authenticated"
-      class="brand__icon"
+  <div class="brand">
+    <button
+      type="button"
+      class="brand__toggle"
+      :disabled="!auth.authenticated"
+      :aria-expanded="isOpen"
+      @click="toggle"
     >
-      <FontAwesomeIcon :icon="isOpen ? faXmark : faAngleDown" />
-    </div>
+      <span class="brand__name brand__name--small"><b>A</b>SF</span>
+      <span class="brand__name brand__name--big"><b>Archi</b>SteamFarm</span>
+      <span
+        v-if="auth.authenticated"
+        class="brand__icon"
+      >
+        <FontAwesomeIcon :icon="isOpen ? faXmark : faAngleDown" />
+      </span>
+    </button>
 
     <Transition name="brand__menu">
       <div
         v-if="isOpen && auth.authenticated"
         class="brand__menu"
       >
-        <div
+        <button
           v-if="asf.updatesEnabled && asf.canUpdate"
+          type="button"
           class="brand__menu-item"
-          @click="checkAndUpdate"
+          :aria-label="t('update')"
+          @click="choose(checkAndUpdate)"
         >
           <FontAwesomeIcon
             class="brand__menu-icon"
@@ -92,11 +103,13 @@ async function shutdown() {
             fixed-width
           />
           <span>{{ t('update') }}</span>
-        </div>
+        </button>
 
-        <div
+        <button
+          type="button"
           class="brand__menu-item"
-          @click="restart"
+          :aria-label="t('restart')"
+          @click="choose(restart)"
         >
           <FontAwesomeIcon
             class="brand__menu-icon"
@@ -104,11 +117,13 @@ async function shutdown() {
             fixed-width
           />
           <span>{{ t('restart') }}</span>
-        </div>
+        </button>
 
-        <div
+        <button
+          type="button"
           class="brand__menu-item"
-          @click="shutdown"
+          :aria-label="t('shutdown')"
+          @click="choose(shutdown)"
         >
           <FontAwesomeIcon
             class="brand__menu-icon"
@@ -116,7 +131,7 @@ async function shutdown() {
             fixed-width
           />
           <span>{{ t('shutdown') }}</span>
-        </div>
+        </button>
       </div>
     </Transition>
   </div>
@@ -124,18 +139,21 @@ async function shutdown() {
 
 <style lang="scss">
 .brand {
-  align-items: center;
   background: var(--color-theme-dark);
-  box-sizing: border-box;
   color: var(--color-text);
-  cursor: pointer;
-  display: flex;
   height: var(--navigation-height);
-  justify-content: space-between;
-  padding: 0 1em;
   position: relative;
   transition: ease-in-out width .3s;
   width: var(--navigation-width);
+}
+
+.brand__toggle {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: space-between;
+  padding: 0 1em;
+  width: 100%;
 
   .app--not-authorized & {
     cursor: initial;
@@ -187,6 +205,7 @@ async function shutdown() {
   display: flex;
   height: var(--navigation-height);
   padding: 0 1.5em;
+  width: 100%;
 
   .app--small-navigation & {
     justify-content: center;

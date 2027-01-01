@@ -4,7 +4,7 @@ import type { ConfigField } from '@/config/types';
 import { getErrors } from '@/config/validator';
 import InputErrors from './InputErrors.vue';
 
-const { field } = defineProps<{ field: ConfigField }>();
+const { field } = defineProps<{ id: string; field: ConfigField }>();
 // Empty while the user replaces the number
 const value = defineModel<unknown>();
 
@@ -17,7 +17,7 @@ function onBlur() {
 
 <template>
   <input
-    :id="field.paramName"
+    :id="id"
     v-model.number="value"
     class="form-item__input"
     type="number"

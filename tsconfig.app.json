@@ -1,4 +1,5 @@
 {
+  "vueCompilerOptions": { "checkUnknownComponents": true },
   "extends": "@vue/tsconfig/tsconfig.dom.json",
   "include": ["env.d.ts", "src/**/*.ts", "src/**/*.vue"],
   "compilerOptions": {

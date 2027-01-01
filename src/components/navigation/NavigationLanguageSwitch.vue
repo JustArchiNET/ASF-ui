@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { faLanguage } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { shallowRef } from 'vue';
+import IconButton from '@/components/IconButton.vue';
 import useClickOutside from '@/composables/useClickOutside';
 import { availableLocales, locale, setLocale, t, translationPercent } from '@/i18n';
 import { useLayoutStore } from '@/stores/layout';
@@ -47,28 +47,27 @@ async function changeLocale(name: string) {
 
 <template>
   <div class="navigation__language-switch">
-    <div
-      v-tooltip="t('language-title')"
+    <IconButton
       class="navigation__button"
+      :icon="faLanguage"
+      fixed-width
+      :label="t('language-title')"
+      :aria-expanded="layout.languageMenu"
       @click="toggle"
-    >
-      <FontAwesomeIcon
-        class="navigation__language-icon"
-        :icon="faLanguage"
-        fixed-width
-      />
-    </div>
+    />
 
     <Transition name="navigation__language-picker">
       <div
         v-if="layout.languageMenu"
         class="navigation__language-picker"
       >
-        <div
+        <button
           v-for="name in availableLocales"
           :key="name"
+          type="button"
           class="navigation__language"
           :class="{ 'navigation__language--active': name === locale }"
+          :aria-current="name === locale"
           @click="changeLocale(name)"
         >
           <img
@@ -77,7 +76,7 @@ async function changeLocale(name: string) {
             :src="getFlag?.(name)"
             :alt="name"
           >
-        </div>
+        </button>
       </div>
     </Transition>
   </div>
@@ -88,10 +87,6 @@ async function changeLocale(name: string) {
   display: flex;
   justify-content: center;
   position: relative;
-}
-
-.navigation__language-icon {
-  pointer-events: none;
 }
 
 .navigation__language-picker {

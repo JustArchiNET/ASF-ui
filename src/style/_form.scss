@@ -290,13 +290,17 @@
 	line-height: 1.2;
 	margin: 0;
 	min-height: 2.66667em;
-	outline: none;
 	padding: 0.5em 1.5em;
 	text-align: center;
 	transition: background .3s;
 
 	&:hover, &.button--active {
 		background: var(--color-theme);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--color-theme);
+		outline-offset: 2px;
 	}
 }
 

@@ -2,8 +2,8 @@
 import { faClock, faClone, faGamepad, faKey, faLock, faPause, faPlay, faPowerOff, faTrash, faWrench } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed } from 'vue';
-import BotAction from '@/components/bot/BotAction.vue';
 import BotGames from '@/components/bot/BotGames.vue';
+import IconButton from '@/components/IconButton.vue';
 import useBotActions from '@/composables/useBotActions';
 import { t } from '@/i18n';
 import { useBotsStore } from '@/stores/bots';
@@ -72,35 +72,40 @@ const farmingInfo = computed(() => {
       </div>
 
       <div class="bot-profile__actions">
-        <BotAction
-          v-tooltip="t('bot-fav-buttons-config')"
+        <IconButton
+          class="bot-action"
+          :label="t('bot-fav-buttons-config')"
           :icon="faWrench"
           :to="{ name: 'bot-config', params: { bot: name } }"
         />
-        <BotAction
-          v-tooltip="t('bot-fav-buttons-bgr')"
+        <IconButton
+          class="bot-action"
+          :label="t('bot-fav-buttons-bgr')"
           :icon="faKey"
           :to="{ name: 'bot-bgr', params: { bot: name } }"
         />
-        <BotAction
-          v-tooltip="t('bot-fav-buttons-2fa')"
+        <IconButton
+          class="bot-action"
+          :label="t('bot-fav-buttons-2fa')"
           :icon="faLock"
           :to="{ name: 'bot-2fa', params: { bot: name } }"
         />
-        <BotAction
+        <IconButton
           v-if="bot.active"
-          v-tooltip="t(bot.paused ? 'bot-title-resume' : 'bot-title-pause', { bot: name })"
+          class="bot-action"
+          :label="t(bot.paused ? 'bot-title-resume' : 'bot-title-pause', { bot: name })"
           :icon="bot.paused ? faPlay : faPause"
           @click="bot.paused ? resume() : pause()"
         />
-        <BotAction
-          v-tooltip="t(bot.active ? 'bot-title-stop' : 'bot-title-start', { bot: name })"
+        <IconButton
+          class="bot-action"
+          :label="t(bot.active ? 'bot-title-stop' : 'bot-title-start', { bot: name })"
           :icon="faPowerOff"
           @click="bot.active ? stop() : start()"
         />
-        <BotAction
-          v-tooltip="t('bot-title-delete', { bot: name })"
-          class="pull-right"
+        <IconButton
+          class="bot-action pull-right"
+          :label="t('bot-title-delete', { bot: name })"
           :icon="faTrash"
           :to="{ name: 'bot-delete', params: { bot: name } }"
         />
@@ -188,6 +193,21 @@ const farmingInfo = computed(() => {
   align-items: center;
   grid-area: actions;
   display: flex;
+}
+
+.bot-action {
+  color: var(--color-icon);
+  margin: 0 0.1em;
+  padding: 0.25em;
+  transition: color .3s;
+
+  &:hover {
+    color: var(--color-text-dark);
+
+    .app--dark-mode & {
+      color: var(--color-text);
+    }
+  }
 }
 
 .bot-farming-info {

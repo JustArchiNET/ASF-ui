@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { faKey, faQuestion } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, ref, type Component } from 'vue';
-import { useRouter } from 'vue-router';
+import IconButton from '@/components/IconButton.vue';
 import type { ConfigField, ValueType } from '@/config/types';
+import { t } from '@/i18n';
 import InputBoolean from './inputs/InputBoolean.vue';
 import InputDictionary from './inputs/InputDictionary.vue';
 import InputEnum from './inputs/InputEnum.vue';
@@ -16,11 +16,16 @@ import InputTags from './inputs/InputTags.vue';
 import InputUnknown from './inputs/InputUnknown.vue';
 
 /** One property of a config: its label, the input that fits its type and its description. */
-const { field } = defineProps<{ field: ConfigField }>();
+const { field, idPrefix = '' } = defineProps<{
+  field: ConfigField;
+  /** Needed if the same property can also be on the page below a window */
+  idPrefix?: string;
+}>();
 const value = defineModel<unknown>();
 
-const router = useRouter();
 const showDescription = ref(false);
+const id = computed(() => idPrefix + field.paramName);
+const name = computed(() => field.label ?? field.param);
 
 const inputs: Partial<Record<ValueType['type'], Component>> = {
   boolean: InputBoolean,
@@ -53,25 +58,30 @@ const currentValue = computed({
 
 <template>
   <div class="form-item form-item--config">
-    <label class="form-item__label">
-      {{ field.label ?? field.param }}
-      <FontAwesomeIcon
+    <div class="form-item__label">
+      <label :for="id">{{ name }}</label>
+      <IconButton
         v-if="field.description"
         class="form-item__description-icon"
         :icon="faQuestion"
+        :label="t('config-description', { name })"
+        :tooltip="false"
+        :aria-expanded="showDescription"
         @click="showDescription = !showDescription"
       />
-      <FontAwesomeIcon
+      <IconButton
         v-if="field.protectRoute"
         class="form-item__description-icon pull-right"
         :icon="faKey"
-        @click="router.push(field.protectRoute)"
+        :label="t('config-protect', { name })"
+        :to="field.protectRoute"
       />
-    </label>
+    </div>
 
     <div class="form-item__value">
       <component
         :is="input"
+        :id="id"
         v-model="currentValue"
         :field="field"
       />

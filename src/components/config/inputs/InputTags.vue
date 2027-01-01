@@ -8,7 +8,7 @@ import { getErrors } from '@/config/validator';
 import { t } from '@/i18n';
 import InputErrors from './InputErrors.vue';
 
-const { field } = defineProps<{ field: FieldOf<'hashSet' | 'list'> }>();
+const { field } = defineProps<{ id: string; field: FieldOf<'hashSet' | 'list'> }>();
 const value = defineModel<(number | string)[]>({ default: () => [] });
 
 const text = ref('');
@@ -64,7 +64,7 @@ function onKeyDown(event: KeyboardEvent) {
       </button>
 
       <input
-        :id="field.paramName"
+        :id="id"
         v-model="text"
         class="form-item__input form-item__input--tag"
         type="text"

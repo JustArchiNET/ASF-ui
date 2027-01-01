@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import type { ConfigField } from '@/config/types';
 
-defineProps<{ field: ConfigField }>();
+defineProps<{ id: string; field: ConfigField }>();
 const value = defineModel<boolean>();
 </script>
 
 <template>
   <button
+    :id="id"
     class="switch"
     type="button"
     role="switch"
     :aria-checked="!!value"
-    :aria-label="field.label ?? field.param"
     @click="value = !value"
   />
 </template>

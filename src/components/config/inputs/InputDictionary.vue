@@ -8,7 +8,7 @@ import { useBotsStore } from '@/stores/bots';
 import SelectedItems from './SelectedItems.vue';
 import SteamIdSelect from './SteamIdSelect.vue';
 
-const { field } = defineProps<{ field: FieldOf<'dictionary'> }>();
+const { field } = defineProps<{ id: string; field: FieldOf<'dictionary'> }>();
 const value = defineModel<Record<string, number | string>>({ default: () => ({}) });
 
 const bots = useBotsStore();
@@ -35,12 +35,13 @@ function add() {
   <div class="input-option__field input-option__field--three">
     <SteamIdSelect
       v-if="hasSteamIds"
+      :id="id"
       v-model="newKey"
       :name="field.paramName"
     />
     <input
       v-else
-      :id="`${field.paramName}-key`"
+      :id="id"
       v-model="newKey"
       class="form-item__input"
       type="text"
@@ -48,9 +49,10 @@ function add() {
     >
 
     <select
-      :id="`${field.paramName}-value`"
+      :id="`${id}-value`"
       v-model="newValue"
       class="form-item__input"
+      :aria-label="field.label ?? field.param"
     >
       <option
         v-for="(option, name) in names"

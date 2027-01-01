@@ -6,7 +6,7 @@ import { t } from '@/i18n';
 import AddSelect from './AddSelect.vue';
 import SelectedItems from './SelectedItems.vue';
 
-const { field } = defineProps<{ field: FieldOf<'flag'> }>();
+const { field } = defineProps<{ id: string; field: FieldOf<'flag'> }>();
 const value = defineModel<number>({ default: 0 });
 
 const isIncluded = (flag: number) => (value.value & flag) === flag;
@@ -38,7 +38,7 @@ function remove(flag: number) {
 
 <template>
   <AddSelect
-    :id="field.paramName"
+    :id="id"
     :name="field.paramName"
     :options="options"
     @add="add"

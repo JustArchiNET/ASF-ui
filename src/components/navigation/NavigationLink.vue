@@ -15,6 +15,7 @@ defineProps<{
     :to="to"
     class="navigation-link"
     active-class="navigation-link--active"
+    :aria-label="name"
   >
     <span class="navigation-link__icon">
       <FontAwesomeIcon

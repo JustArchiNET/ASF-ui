@@ -79,10 +79,10 @@ test('only clears a secret value on request', async ({ page, asf }) => {
 
 test('carries an encrypted password over to the bot config, but not in the address', async ({ page, asf }) => {
   await openBot(page, 'alpha', 'config');
-  await field(page, 'SteamPassword').locator('label [data-icon="key"]').click();
+  await field(page, 'SteamPassword').locator('.form-item__label [data-icon="key"]').click();
   await expect(page).toHaveURL('/bot/alpha/config/SteamPassword/encrypt');
 
-  await page.locator('#PasswordFormat').selectOption({ label: 'AES' });
+  await page.locator('#window-PasswordFormat').selectOption({ label: 'AES' });
   await page.locator('#password').fill('hunter2');
   await page.getByRole('button', { name: 'Encrypt' }).click();
 
@@ -98,8 +98,8 @@ test('carries an encrypted password over to the bot config, but not in the addre
 test('saves the ASF config with a hashed password and waits for the restart', async ({ page, asf }) => {
   const original = editable(asf.globalConfig);
   await page.goto('/asf-config');
-  await field(page, 'IPCPassword').locator('label [data-icon="key"]').click();
-  await page.locator('.modal #IPCPasswordFormat').selectOption({ label: 'SCrypt' });
+  await field(page, 'IPCPassword').locator('.form-item__label [data-icon="key"]').click();
+  await page.locator('#window-IPCPasswordFormat').selectOption({ label: 'SCrypt' });
   await page.locator('#hash').fill('hunter2');
   await page.locator('#hash').press('Enter');
   await expect(page).toHaveURL('/asf-config');
@@ -163,7 +163,7 @@ test('creates a copy of a bot', async ({ page, asf }) => {
 test('keeps other changes of the ASF config while a password is hashed', async ({ page, asf }) => {
   await page.goto('/asf-config');
   await page.locator('#CurrentCulture').fill('da-DK');
-  await field(page, 'IPCPassword').locator('label [data-icon="key"]').click();
+  await field(page, 'IPCPassword').locator('.form-item__label [data-icon="key"]').click();
   await page.locator('#hash').fill('hunter2');
   await page.locator('#hash').press('Enter');
   await expect(page.locator('#IPCPassword')).toHaveValue('protected(hunter2)');

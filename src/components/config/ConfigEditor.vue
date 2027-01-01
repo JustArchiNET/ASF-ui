@@ -8,12 +8,13 @@ import type { ConfigField } from '@/config/types';
 import { t } from '@/i18n';
 import ConfigInput from './ConfigInput.vue';
 
-const { fields, categories = null, omitDefaults = false } = defineProps<{
+const { fields, categories = null, omitDefaults = false, idPrefix = '' } = defineProps<{
   fields: ConfigField[];
   /** Groups the fields, they are shown as a plain list without it */
   categories?: ConfigCategory[] | null;
   /** Removes properties from the config once they have their default value */
   omitDefaults?: boolean;
+  idPrefix?: string;
 }>();
 const config = defineModel<Config>({ required: true });
 
@@ -102,6 +103,7 @@ watch(groups, updateLabelWidth, { flush: 'post' });
         v-show="isFound(field)"
         :key="field.paramName"
         :field="field"
+        :id-prefix="idPrefix"
         :model-value="config[field.paramName]"
         @update:model-value="update(field, $event)"
       />

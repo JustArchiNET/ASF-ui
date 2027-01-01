@@ -114,7 +114,7 @@ for (const dark of [false, true]) {
     await page.goto('/asf-config');
     await expect(page.locator('#IPCPassword')).toBeVisible();
     await shoot('asf');
-    await field(page, 'IPCPassword').locator('label [data-icon="key"]').click();
+    await field(page, 'IPCPassword').locator('.form-item__label [data-icon="key"]').click();
     await expect(page.locator('#hash')).toBeVisible();
     await shoot('hash');
 

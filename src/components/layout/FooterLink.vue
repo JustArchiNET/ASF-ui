@@ -15,6 +15,7 @@ defineProps<{
     target="_blank"
     rel="noreferrer noopener"
     :href="to"
+    :aria-label="name"
   >
     <span class="footer__link-icon">
       <FontAwesomeIcon

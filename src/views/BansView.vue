@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { faClipboard, faSpinner, faTrash } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import copy from 'copy-to-clipboard';
 import { ref } from 'vue';
 import * as api from '@/api/asf';
+import IconButton from '@/components/IconButton.vue';
 import LoadingButton from '@/components/LoadingButton.vue';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import { t } from '@/i18n';
@@ -103,23 +103,19 @@ refresh();
             {{ ip }}
           </p>
           <div class="ban__buttons pull-right">
-            <span
-              v-tooltip="t('asf-bans-copy')"
+            <IconButton
               class="ban__button"
+              :icon="faClipboard"
+              :label="t('asf-bans-copy')"
               @click="copyIp(ip)"
-            >
-              <FontAwesomeIcon :icon="faClipboard" />
-            </span>
-            <span
-              v-tooltip="t('asf-bans-remove')"
+            />
+            <IconButton
               class="ban__button"
+              :icon="removing === ip ? faSpinner : faTrash"
+              :spin="removing === ip"
+              :label="t('asf-bans-remove')"
               @click="removeBan(ip)"
-            >
-              <FontAwesomeIcon
-                :icon="removing === ip ? faSpinner : faTrash"
-                :spin="removing === ip"
-              />
-            </span>
+            />
           </div>
         </div>
       </div>
@@ -160,9 +156,7 @@ refresh();
     }
 
     &__button {
-      color: var(--color-text-disabled);
-      cursor: pointer;
-      display: block;
+      color: var(--color-icon);
       padding: 0.5em;
       transition: color 0.3s;
     }

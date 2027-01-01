@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { faCircleCheck, faKey, faLock, faPause, faPlay, faPowerOff, faSpinner, faWrench } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
+import IconButton from '@/components/IconButton.vue';
 import useBotActions from '@/composables/useBotActions';
 import useConfirmations from '@/composables/useConfirmations';
 import { t } from '@/i18n';
@@ -24,7 +24,7 @@ const links = computed(() => ([
   { name: 'config', icon: faWrench },
 ] as const).filter(({ name }) => isSelected(name)));
 
-const open = () => router.push({ name: 'bot', params: { bot: bot.name } });
+const page = computed(() => ({ name: 'bot', params: { bot: bot.name } }));
 </script>
 
 <template>
@@ -51,12 +51,12 @@ const open = () => router.push({ name: 'bot', params: { bot: bot.name } });
       class="bot__avatar"
       :src="bot.avatarURL"
       :alt="bot.name"
-      @click="open"
+      @click="router.push(page)"
     >
 
-    <div
+    <RouterLink
       class="bot__status"
-      @click="open"
+      :to="page"
     >
       <span
         v-tooltip.bottom-start="bot.name"
@@ -66,47 +66,38 @@ const open = () => router.push({ name: 'bot', params: { bot: bot.name } });
         class="bot__status-property bot__status-property--text"
         :class="{ 'bot__status-property--attention': bot.needsInput }"
       >{{ bot.statusText }}</span>
-    </div>
+    </RouterLink>
 
     <div class="bot__actions">
-      <RouterLink
+      <IconButton
         v-for="{ name, icon } in links"
         :key="name"
-        v-tooltip="t(`bot-fav-buttons-${name}`)"
         class="bot__action"
+        :icon="icon"
+        :label="t(`bot-fav-buttons-${name}`)"
         :to="{ name: `bot-${name}`, params: { bot: bot.name } }"
-      >
-        <FontAwesomeIcon :icon="icon" />
-      </RouterLink>
-
-      <span
+      />
+      <IconButton
         v-if="bot.active && bot.has2FA && isSelected('2faok')"
-        v-tooltip="t('2fa-accept')"
         class="bot__action"
+        :icon="answering ? faSpinner : faCircleCheck"
+        :spin="!!answering"
+        :label="t('2fa-accept')"
         @click="answer('accept')"
-      >
-        <FontAwesomeIcon
-          :icon="answering ? faSpinner : faCircleCheck"
-          :spin="!!answering"
-        />
-      </span>
-
-      <span
+      />
+      <IconButton
         v-if="bot.active && isSelected('pause')"
-        v-tooltip="t(bot.paused ? 'bot-title-resume' : 'bot-title-pause', { bot: bot.name })"
         class="bot__action"
+        :icon="bot.paused ? faPlay : faPause"
+        :label="t(bot.paused ? 'bot-title-resume' : 'bot-title-pause', { bot: bot.name })"
         @click="bot.paused ? resume() : pause()"
-      >
-        <FontAwesomeIcon :icon="bot.paused ? faPlay : faPause" />
-      </span>
-
-      <span
-        v-tooltip="t(bot.active ? 'bot-title-stop' : 'bot-title-start', { bot: bot.name })"
+      />
+      <IconButton
         class="bot__action"
+        :icon="faPowerOff"
+        :label="t(bot.active ? 'bot-title-stop' : 'bot-title-start', { bot: bot.name })"
         @click="bot.active ? stop() : start()"
-      >
-        <FontAwesomeIcon :icon="faPowerOff" />
-      </span>
+      />
     </div>
   </div>
 </template>
@@ -132,7 +123,7 @@ const open = () => router.push({ name: 'bot', params: { bot: bot.name } });
 }
 
 .bot__status {
-  cursor: pointer;
+  color: inherit;
   display: flex;
   flex-direction: column;
   overflow: hidden;

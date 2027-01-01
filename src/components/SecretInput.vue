@@ -37,7 +37,9 @@ onMounted(() => {
     <div class="form-item__buttons form-item__buttons--column">
       <button
         v-tooltip="t(isVisible ? 'input-switch-hide' : 'input-switch-show')"
+        type="button"
         class="button button--helper"
+        :aria-label="t(isVisible ? 'input-switch-hide' : 'input-switch-show')"
         @click="isVisible = !isVisible"
       >
         <FontAwesomeIcon

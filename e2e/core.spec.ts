@@ -31,8 +31,9 @@ const stores = async () => {
 };
 
 test('loads ASF and its bots', async ({ page }) => {
+  test.setTimeout(50_000); // The first visit of this page compiles it
   await page.goto(`${address}/bots`);
-  await expect(page).toHaveTitle('ASF | Bots');
+  await expect(page).toHaveTitle('ASF | Bots', { timeout: 30_000 });
   const read = () => page.evaluate(`(${stores})().then(({ asf, bots }) => ({
     version: asf.version, memory: asf.memory, uptime: asf.uptime, headless: asf.isRunningHeadless,
     bots: bots.bots.map(bot => [bot.name, bot.status, bot.statusText, bot.walletInfo, bot.timeRemainingSeconds]),

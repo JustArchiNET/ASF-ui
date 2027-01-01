@@ -82,6 +82,7 @@ load();
       <ConfigEditor
         v-model="format"
         :fields="formatFields"
+        id-prefix="window-"
       />
 
       <div class="password-protection__input">

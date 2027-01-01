@@ -15,11 +15,13 @@ function toggle(name: string) {
     class="bots"
     :class="{ selectable: selected }"
   >
-    <div
+    <component
+      :is="selected ? 'button' : 'div'"
       v-for="bot in bots"
       :key="bot.name"
       class="bot"
       :class="[bot.statusClass, { selected: selected?.includes(bot.name) }]"
+      :aria-pressed="selected?.includes(bot.name)"
       @click="toggle(bot.name)"
     >
       <img
@@ -36,7 +38,7 @@ function toggle(name: string) {
         >{{ bot.viewableName }}</span>
         <span class="bot__status-property bot__status-property--text">{{ bot.statusText }}</span>
       </div>
-    </div>
+    </component>
   </div>
 </template>
 

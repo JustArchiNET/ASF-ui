@@ -7,7 +7,7 @@ import { t } from '@/i18n';
 import AddSelect from './AddSelect.vue';
 import SelectedItems from './SelectedItems.vue';
 
-const { field } = defineProps<{ field: FieldOf<'hashSet' | 'list'> }>();
+const { field } = defineProps<{ id: string; field: FieldOf<'hashSet' | 'list'> }>();
 const model = defineModel<number[]>({ default: () => [] });
 
 // Only a list keeps the order in which the values were added
@@ -34,7 +34,7 @@ const options = computed(() => {
 
 <template>
   <AddSelect
-    :id="field.paramName"
+    :id="id"
     :name="field.paramName"
     :options="options"
     @add="value = $event"

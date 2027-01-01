@@ -7,7 +7,7 @@ import { getErrors } from '@/config/validator';
 import { t } from '@/i18n';
 import InputErrors from './InputErrors.vue';
 
-const { field } = defineProps<{ field: ConfigField }>();
+const { field } = defineProps<{ id: string; field: ConfigField }>();
 const value = defineModel<unknown>();
 
 const errors = computed(() => getErrors(field.type, value.value));
@@ -32,7 +32,7 @@ function onKeyPress(event: KeyboardEvent) {
 <template>
   <div :class="{ 'input-string__wrapper': field.clearable }">
     <input
-      :id="field.paramName"
+      :id="id"
       v-model="value"
       class="form-item__input"
       type="text"
@@ -48,6 +48,7 @@ function onKeyPress(event: KeyboardEvent) {
       type="button"
       class="button input-string__clear"
       :class="{ 'button--cancel': isCleared }"
+      :aria-label="t(isCleared ? 'keep-unchanged-tooltip' : 'clear-value-tooltip')"
       @click="value = isCleared ? undefined : null"
     >
       <FontAwesomeIcon :icon="isCleared ? faArrowRotateLeft : faTrash" />

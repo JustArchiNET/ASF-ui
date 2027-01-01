@@ -51,11 +51,15 @@ useEventListener('resize', () => {
       'app--dark-mode': theme.darkMode,
     }]"
   >
-    <AppHeader />
-    <AppNavigation />
-    <AppSideMenu />
+    <!-- The keyboard must not reach what is hidden or below a window -->
+    <AppHeader :inert="!!route.meta.modal" />
+    <AppNavigation :inert="!!route.meta.modal" />
+    <AppSideMenu :inert="!!route.meta.modal || !layout.sideMenu" />
 
-    <section class="content">
+    <section
+      class="content"
+      :inert="!!route.meta.modal"
+    >
       <RouterView />
       <AppFooter />
     </section>

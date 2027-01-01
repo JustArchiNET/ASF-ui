@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { faBars, faGears, faRightFromBracket } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import IconButton from '@/components/IconButton.vue';
 import NavigationBrand from '@/components/navigation/NavigationBrand.vue';
 import NavigationLanguageSwitch from '@/components/navigation/NavigationLanguageSwitch.vue';
 import useClickOutside from '@/composables/useClickOutside';
@@ -25,42 +25,33 @@ async function logout() {
   <header class="upper-navigation">
     <NavigationBrand />
 
-    <div
-      v-tooltip="t('sidenav-toggle')"
+    <IconButton
       class="navigation__button"
+      :icon="faBars"
+      fixed-width
+      :label="t('sidenav-toggle')"
       @click="layout.toggleNavigation"
-    >
-      <FontAwesomeIcon
-        :icon="faBars"
-        fixed-width
-      />
-    </div>
+    />
 
     <div class="navigation__menu">
       <NavigationLanguageSwitch />
 
-      <div
-        v-tooltip="t('sidebar-toggle')"
+      <IconButton
         class="navigation__button"
+        :icon="faGears"
+        fixed-width
+        :label="t('sidebar-toggle')"
+        :aria-expanded="layout.sideMenu"
         @click="layout.toggleSideMenu"
-      >
-        <FontAwesomeIcon
-          :icon="faGears"
-          fixed-width
-        />
-      </div>
-
-      <div
+      />
+      <IconButton
         v-if="auth.authenticated && auth.password"
-        v-tooltip="t('logout-title')"
         class="navigation__button"
+        :icon="faRightFromBracket"
+        fixed-width
+        :label="t('logout-title')"
         @click="logout"
-      >
-        <FontAwesomeIcon
-          :icon="faRightFromBracket"
-          fixed-width
-        />
-      </div>
+      />
     </div>
   </header>
 </template>

@@ -11,7 +11,12 @@ defineProps<{
 </script>
 
 <template>
-  <div class="side-menu__switch">
+  <button
+    type="button"
+    class="side-menu__switch"
+    role="switch"
+    :aria-checked="checked"
+  >
     <span class="side-menu__switch-left-side">
       <FontAwesomeIcon
         :icon="icon"
@@ -21,7 +26,7 @@ defineProps<{
     </span>
 
     <FontAwesomeIcon :icon="checked ? faCircleCheck : faCircleXmark" />
-  </div>
+  </button>
 </template>
 
 <style lang="scss">
@@ -32,6 +37,7 @@ defineProps<{
   display: flex;
   justify-content: space-between;
   padding: 1em 1em 0.5em;
+  width: 100%;
 
   > svg[data-icon="circle-xmark"] {
     color: var(--color-text-disabled);

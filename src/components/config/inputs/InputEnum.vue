@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import type { FieldOf } from '@/config/types';
 
-const { field } = defineProps<{ field: FieldOf<'enum'> }>();
+const { field } = defineProps<{ id: string; field: FieldOf<'enum'> }>();
 const value = defineModel<number | string>();
 
 const options = computed(() => {
@@ -15,7 +15,7 @@ const options = computed(() => {
 
 <template>
   <select
-    :id="field.paramName"
+    :id="id"
     v-model="value"
     class="form-item__input"
     :name="field.paramName"

@@ -5,7 +5,7 @@ import { t } from '@/i18n';
 import { useBotsStore } from '@/stores/bots';
 
 /** Selects the Steam ID of a bot, any other one can be typed in. */
-defineProps<{ name: string }>();
+defineProps<{ id: string; name: string }>();
 const steamId = defineModel<string>({ required: true });
 
 const bots = useBotsStore();
@@ -23,6 +23,7 @@ const selected = computed(() => {
 
 <template>
   <Multiselect
+    :id="id"
     :model-value="selected"
     :name="name"
     label="label"

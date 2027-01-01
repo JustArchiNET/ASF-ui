@@ -24,8 +24,12 @@ function open({ name, blockedBy }: Step) {
       class="wizard__step"
       :class="{ active: step.name === currentStep }"
     >
-      <div
+      <!-- Not really disabled, because then there would be no tooltip with the reason -->
+      <button
         v-tooltip.bottom="step.blockedBy"
+        type="button"
+        :aria-disabled="!!step.blockedBy"
+        :aria-current="step.name === currentStep ? 'step' : undefined"
         class="wizard__step-wrapper"
         :class="{ disabled: step.blockedBy }"
         @click="open(step)"
@@ -34,7 +38,7 @@ function open({ name, blockedBy }: Step) {
           {{ index + 1 }}
         </div>
         <span class="wizard__step-name">{{ step.title }}</span>
-      </div>
+      </button>
       <div
         v-if="index !== 0"
         class="wizard__step-line"

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { faChevronLeft, faChevronRight, faXmark } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { computed } from 'vue';
+import { computed, nextTick, useTemplateRef, watch } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
+import IconButton from '@/components/IconButton.vue';
 import useEventListener from '@/composables/useEventListener';
 import useModal from '@/composables/useModal';
+import { t } from '@/i18n';
 import { useBotsStore } from '@/stores/bots';
 
 const route = useRoute();
@@ -14,6 +15,26 @@ const { close } = useModal();
 
 const isShown = computed(() => !!route.meta.modal);
 const showArrows = computed(() => !!route.meta.arrows && bots.bots.length > 1);
+
+const title = computed(() => String(route.params.bot ?? (route.meta.title ? t(route.meta.title) : '')));
+
+// Moves the keyboard into the window, and back to where it was once the window is closed
+const body = useTemplateRef('body');
+let opener: HTMLElement | null = null;
+
+watch(isShown, async (shown) => {
+  if (shown) {
+    const { activeElement } = document;
+    // After a click, focusing it again would only show its tooltip
+    opener = activeElement instanceof HTMLElement && activeElement.matches(':focus-visible') ? activeElement : null;
+    await nextTick();
+    if (!body.value?.contains(document.activeElement)) body.value?.focus();
+  } else {
+    await nextTick();
+    opener?.focus();
+    opener = null;
+  }
+}, { immediate: true });
 
 /** Shows the same window for the previous (-1) or next (1) bot, starting over at the end. */
 function switchBot(offset: number) {
@@ -46,21 +67,34 @@ useEventListener('keyup', ({ key, target }) => {
         class="modal__background"
         @click="close"
       />
-      <div class="modal__body">
-        <FontAwesomeIcon
+      <div
+        ref="body"
+        class="modal__body"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="title"
+        tabindex="-1"
+      >
+        <IconButton
           :icon="faXmark"
           class="modal__close"
+          :label="t('close')"
+          :tooltip="false"
           @click="close"
         />
         <template v-if="showArrows">
-          <FontAwesomeIcon
+          <IconButton
             :icon="faChevronLeft"
             class="modal__arrow left"
+            :label="t('bot-previous')"
+            :tooltip="false"
             @click="switchBot(-1)"
           />
-          <FontAwesomeIcon
+          <IconButton
             :icon="faChevronRight"
             class="modal__arrow right"
+            :label="t('bot-next')"
+            :tooltip="false"
             @click="switchBot(1)"
           />
         </template>
@@ -96,6 +130,7 @@ useEventListener('keyup', ({ key, target }) => {
 }
 
 .modal__body {
+  outline: none;
   position: relative;
   transition: opacity .3s ease-out, transform .3s ease-out;
 }
@@ -175,10 +210,9 @@ useEventListener('keyup', ({ key, target }) => {
   .modal__close, .modal__arrow {
     color: #ddd;
     font-size: 1.25rem;
-    height: 1.25rem;
-    padding: 0.875rem;
+    height: 3rem;
     top: 0;
-    width: 1.25rem;
+    width: 3rem;
   }
 
   .modal__close {

@@ -36,3 +36,27 @@ body {
 a {
 	text-decoration: none;
 }
+
+// Everything that can be clicked is a button, but only .button looks like one
+button {
+	background: none;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	margin: 0;
+	padding: 0;
+	text-align: inherit;
+
+	&:disabled {
+		cursor: inherit;
+	}
+}
+
+// Only while the keyboard is used
+a, button {
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: -2px;
+	}
+}

@@ -9,7 +9,7 @@ import parseOwnedGames, { type OwnedGame } from '@/utils/parseOwnedGames';
 import SelectedItems from './SelectedItems.vue';
 
 /** Adds games by searching the library of a bot. */
-const { field } = defineProps<{ field: ConfigField }>();
+const { field } = defineProps<{ id: string; field: ConfigField }>();
 const value = defineModel<number[]>({ default: () => [] });
 
 const games = shallowRef<OwnedGame[]>([]);
@@ -71,6 +71,7 @@ if (value.value.length) loadGames();
 
 <template>
   <Multiselect
+    :id="id"
     :model-value="null"
     :name="field.paramName"
     track-by="appid"

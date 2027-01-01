@@ -38,11 +38,14 @@ const theme = useThemeStore();
     </div>
 
     <div class="theme-switcher">
-      <div
+      <button
         v-for="name in themes"
         :key="name"
+        type="button"
         class="theme-switcher__theme"
         :class="`theme-${name}`"
+        :aria-label="name"
+        :aria-pressed="name === theme.theme"
         @click="theme.changeTheme(name)"
       />
     </div>

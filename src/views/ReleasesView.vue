@@ -102,11 +102,14 @@ load();
               class="release__badge"
               :class="release.stable ? 'release__badge--stable' : 'release__badge--prerelease'"
             >{{ t(release.stable ? 'stable' : 'pre-release') }}</span>
-            <span
+            <button
               v-if="release === installableRelease"
+              type="button"
               class="release__badge release__badge--install"
               @click="update()"
-            >{{ t('releases-install') }}</span>
+            >
+              {{ t('releases-install') }}
+            </button>
             <span class="release__time">{{ getTimeText(release.publishedAt) }}</span>
           </div>
 

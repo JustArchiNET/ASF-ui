@@ -2,7 +2,7 @@
 import { faClock, faClone, faGamepad, faPlus } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed } from 'vue';
-import { useRouter } from 'vue-router';
+import { RouterLink } from 'vue-router';
 import BotCard from '@/components/bot/BotCard.vue';
 import InfoCard from '@/components/InfoCard.vue';
 import useSortedBots from '@/composables/useSortedBots';
@@ -11,7 +11,6 @@ import { useBotsStore } from '@/stores/bots';
 import { useSettingsStore } from '@/stores/settings';
 import formatDuration from '@/utils/formatDuration';
 
-const router = useRouter();
 const bots = useBotsStore();
 const settings = useSettingsStore();
 
@@ -49,10 +48,10 @@ const ifFarming = (value: string | number) => (bots.farmingCount ? value : '-');
         :bot="bot"
       />
 
-      <div
+      <RouterLink
         class="bot-placeholder status--disabled"
         :class="{ 'bot-placeholder--big': settings.favButtons > 3 }"
-        @click="router.push({ name: 'bot-create' })"
+        :to="{ name: 'bot-create' }"
       >
         <div class="bot-placeholder__button bot-placeholder__button--add">
           <FontAwesomeIcon
@@ -61,7 +60,7 @@ const ifFarming = (value: string | number) => (bots.farmingCount ? value : '-');
           />
           <span class="bot-placeholder__name">{{ t('bot-new') }}</span>
         </div>
-      </div>
+      </RouterLink>
     </div>
 
     <div
@@ -69,10 +68,13 @@ const ifFarming = (value: string | number) => (bots.farmingCount ? value : '-');
       class="bot-filter container"
     >
       {{ t('bot-filter-info', { n: visibleBots.length, total: bots.bots.length }) }}
-      <a
+      <button
+        type="button"
         class="bot-filter__reset"
         @click="settings.selectedBots = []"
-      >{{ t('bot-filter-reset') }}</a>
+      >
+        {{ t('bot-filter-reset') }}
+      </button>
     </div>
   </main>
 </template>
@@ -115,7 +117,7 @@ const ifFarming = (value: string | number) => (bots.farmingCount ? value : '-');
   background: var(--color-background-light);
   border-radius: 0 0 4px 4px;
   border-top: 3px solid var(--color-status);
-  cursor: pointer;
+  color: inherit;
   display: flex;
   height: 2.25em;
   justify-content: center;

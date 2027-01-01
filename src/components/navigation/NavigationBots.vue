@@ -26,11 +26,14 @@ function toggleStatus(status: BotStatus) {
 
 <template>
   <div class="bot-cards">
-    <div
+    <button
       v-for="status in statuses"
       :key="status"
+      type="button"
       class="bot-card"
       :class="[`status--${status}`, { 'bot-card--selected': settings.selectedBots.includes(status) }]"
+      :aria-pressed="settings.selectedBots.includes(status)"
+      :aria-label="`${t(`bot-status-${status}`)}: ${bots.countByStatus(status)}`"
       @click="toggleStatus(status)"
     >
       <FitText
@@ -40,7 +43,7 @@ function toggleStatus(status: BotStatus) {
         {{ bots.countByStatus(status) }}
       </FitText>
       <span class="bot-card__name">{{ t(`bot-status-${status}`) }}</span>
-    </div>
+    </button>
   </div>
 </template>
 

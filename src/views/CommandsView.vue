@@ -221,11 +221,15 @@ onMounted(() => {
         </div>
 
         <div class="terminal__input-wrapper">
-          <span
+          <button
             v-tooltip="t(command.trim() ? 'commands-send' : 'commands-show')"
+            type="button"
             class="terminal-message__sign sign-input"
+            :aria-label="t(command.trim() ? 'commands-send' : 'commands-show')"
             @click.stop="onSignClick"
-          >&gt;</span>
+          >
+            &gt;
+          </button>
           <input
             ref="input"
             v-model="command"
@@ -234,6 +238,7 @@ onMounted(() => {
             spellcheck="false"
             autocomplete="off"
             enterkeyhint="enter"
+            :aria-label="t('commands')"
             @keydown="onKeyDown"
           >
           <input

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faBookOpen, faComments, faExclamation } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { onMounted, onUnmounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import FooterLink from './FooterLink.vue';
+import IconButton from '@/components/IconButton.vue';
 import { ApiError } from '@/api/http';
 import { t } from '@/i18n';
 import { useAsfStore } from '@/stores/asf';
@@ -69,12 +69,11 @@ onUnmounted(() => clearTimeout(timer));
       v-if="auth.authenticated"
       class="footer__statistic"
     >
-      <FontAwesomeIcon
+      <IconButton
         v-if="newReleaseAvailable"
-        v-tooltip="t('update-available')"
         class="footer__statistic-notify"
         :icon="faExclamation"
-        size="sm"
+        :label="t('update-available')"
         @click="showReleases"
       />
       <span class="footer__statistic-name">ASF</span>
