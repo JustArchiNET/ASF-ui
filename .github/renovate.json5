@@ -17,20 +17,14 @@
 			"reviewers": [ "JustArchi" ]
 		},
 		{
-			"matchPackageNames": ["@fortawesome/vue-fontawesome"],
-			"allowedVersions": "<3.0.0"
+			// Vite does not support sass 2 yet
+			"matchPackageNames": ["sass"],
+			"allowedVersions": "<2.0.0"
 		},
 		{
-			"matchPackageNames": ["vue"],
-			"allowedVersions": "<3.0.0"
-		},
-		{
-			"matchPackageNames": ["vue-eslint-parser"],
-			"allowedVersions": "<9.0.0"
-		},
-		{
-			"matchPackageNames": ["vuex"],
-			"allowedVersions": "<4.0.0"
+			// typescript-eslint does not support newer versions yet
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<6.1.0"
 		}
 	]
 }

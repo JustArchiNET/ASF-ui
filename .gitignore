@@ -7,3 +7,6 @@ out
 test.js
 notes.txt
 e2e/.results
+*.local
+*.tsbuildinfo
+.eslintcache
