@@ -2,7 +2,7 @@ import * as storage from '../../utils/storage';
 
 export const state = {
   defaultView: 'bots',
-  notificationPosition: 'rightBottom',
+  notificationPosition: 'centerTop',
   notifyRelease: true,
   nicknames: false,
   gameName: false,
@@ -39,7 +39,7 @@ export const mutations = {
 export const actions = {
   init({ commit }) {
     commit('setDefaultView', storage.get('settings:default-view', 'bots'));
-    commit('setNotificationPosition', storage.get('settings:notification-position', 'rightBottom'));
+    commit('setNotificationPosition', storage.get('settings:notification-position', 'centerTop'));
     commit('setNotifyRelease', storage.get('settings:notify-release', true));
     commit('setNicknames', storage.get('settings:nicknames', false));
     commit('setGameName', storage.get('settings:game-name', false));
