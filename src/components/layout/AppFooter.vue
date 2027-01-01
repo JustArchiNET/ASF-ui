@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faBookOpen, faComments, faExclamation } from '@fortawesome/free-solid-svg-icons';
-import { onMounted, onUnmounted, ref } from 'vue';
+import { ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import FooterLink from './FooterLink.vue';
 import IconButton from '@/components/IconButton.vue';
@@ -25,11 +25,11 @@ const newReleaseAvailable = ref(false);
 const showReleases = () => router.push({ name: 'releases' });
 
 async function checkForNewRelease() {
-  if (!auth.authenticated || !asf.updatesEnabled || !asf.canUpdate) return;
+  const wasAvailable = newReleaseAvailable.value;
 
   try {
     newReleaseAvailable.value = await isReleaseAvailable();
-    if (newReleaseAvailable.value && settings.notifyRelease && route.name !== 'releases') notify.info(t('update-available'), showReleases);
+    if (newReleaseAvailable.value && !wasAvailable && settings.notifyRelease && route.name !== 'releases') notify.info(t('update-available'), showReleases);
   } catch (error) {
     // ASF could not reach GitHub in time, which is nothing the user has to know
     if (error instanceof ApiError && error.status === 504) return;
@@ -37,12 +37,13 @@ async function checkForNewRelease() {
   }
 }
 
-// The check can wait until everything else is loaded
-let timer: number;
-onMounted(() => {
-  timer = window.setTimeout(checkForNewRelease, 3000);
-});
-onUnmounted(() => clearTimeout(timer));
+// Checks once ASF is connected, and again if its version changes
+watch(() => auth.authenticated && asf.updatesEnabled && asf.canUpdate && asf.version, (version, _, onCleanup) => {
+  if (!version) return;
+  // The check can wait until everything else is loaded
+  const timer = setTimeout(checkForNewRelease, 3000);
+  onCleanup(() => clearTimeout(timer));
+}, { immediate: true });
 </script>
 
 <template>

@@ -11,13 +11,12 @@ defineProps<{
 
 <template>
   <div
+    v-tooltip="name"
     class="navigation-statistic"
-    :title="name"
   >
     <span class="navigation-statistic__left-side">
       <span class="navigation-statistic__icon">
         <FontAwesomeIcon
-          v-tooltip="name"
           :icon="icon"
           fixed-width
         />

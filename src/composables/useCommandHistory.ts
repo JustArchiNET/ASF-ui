@@ -2,14 +2,20 @@ import useStoredRef from './useStoredRef';
 
 const maxLength = 20;
 
-/** The last commands, newest first, and the position of the user while looking through them. */
+// These contain passwords, which must not be kept in the browser. The prefix of a command is optional.
+const secretRegex = /^\W*(?:input|encrypt|hash)\b/i;
+
+/** The last commands without secrets, newest first, and the position of the user while looking through them. */
 export default function useCommandHistory() {
   const commands = useStoredRef<string[]>('command-history', []);
+  // Older versions of ASF-ui saved them
+  if (commands.value.some(command => secretRegex.test(command))) commands.value = commands.value.filter(command => !secretRegex.test(command));
+
   let index = -1;
 
   function add(command: string) {
     index = -1;
-    if (commands.value[0] !== command) commands.value = [command, ...commands.value].slice(0, maxLength);
+    if (commands.value[0] !== command && !secretRegex.test(command)) commands.value = [command, ...commands.value].slice(0, maxLength);
   }
 
   /** Gets the next older command, nothing at the end. */

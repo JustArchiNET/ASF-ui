@@ -7,7 +7,6 @@ import AppModal from './components/layout/AppModal.vue';
 import AppNavigation from './components/layout/AppNavigation.vue';
 import AppNotifications from './components/layout/AppNotifications.vue';
 import AppSideMenu from './components/layout/AppSideMenu.vue';
-import useEventListener from './composables/useEventListener';
 import { t } from './i18n';
 import { useAuthStore } from './stores/auth';
 import { useLayoutStore } from './stores/layout';
@@ -34,11 +33,6 @@ watch(() => auth.status, (status) => {
   if (!['GATEWAY_TIMEOUT', 'NETWORK_ERROR', 'RATE_LIMITED', 'UNAUTHORIZED'].includes(status)) return;
   if (route.name && route.name !== 'setup') router.replace({ name: 'setup', state: { returnTo: route.fullPath } });
 }, { immediate: true });
-
-useEventListener('resize', () => {
-  const isSmall = document.body.clientWidth <= 700;
-  if (isSmall !== layout.smallNavigation) layout.toggleNavigation();
-});
 </script>
 
 <template>
