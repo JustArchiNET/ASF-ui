@@ -163,3 +163,11 @@ test('shows an error when the log is closed, but not when leaving the page', asy
   await asf.log!.close({ code: 1011 });
   await expect(page.getByText('Websocket error! Error code: 1011')).toBeVisible();
 });
+
+test('shows thousands of log lines quickly', async ({ page, asf }) => {
+  await page.goto('/log');
+  await expect.poll(() => asf.log).not.toBeNull();
+  for (let i = 0; i < 3000; i++) asf.log!.send(JSON.stringify({ Result: `2026-12-31 10:00:00|ArchiSteamFarm-1|INFO|ASF|line ${i}` }));
+  await expect(page.locator('.terminal-message')).toHaveCount(3000, { timeout: 7000 });
+  await expect(page.locator('.terminal-message').last()).toBeInViewport();
+});

@@ -10,7 +10,7 @@ let address: string;
 
 test.beforeAll(async ({ browser }) => {
   test.setTimeout(60_000);
-  server = await createServer({ server: { port: 0, host: '127.0.0.1', open: false, hmr: false, watch: null }, logLevel: 'error' });
+  server = await createServer({ cacheDir: 'node_modules/.vite-e2e', server: { port: 0, host: '127.0.0.1', open: false, hmr: false, watch: null }, logLevel: 'error' });
   await server.listen();
   address = server.resolvedUrls!.local[0]!.replace(/\/$/, '');
 

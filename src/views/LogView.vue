@@ -17,7 +17,9 @@ const lines = shallowReactive<(LogLine & { id: number })[]>([]);
 let firstId = 0;
 let lastId = 0;
 
-useLiveLog(line => lines.push({ id: lastId++, ...parseLogLine(line) }));
+useLiveLog((newLines) => {
+  for (const line of newLines) lines.push({ id: lastId++, ...parseLogLine(line) });
+});
 
 // Stays at the end, unless the user scrolled up. This runs before the new lines are shown.
 watch(() => lines.length, async () => {

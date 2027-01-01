@@ -36,6 +36,7 @@ const globalConfigSchema = {
     CurrentCulture: { type: ['string', 'null'], default: null },
     Headless: { type: 'boolean', default: false },
     IPCPassword: secret,
+    LicenseID: { 'format': 'uuid', 'default': null, 'writeOnly': true, 'x-security-critical': true },
     IPCPasswordFormat: enumSchema({ PlainText: 0, SCrypt: 1, Pbkdf2: 2 }, { default: 0 }),
     SteamOwnerID: { type: 'integer', format: 'uint64', default: 0 },
     s_SteamOwnerID: { type: 'string', default: '0' },

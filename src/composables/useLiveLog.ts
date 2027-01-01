@@ -3,8 +3,8 @@ import { useAuthStore } from '@/stores/auth';
 import { basePath } from '@/utils/basePath';
 import { notify } from '@/utils/notify';
 
-/** Calls the function with every line ASF logs, until the component is closed. ASF starts with the latest ones. */
-export default function useLiveLog(onLine: (line: string) => void) {
+/** Calls the function with the lines ASF logs, until the component is closed. ASF starts with the latest ones. */
+export default function useLiveLog(onLines: (lines: string[]) => void) {
   const { password } = useAuthStore();
 
   const url = new URL(`${basePath}api/nlog`, window.location.href);
@@ -16,7 +16,22 @@ export default function useLiveLog(onLine: (line: string) => void) {
   const controller = new AbortController();
   const { signal } = controller;
 
-  socket.addEventListener('message', ({ data }) => onLine(JSON.parse(data).Result), { signal });
+  // Every line is a message of its own. They are collected until the next frame, as updating the page for each of them
+  // takes very long when ASF sends thousands of them at once.
+  let pending: string[] = [];
+  let frame = 0;
+
+  function flush() {
+    frame = 0;
+    const lines = pending;
+    pending = [];
+    onLines(lines);
+  }
+
+  socket.addEventListener('message', ({ data }) => {
+    pending.push(JSON.parse(data).Result);
+    frame ||= requestAnimationFrame(flush);
+  }, { signal });
   socket.addEventListener('close', ({ code }) => {
     // See https://www.rfc-editor.org/rfc/rfc6455#section-11.7, 1006 means that the connection was lost
     if (code === 1006) console.error(`Websocket error! Error code: ${code}`);
@@ -25,6 +40,7 @@ export default function useLiveLog(onLine: (line: string) => void) {
 
   onScopeDispose(() => {
     controller.abort();
+    cancelAnimationFrame(frame);
     socket.close();
   });
 }

@@ -33,6 +33,9 @@ function getValueType(schema: OpenApiSchema): ValueType {
   const numberType = numberTypes[schema.format ?? ''];
   if (numberType) return { type: numberType };
 
+  // ASF describes a GUID, like the LicenseID, only by its format
+  if (schema.format === 'uuid') return { type: 'string' };
+
   const types = [schema.type ?? []].flat();
   if (types.includes('boolean')) return { type: 'boolean' };
   if (types.includes('string')) return { type: 'string' };

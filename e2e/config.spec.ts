@@ -225,3 +225,16 @@ test('applies the interface settings without a reload', async ({ page }) => {
   await expect(botCard(page, 'alpha').locator('.bot__action')).toHaveCount(5);
   expect(await page.evaluate(() => (window as any).stillHere)).toBe(true);
 });
+
+test('checks and saves the license', async ({ page, asf }) => {
+  await page.goto('/asf-config');
+  await page.locator('#LicenseID').fill('nonsense');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('LicenseID is not valid!')).toBeVisible();
+  expect(asf.find('POST', 'asf')).toHaveLength(0);
+
+  const license = '0123abcd-0123-0123-0123-0123456789ab';
+  await page.locator('#LicenseID').fill(license);
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect.poll(() => asf.find('POST', 'asf').map(({ body }) => body.globalConfig.LicenseID)).toEqual([license]);
+});
