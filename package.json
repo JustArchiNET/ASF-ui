@@ -36,6 +36,7 @@
     "vue-tsc": "3.4.5"
   },
   "dependencies": {
+    "@fontsource/source-sans-pro": "6.0.3",
     "@fortawesome/fontawesome-svg-core": "6.7.2",
     "@fortawesome/free-brands-svg-icons": "6.7.2",
     "@fortawesome/free-solid-svg-icons": "6.7.2",

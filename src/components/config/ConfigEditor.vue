@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { isEqual, omit, sortBy } from 'lodash-es';
-import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue';
 import type { Config } from '@/api/types';
 import useEventListener from '@/composables/useEventListener';
 import type { ConfigCategory } from '@/config/categories';
@@ -62,6 +62,9 @@ function updateLabelWidth() {
 }
 
 onMounted(updateLabelWidth);
+// The text may get wider or narrower once its font is there
+document.fonts.addEventListener('loadingdone', updateLabelWidth);
+onUnmounted(() => document.fonts.removeEventListener('loadingdone', updateLabelWidth));
 useEventListener('resize', updateLabelWidth);
 watch(groups, updateLabelWidth, { flush: 'post' });
 </script>

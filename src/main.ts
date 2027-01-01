@@ -1,3 +1,5 @@
+import '@fontsource/source-sans-pro/400.css';
+import '@fontsource/source-sans-pro/600.css';
 import 'floating-vue/style.css';
 import 'vue-multiselect/dist/vue-multiselect.css';
 import './style/main.scss';
