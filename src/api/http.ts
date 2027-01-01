@@ -1,7 +1,9 @@
-import axios, { type AxiosResponse } from 'axios';
 import type { ApiResponse } from './types';
 import { basePath } from '@/utils/basePath';
 import * as storage from '@/utils/storage';
+
+/** The message if there was no answer at all */
+export const networkError = 'Network Error';
 
 /** A failed request. The message is meant to be shown to the user. */
 export class ApiError extends Error {
@@ -17,8 +19,7 @@ export class ApiError extends Error {
   }
 }
 
-const http = axios.create({ baseURL: `${basePath}api` });
-
+let headerPassword: string | null = null;
 let queryPassword: string | null = null;
 
 function isHeaderSafePassword(password: string) {
@@ -28,10 +29,8 @@ function isHeaderSafePassword(password: string) {
 /** Sets the IPC password for all following requests. Passwords that are not safe in a header are sent in the query instead. */
 export function authenticate(password: string | null) {
   const headerSafe = !!password && isHeaderSafePassword(password);
+  headerPassword = headerSafe ? password : null;
   queryPassword = headerSafe ? null : password;
-
-  if (headerSafe) http.defaults.headers.common.Authentication = password;
-  else delete http.defaults.headers.common.Authentication;
 }
 
 // The selected language first, followed by the languages of the browser. They also matter on their own, as ASF may know
@@ -41,32 +40,42 @@ function getAcceptedLanguages() {
   return [...languages].map((language, index) => (index === 0 ? language : `${language};q=0.${Math.max(1, 10 - index)}`)).join(',');
 }
 
-http.interceptors.request.use((config) => {
-  config.headers['Accept-Language'] = getAcceptedLanguages();
-  if (queryPassword) config.params = { ...config.params, password: queryPassword };
-  return config;
-});
+type Params = Record<string, string | number | boolean | undefined>;
 
-function getData<T>({ status, data }: AxiosResponse<ApiResponse<T>>) {
-  if (status === 400 && data?.Message) throw new ApiError(data.Message, status);
-  if (status !== 200) throw new ApiError(`HTTP Error ${status}`, status, data?.Result);
-  if (data && !data.Success) throw new ApiError(data.Message, undefined, data.Result);
-  return data;
+function getUrl(path: string, params: Params) {
+  const url = new URL(`${basePath}api/${path}`, window.location.origin);
+  for (const [name, value] of Object.entries({ ...params, password: queryPassword ?? undefined })) {
+    if (value !== undefined) url.searchParams.set(name, String(value));
+  }
+  return url;
 }
 
-async function request<T>(method: 'get' | 'post' | 'delete', url: string, options: { params?: object; data?: unknown } = {}) {
+async function send(method: string, path: string, params: Params, data: unknown) {
+  const headers = new Headers({ 'Accept-Language': getAcceptedLanguages() });
+  if (headerPassword) headers.set('Authentication', headerPassword);
+  if (data !== undefined) headers.set('Content-Type', 'application/json');
+
   try {
-    return getData<T>(await http.request({ method, url, ...options }));
-  } catch (error) {
-    if (axios.isAxiosError(error) && error.response) return getData<T>(error.response);
-    if (error instanceof ApiError) throw error;
-    throw new ApiError(error instanceof Error ? error.message : String(error));
+    return await fetch(getUrl(path, params), { method, headers, body: JSON.stringify(data) });
+  } catch {
+    throw new ApiError(networkError);
   }
 }
 
-export const get = async <T>(url: string, params?: object) => (await request<T>('get', url, { params })).Result;
-export const post = async <T = unknown>(url: string, data?: unknown) => (await request<T>('post', url, { data })).Result;
-export const del = async <T = unknown>(url: string) => (await request<T>('delete', url)).Result;
+async function request<T>(method: string, path: string, { params = {}, data }: { params?: Params; data?: unknown } = {}) {
+  const response = await send(method, path, params, data);
+  const { ok, status } = response;
+  // Something between us and ASF, like a proxy, may answer with a page instead
+  const answer: ApiResponse<T> | null = await response.json().catch(() => null);
+
+  if (ok && answer?.Success) return answer;
+  if (ok && answer) throw new ApiError(answer.Message, undefined, answer.Result);
+  throw new ApiError((status === 400 && answer?.Message) || `HTTP Error ${status}`, status, answer?.Result);
+}
+
+export const get = async <T>(path: string, params?: Params) => (await request<T>('GET', path, { params })).Result;
+export const post = async <T = unknown>(path: string, data?: unknown) => (await request<T>('POST', path, { data })).Result;
+export const del = async <T = unknown>(path: string) => (await request<T>('DELETE', path)).Result;
 
 /** For endpoints that report their outcome in "Message" instead of "Result". */
-export const postForMessage = async (url: string, data?: unknown) => (await request('post', url, { data })).Message;
+export const postForMessage = async (path: string, data?: unknown) => (await request('POST', path, { data })).Message;

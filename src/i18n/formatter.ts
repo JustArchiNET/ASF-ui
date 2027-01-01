@@ -1,5 +1,3 @@
-import { indexOf as getPluralIndex } from 'plurals-cldr';
-
 /** Values for the placeholders of a message: "{name}", "{0}" or "{PLURAL:n|bot|bots}". */
 export type MessageValues = Record<string, string | number> | (string | number)[];
 
@@ -9,6 +7,15 @@ interface Token {
 }
 
 const cache = new Map<string, Token[]>();
+
+// The order in which Crowdin lists the plural forms of a language
+const pluralCategories = ['zero', 'one', 'two', 'few', 'many', 'other'] as const;
+
+function getPluralIndex(locale: string, value: number) {
+  const rules = new Intl.PluralRules(locale);
+  const available = rules.resolvedOptions().pluralCategories;
+  return pluralCategories.filter(category => available.includes(category)).indexOf(rules.select(value));
+}
 
 function parse(message: string) {
   const tokens: Token[] = [];
@@ -54,7 +61,7 @@ function formatPlural(content: string, values: MessageValues, locale: string) {
   const value = Number.parseInt(String(getValue(selector.slice('PLURAL:'.length), values)), 10);
   // The plural rules do not know LOLCAT
   const index = getPluralIndex(locale === 'lol-US' ? 'en-US' : locale, value);
-  return format(forms[Math.max(0, Math.min(index, forms.length - 1))] ?? '', values, locale);
+  return format(forms[Math.min(index, forms.length - 1)] ?? '', values, locale);
 }
 
 export function format(message: string, values: MessageValues = {}, locale = 'en-US'): string {

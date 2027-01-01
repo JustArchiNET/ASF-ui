@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 import { getAsf } from '@/api/asf';
-import { ApiError, authenticate } from '@/api/http';
+import { ApiError, authenticate, networkError } from '@/api/http';
 import * as storage from '@/utils/storage';
 
 export type ConnectionStatus =
@@ -16,7 +16,7 @@ async function requestStatus(): Promise<ConnectionStatus> {
     return 'AUTHENTICATED';
   } catch (error) {
     if (!(error instanceof ApiError)) return 'NOT_CONNECTED';
-    if (error.message === 'Network Error') return 'NETWORK_ERROR';
+    if (error.message === networkError) return 'NETWORK_ERROR';
 
     switch (error.status) {
       case 401:

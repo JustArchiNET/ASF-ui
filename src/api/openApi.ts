@@ -1,4 +1,3 @@
-import axios from 'axios';
 import { get, isObject } from 'lodash-es';
 import { basePath } from '@/utils/basePath';
 
@@ -49,12 +48,17 @@ function dereference(document: OpenApiDocument) {
   return document;
 }
 
+async function loadDocument() {
+  const response = await fetch(`${basePath}swagger/ASF/swagger.json`);
+  if (!response.ok) throw new Error(`HTTP Error ${response.status}`);
+  return dereference(await response.json());
+}
+
 let documentRequest: Promise<OpenApiDocument> | undefined;
 
 // Keeps the request instead of its result, so simultaneous calls share a single download
 function getDocument() {
-  documentRequest ??= axios.get<OpenApiDocument>(`${basePath}swagger/ASF/swagger.json`)
-    .then(({ data }) => dereference(data))
+  documentRequest ??= loadDocument()
     .catch((error) => {
       documentRequest = undefined; // Allows another try, ASF may have been restarting
       throw error;
