@@ -117,11 +117,6 @@
 	}
 }
 
-.form-item__input--small {
-	min-width: 50%;
-	width: 50%;
-}
-
 .form-item__input--tag-wrapper {
 	display: flex;
 	flex-wrap: wrap;
@@ -294,7 +289,7 @@
 	text-align: center;
 	transition: background .3s;
 
-	&:hover, &.button--active {
+	&:hover {
 		background: var(--color-theme);
 	}
 
@@ -325,7 +320,7 @@
 .button--confirm {
 	background: var(--color-theme);
 
-	&:hover, &.button--active {
+	&:hover {
 		background: var(--color-theme-light);
 	}
 }
@@ -334,7 +329,7 @@
 	background: transparent;
 	color: var(--color-theme);
 
-	&:hover, &.button--active {
+	&:hover {
 		background: transparent;
 		color: var(--color-theme-light);
 	}
@@ -353,36 +348,8 @@
 .button--cancel {
 	background: var(--color-button-cancel);
 
-	&:hover, &.button--active {
+	&:hover {
 		background: var(--color-button-cancel-active);
-	}
-}
-
-.button-group {
-	.button {
-		border-radius: 0;
-		border-right: 1px solid rgba(0, 0, 0, 0.1);
-		margin-right: 0;
-
-		&:first-of-type {
-			border-radius: 0.1875em 0 0 0.1875em;
-		}
-
-		&:last-of-type {
-			border-radius: 0 0.1875em 0.1875em 0;
-			border-right: 0;
-		}
-	}
-}
-
-.checkbox {
-	.button {
-		margin-right: 2px;
-		transition: all .3s;
-
-		&:last-of-type {
-			margin-right: 5px;
-		}
 	}
 }
 

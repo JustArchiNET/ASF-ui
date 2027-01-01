@@ -6,7 +6,7 @@ import { useSettingsStore } from '@/stores/settings';
 import { basePath } from '@/utils/basePath';
 import * as storage from '@/utils/storage';
 
-export const lastVisitedPage = '_last-visited-page';
+const lastVisitedPage = '_last-visited-page';
 
 // The pages that can be chosen to start with
 const pages = new Set(routes.filter(({ name, meta }) => name && !meta?.modal && !meta?.noPasswordRequired).map(route => route.name));

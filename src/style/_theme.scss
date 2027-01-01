@@ -28,7 +28,6 @@
 	--color-background-dark: #a7a7a7;
 	--color-navigation: #222d32;
 	--color-navigation-dark: #{color.adjust(#222d32, $lightness: -3%)};
-	--color-navigation-darker: #{color.adjust(#222d32, $lightness: -10%)};
 
 	--color-button-cancel: #{$color-theme-red};
 	--color-button-cancel-active: #{color.adjust($color-theme-red, $lightness: 5%)};

@@ -12,9 +12,8 @@ const botGroups = ['ASF', '@ALL', '@FARMING', '@IDLE', '@OFFLINE', '@ONLINE'];
 
 // Parameters that only accept certain values, by command and parameter
 const parameterValues: Record<string, Record<string, string[]>> = {
-  'transfer': { '<modes>': ['All', 'Background', 'Booster', 'Card', 'Emoticon', 'Foil', 'Gems', 'Unknown'] },
   'redeem^': { '<modes>': ['FAWK', 'FD', 'FF', 'FKMG', 'SAWK', 'SD', 'SF', 'SI', 'SKMG', 'V'] },
-  'input': { '<type>': ['DeviceID', 'Login', 'Password', 'SteamGuard', 'SteamParentalCode', 'TwoFactorAuthentication'] },
+  'input': { '<type>': ['Login', 'Password', 'SteamGuard', 'SteamParentalCode', 'TwoFactorAuthentication'] },
   'privacy': { '<settings>': ['Private', 'FriendsOnly', 'Public'] },
 };
 

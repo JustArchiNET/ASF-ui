@@ -5,7 +5,7 @@ import { globalIgnores } from 'eslint/config';
 
 export default defineConfigWithVueTs(
   { name: 'app/files-to-lint', files: ['**/*.{ts,vue}'] },
-  globalIgnores(['dist', 'scripts/reverse-proxy']),
+  globalIgnores(['dist']),
 
   pluginVue.configs['flat/recommended'],
   vueTsConfigs.recommended,

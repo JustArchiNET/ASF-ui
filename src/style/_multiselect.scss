@@ -1,7 +1,6 @@
 // Our colors and sizes for vue-multiselect
 
 .multiselect {
-  border: 1px solid rgba(var(--color-text-dark), 0.1);
   border-radius: 0.1875em;
 
   @media screen and (max-height: 835px), screen and (max-width: 1366px) {

@@ -26,7 +26,7 @@ export const getBotCategories = (): ConfigCategory[] => [
   { name: t('connection'), fields: ['WebProxy', 'WebProxyUsername', 'WebProxyPassword'] },
   { name: t('trade'), fields: ['SteamTradeToken', 'AcceptGifts', 'TradeCheckPeriod', 'SendTradePeriod', 'CompleteTypesToSend', 'TradingPreferences', 'LootableTypes', 'TransferableTypes', 'MatchableTypes'] },
   { name: t('farming'), fields: ['FarmingPreferences', 'FarmingOrders'] },
-  { name: t('customization'), fields: ['RemoteCommunication', 'SteamMasterClanID', 'UserInterfaceMode', 'GamingDeviceType', 'MachineName', 'OnlinePreferences', 'OnlineFlags', 'RedeemingPreferences', 'GamesPlayedWhileIdle', 'CustomGamePlayedWhileFarming', 'CustomGamePlayedWhileIdle'] },
+  { name: t('customization'), fields: ['RemoteCommunication', 'SteamMasterClanID', 'UserInterfaceMode', 'GamingDeviceType', 'MachineName', 'OnlineFlags', 'RedeemingPreferences', 'GamesPlayedWhileIdle', 'CustomGamePlayedWhileFarming', 'CustomGamePlayedWhileIdle'] },
   { name: t('performance'), fields: ['HoursUntilCardDrops'] },
 ];
 

@@ -81,7 +81,7 @@ async function logout() {
   justify-content: center;
   padding: 0 1em;
 
-  &.navigation__button--active, &:hover {
+  &:hover {
     background: var(--color-theme-dark);
   }
 }

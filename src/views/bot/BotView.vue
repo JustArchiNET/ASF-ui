@@ -185,10 +185,6 @@ const farmingInfo = computed(() => {
   width: 100%;
 }
 
-.bot-profile__buttons {
-  grid-area: buttons;
-}
-
 .bot-profile__actions {
   align-items: center;
   grid-area: actions;

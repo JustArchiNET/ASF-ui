@@ -6,15 +6,6 @@ import { t } from '@/i18n';
 import { useAsfStore } from '@/stores/asf';
 import { notify, notifyError } from '@/utils/notify';
 
-/** ASF refuses an update with the version it found, older versions of ASF only have it in the text "<local> ≥ <remote>". */
-function getVersions(error: unknown, currentVersion: string | null) {
-  if (!(error instanceof ApiError)) return;
-  if (typeof error.result === 'string' && error.result) return { local: currentVersion, remote: error.result };
-  if (!error.message.includes('≥')) return;
-  const [local, remote] = error.message.split(' ≥ ');
-  return { local, remote };
-}
-
 export default function useAsfUpdate() {
   const router = useRouter();
   const asf = useAsfStore();
@@ -30,9 +21,10 @@ export default function useAsfUpdate() {
       await asf.expectRestart('update', updateAsf);
       await router.push({ name: 'setup' });
     } catch (error) {
-      const versions = getVersions(error, asf.version);
-      if (!versions) notifyError(error);
-      else notify.info(t(versions.local === versions.remote ? 'update-is-up-to-date' : 'update-is-newest'));
+      // ASF refuses to update to the version it found, as it is not newer
+      const foundVersion = error instanceof ApiError && error.result;
+      if (!foundVersion) notifyError(error);
+      else notify.info(t(foundVersion === asf.version ? 'update-is-up-to-date' : 'update-is-newest'));
     } finally {
       updating.value = false;
     }

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
-import FitText from '@/components/FitText.vue';
 import { t } from '@/i18n';
 import type { BotStatus } from '@/models/Bot';
 import { useBotsStore } from '@/stores/bots';
@@ -36,12 +35,7 @@ function toggleStatus(status: BotStatus) {
       :aria-label="`${t(`bot-status-${status}`)}: ${bots.countByStatus(status)}`"
       @click="toggleStatus(status)"
     >
-      <FitText
-        :max="1.2"
-        class="bot-card__value"
-      >
-        {{ bots.countByStatus(status) }}
-      </FitText>
+      <span class="bot-card__value">{{ bots.countByStatus(status) }}</span>
       <span class="bot-card__name">{{ t(`bot-status-${status}`) }}</span>
     </button>
   </div>

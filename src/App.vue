@@ -70,7 +70,6 @@ watch(() => auth.status, (status) => {
   background: var(--color-background);
   color: var(--color-text-dark);
   width: 100%;
-  -webkit-overflow-scrolling: touch;
 }
 
 .app--boxed-layout {
