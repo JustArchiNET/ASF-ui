@@ -1,5 +1,9 @@
 <template>
-  <router-link :to="to" :href="$router.resolve(to).href" class="navigation-link" :class="[`navigation-link--${level}`]" activeClass="navigation-link--active" :exact="true">
+  <a v-if="href" :href="href" class="navigation-link" :class="[`navigation-link--${level}`]">
+    <span v-if="icon" class="navigation-link__icon"><FontAwesomeIcon :icon="icon" fixedWidth></FontAwesomeIcon></span>
+    <span class="navigation-link__name">{{ name }}</span>
+  </a>
+  <router-link v-else :to="to" :href="$router.resolve(to).href" class="navigation-link" :class="[`navigation-link--${level}`]" activeClass="navigation-link--active" :exact="true">
     <span v-if="icon" class="navigation-link__icon"><FontAwesomeIcon :icon="icon" fixedWidth></FontAwesomeIcon></span>
     <span class="navigation-link__name">{{ name }}</span>
   </router-link>
@@ -14,8 +18,11 @@
         type: String,
       },
       to: {
-        required: true,
         type: Object,
+      },
+      // Plain link to a page outside of ASF-ui (for example a plugin web interface), used instead of "to"
+      href: {
+        type: String,
       },
       icon: {
         required: true,
