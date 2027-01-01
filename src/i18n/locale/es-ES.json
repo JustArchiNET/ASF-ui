@@ -280,6 +280,7 @@
   "update-complete": "¡Actualizado!",
   "update-is-newest": "La versión local es más reciente que la del canal de actualización seleccionado",
   "update-is-up-to-date": "Ya se está ejecutando la versión más reciente",
+  "update-plugin-trying": "Intentando actualizar {name}... ASF se reiniciará si una nueva versión está instalada.",
   "update-trying": "¡Nueva versión disponible! Intentando actualizar...",
   "updates": "Actualizaciones",
   "welcome": "Bienvenido",

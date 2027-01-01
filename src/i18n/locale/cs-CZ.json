@@ -281,6 +281,7 @@
   "update-complete": "Aktualizováno!",
   "update-is-newest": "Lokální verze je novější než vzdálená",
   "update-is-up-to-date": "Používáte nejnovější verzi",
+  "update-plugin-trying": "Pokus o aktualizaci {name}... ASF se restartuje, pokud je nainstalována nová verze.",
   "update-trying": "Dostupná nová verze! Pokouším se o aktualizaci...",
   "updates": "Aktualizace",
   "welcome": "Vítejte",

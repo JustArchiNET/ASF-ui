@@ -281,6 +281,7 @@
   "update-complete": "Päivitetty!",
   "update-is-newest": "Paikallinen versio on edellä valittua päivityskanavaa",
   "update-is-up-to-date": "Käytössäsi on jo uusin versio",
+  "update-plugin-trying": "Yritetään päivittää {name}... ASF käynnistyy uudelleen, jos uusi versio on asennettu.",
   "update-trying": "Uusi julkaisu saatavilla! Yritetään päivittää...",
   "updates": "Päivitykset",
   "welcome": "Tervetuloa",

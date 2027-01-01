@@ -281,6 +281,7 @@
   "update-complete": "已更新！",
   "update-is-newest": "当前版本超前于您的更新通道",
   "update-is-up-to-date": "已经在运行最新版本",
+  "update-plugin-trying": "正在尝试更新 {name}……ASF 会在安装新版本后重启。",
   "update-trying": "有新版本可用！正在尝试更新……",
   "updates": "更新",
   "welcome": "欢迎",

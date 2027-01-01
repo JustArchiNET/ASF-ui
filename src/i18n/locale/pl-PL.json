@@ -281,6 +281,7 @@
   "update-complete": "Zaktualizowano!",
   "update-is-newest": "Wersja lokalna wyprzedza wybrany kanał aktualizacyjny",
   "update-is-up-to-date": "Już używasz najnowszej wersji",
+  "update-plugin-trying": "Próba aktualizacji {name}... ASF zostanie zrestartowany po zainstalowaniu nowej wersji.",
   "update-trying": "Dostępne jest nowe wydanie! Próba aktualizacji...",
   "updates": "Aktualizacje",
   "welcome": "Witaj",

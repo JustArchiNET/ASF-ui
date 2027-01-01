@@ -281,6 +281,7 @@
   "update-complete": "Opdateret!",
   "update-is-newest": "Den lokale version er foran den valgte opdateringskanal",
   "update-is-up-to-date": "Du kører allerede den seneste version",
+  "update-plugin-trying": "Forsøger at opdatere {name}... ASF genstarter, hvis en ny version er installeret.",
   "update-trying": "Ny udgivelse tilgængelig! Prøver at opdatere...",
   "updates": "Opdateringer",
   "welcome": "Velkommen",

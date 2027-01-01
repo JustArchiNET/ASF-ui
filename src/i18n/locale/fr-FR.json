@@ -281,6 +281,7 @@
   "update-complete": "Mis à jour!",
   "update-is-newest": "La version locale est en avance sur le canal de mise à jour sélectionné",
   "update-is-up-to-date": "La version est à jour",
+  "update-plugin-trying": "Tentative de mise à jour {name}... ASF redémarrera si une nouvelle version est installée.",
   "update-trying": "Une nouvelle version est disponible! Tentative de mise à jour...",
   "updates": "Mises à jour",
   "welcome": "Bienvenue",

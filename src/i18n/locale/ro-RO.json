@@ -281,6 +281,7 @@
   "update-complete": "Actualizat!",
   "update-is-newest": "Versiunea locală este înaintea canalului de actualizare selectat",
   "update-is-up-to-date": "Deja rulează cea mai recentă versiune",
+  "update-plugin-trying": "Se încearcă actualizarea {name}... ASF va reporni dacă este instalată o nouă versiune.",
   "update-trying": "Versiune nouă disponibilă! Se încearcă actualizarea...",
   "updates": "Actualizări",
   "welcome": "Bun venit",

@@ -281,6 +281,7 @@
   "update-complete": "Bijgewerkt!",
   "update-is-newest": "De lokale versie is nieuwer dan de versie van het gekozen updatekanaal",
   "update-is-up-to-date": "De nieuwste versie is al in gebruik",
+  "update-plugin-trying": "Proberen {name}te updaten... ASF zal opnieuw opstarten als er een nieuwe versie is geïnstalleerd.",
   "update-trying": "Nieuwe versie beschikbaar! Bezig met bijwerken...",
   "updates": "Updates",
   "welcome": "Welkom",

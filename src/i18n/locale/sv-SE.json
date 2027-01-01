@@ -281,6 +281,7 @@
   "update-complete": "Uppdaterad!",
   "update-is-newest": "Lokal version ligger före vald uppdateringskanal",
   "update-is-up-to-date": "Kör redan den senaste versionen",
+  "update-plugin-trying": "Försöker uppdatera {name}... ASF startar om om en ny version är installerad.",
   "update-trying": "Ny utgåva tillgänglig! Försöker uppdatera...",
   "updates": "Uppdateringar",
   "welcome": "Välkommen",
